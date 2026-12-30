@@ -1,0 +1,34 @@
+[package]
+name = "packagekit-backend-fmpm"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+description = "PackageKit C11 backend plugin (libpk_backend_fmpm.so) over libfmpm v2 C ABI"
+homepage = "https://github.com/flmpst/packagekit-backend-fmpm"
+licenses = ["GPL-2.0-or-later"]
+tags = ["flmp", "packaging", "kde"]
+multi_arch = "none"
+impact = "service_restart"
+
+[[sources]]
+url = "git+https://github.com/flmpst/packagekit-backend-fmpm.git"
+ref = "main"
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gcc"]
+run = ["glibc", "glib", "fmpm"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

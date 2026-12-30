@@ -1,0 +1,36 @@
+[package]
+name = "xdg-user-dirs"
+version = "0.20"
+release = 1
+arch = "x86_64"
+description = "Manage well-known user directories like Desktop and Downloads (BLFS trunk)"
+homepage = "https://www.freedesktop.org/wiki/Software/xdg-user-dirs/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "desktop", "xdg"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/xdg/xdg-user-dirs/-/archive/0.20/xdg-user-dirs-v0.20.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "gettext"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --buildtype=release \
+    -D docs=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

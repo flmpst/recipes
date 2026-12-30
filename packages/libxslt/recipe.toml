@@ -1,0 +1,33 @@
+[package]
+name = "libxslt"
+version = "1.1.45"
+release = 1
+arch = "x86_64"
+description = "XSLT C library developed for the GNOME project (BLFS trunk)"
+homepage = "https://gitlab.gnome.org/GNOME/libxslt"
+licenses = ["MIT"]
+tags = ["blfs", "lib", "xml"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "libxml2"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --disable-static \
+            --without-python
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

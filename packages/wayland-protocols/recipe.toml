@@ -1,0 +1,35 @@
+[package]
+name = "wayland-protocols"
+version = "1.50"
+release = 1
+arch = "noarch"
+description = "Specifications of extended Wayland protocols (BLFS trunk)"
+homepage = "https://wayland.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "wayland", "graphics"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "wayland"]
+run = ["wayland"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

@@ -1,0 +1,46 @@
+[package]
+name = "sddm"
+version = "0.21.0"
+release = 1
+arch = "x86_64"
+description = "QML-based X11 and Wayland display manager (BLFS trunk)"
+homepage = "https://github.com/sddm/sddm"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "kde", "plasma", "display-manager"]
+multi_arch = "none"
+impact = "service_restart"
+backup = ["etc/sddm.conf"]
+
+[[sources]]
+url = "https://github.com/sddm/sddm/archive/v0.21.0/sddm-0.21.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "extra-cmake-modules", "qt6"]
+run = ["glibc", "qt6", "linux-pam", "systemd", "dbus"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DENABLE_JOURNALD=ON \
+    -DNO_SYSTEMD=OFF \
+    -DBUILD_WITH_QT6=ON \
+    -DBUILD_MAN_PAGES=OFF \
+    -DDBUS_CONFIG_FILENAME=sddm_org.freedesktop.DisplayManager.conf
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+install -dm755 "$PKGDIR/etc/sddm.conf.d"
+install -dm755 "$PKGDIR/usr/lib/sysusers.d"
+cat > "$PKGDIR/usr/lib/sysusers.d/sddm.conf" << "EOF"
+u sddm - "Simple Desktop Display Manager" /var/lib/sddm /usr/bin/nologin
+m sddm video
+EOF
+"""

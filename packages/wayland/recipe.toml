@@ -1,0 +1,56 @@
+[package]
+name = "wayland"
+version = "1.26.0"
+release = 1
+arch = "x86_64"
+description = "Core Wayland window system protocol and libraries (BLFS trunk)"
+homepage = "https://wayland.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "wayland", "graphics", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc", "expat", "libffi", "libxml2"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D documentation=false \
+    -D tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --libdir=/usr/lib32 \
+    --cross-file=lib32 \
+    --buildtype=release \
+    -D documentation=false \
+    -D scanner=false \
+    -D tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+rm -rf "$PKGDIR/usr/lib" "$PKGDIR/usr/share"
+"""

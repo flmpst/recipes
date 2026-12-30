@@ -1,0 +1,34 @@
+[package]
+name = "git"
+version = "2.56.1"
+release = 1
+arch = "x86_64"
+description = "Fast distributed version control system (BLFS trunk)"
+homepage = "https://git-scm.com/"
+licenses = ["GPL-2.0-only"]
+tags = ["blfs", "devel", "vcs"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "perl"]
+run = ["glibc", "curl", "expat", "openssl", "pcre2", "zlib", "perl"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --with-gitconfig=/etc/gitconfig \
+            --with-python=python3 \
+            --with-libpcre2
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" perllibdir="$(perl -V:sitelib | cut -d"'" -f2)" install
+"""

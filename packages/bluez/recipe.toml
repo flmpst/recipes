@@ -1,0 +1,39 @@
+[package]
+name = "bluez"
+version = "5.88"
+release = 1
+arch = "x86_64"
+description = "Official Linux Bluetooth protocol stack (BLFS trunk)"
+homepage = "https://www.bluez.org/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["blfs", "bluetooth", "hardware", "systemd"]
+multi_arch = "none"
+impact = "service_restart"
+backup = ["etc/bluetooth/main.conf"]
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/bluetooth/bluez-5.88.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "glib", "dbus", "systemd", "readline"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --sysconfdir=/etc \
+            --localstatedir=/var \
+            --enable-library \
+            --disable-manpages \
+            --disable-systemd-udev
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/etc/bluetooth"
+install -m644 src/main.conf "$PKGDIR/etc/bluetooth/main.conf"
+"""

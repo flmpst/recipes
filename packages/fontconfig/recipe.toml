@@ -1,0 +1,38 @@
+[package]
+name = "fontconfig"
+version = "2.18.4"
+release = 1
+arch = "x86_64"
+description = "Library for configuring and customizing font access (BLFS trunk)"
+homepage = "https://www.freedesktop.org/wiki/Software/fontconfig/"
+licenses = ["MIT"]
+tags = ["blfs", "graphics", "fonts", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/2.18.4/fontconfig-2.18.4.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gperf"]
+run = ["glibc", "expat", "freetype"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    -D doc=disabled \
+    -D tests=disabled
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

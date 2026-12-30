@@ -1,0 +1,39 @@
+[package]
+name = "pipewire"
+version = "1.6.12"
+release = 1
+arch = "x86_64"
+description = "Low-latency audio/video router and processor (BLFS trunk)"
+homepage = "https://pipewire.org/"
+licenses = ["MIT"]
+tags = ["blfs", "audio", "video", "wayland", "desktop"]
+provides = ["pulseaudio"]
+multi_arch = "none"
+impact = "service_restart"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.12/pipewire-1.6.12.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc", "dbus", "systemd", "alsa-lib", "glib", "bluez"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D session-managers="[]" \
+    -D docs=disabled \
+    -D man=disabled \
+    -D tests=disabled
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

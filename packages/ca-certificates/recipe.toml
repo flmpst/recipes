@@ -1,0 +1,27 @@
+[package]
+name = "ca-certificates"
+version = "1.16.1"
+release = 1
+arch = "noarch"
+description = "PKI certificate authority bundle generator (make-ca, BLFS trunk)"
+homepage = "https://github.com/lfs-book/make-ca"
+licenses = ["MIT"]
+tags = ["blfs", "security", "tls"]
+provides = ["make-ca"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/lfs-book/make-ca/archive/v1.16.1/make-ca-1.16.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make"]
+run = ["openssl", "coreutils"]
+
+[build]
+system = "custom"
+install = """
+make DESTDIR="$PKGDIR" install
+install -vdm755 "$PKGDIR/etc/ssl/local"
+"""

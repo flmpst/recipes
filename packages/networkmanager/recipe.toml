@@ -1,0 +1,53 @@
+[package]
+name = "networkmanager"
+version = "1.58.1"
+release = 1
+arch = "x86_64"
+description = "Network connection manager and user applications (BLFS trunk)"
+homepage = "https://networkmanager.dev/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["blfs", "networking", "desktop", "systemd"]
+multi_arch = "none"
+impact = "service_restart"
+backup = ["etc/NetworkManager/NetworkManager.conf"]
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/releases/1.58.1/downloads/NetworkManager-1.58.1.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "python"]
+run = ["glibc", "glib", "dbus", "systemd", "polkit", "curl", "readline", "util-linux"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D libaudit=no \
+    -D nmtui=true \
+    -D ovs=false \
+    -D ppp=false \
+    -D selinux=false \
+    -D session_tracking=systemd \
+    -D modem_manager=false \
+    -D systemdsystemunitdir=/usr/lib/systemd/system \
+    -D systemd_journal=true \
+    -D qt=false \
+    -D docs=false \
+    -D tests=no
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+install -dm755 "$PKGDIR/etc/NetworkManager/conf.d"
+cat > "$PKGDIR/etc/NetworkManager/NetworkManager.conf" << "EOF"
+[main]
+plugins=keyfile
+EOF
+rm -rf "$PKGDIR/run"
+"""

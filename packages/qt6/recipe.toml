@@ -1,0 +1,60 @@
+[package]
+name = "qt6"
+version = "6.12.1"
+release = 1
+arch = "x86_64"
+description = "Cross-platform C++ application and UI framework (Qt 6.12.1 full suite, BLFS trunk)"
+homepage = "https://www.qt.io/"
+licenses = ["LGPL-3.0-only", "GPL-3.0-only"]
+tags = ["blfs", "qt6", "kde", "gui"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf", "perl", "python", "wayland-protocols"]
+run = [
+    "glibc", "dbus", "fontconfig", "freetype", "glib", "libdrm", "libglvnd",
+    "libxkbcommon", "mesa", "openssl", "pcre2", "sqlite", "systemd", "wayland",
+    "zlib", "zstd",
+]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DINSTALL_BINDIR=lib/qt6/bin \
+    -DINSTALL_PUBLICBINDIR=bin \
+    -DINSTALL_LIBEXECDIR=lib/qt6 \
+    -DINSTALL_DOCDIR=share/doc/qt6 \
+    -DINSTALL_ARCHDATADIR=lib/qt6 \
+    -DINSTALL_DATADIR=share/qt6 \
+    -DINSTALL_INCLUDEDIR=include/qt6 \
+    -DINSTALL_MKSPECSDIR=lib/qt6/mkspecs \
+    -DINSTALL_EXAMPLESDIR=share/doc/qt6/examples \
+    -DQT_BUILD_TESTS=OFF \
+    -DQT_BUILD_EXAMPLES=OFF \
+    -DFEATURE_system_sqlite=ON \
+    -DFEATURE_system_pcre2=ON \
+    -DFEATURE_system_zlib=ON \
+    -DFEATURE_openssl_linked=ON \
+    -DSKIP_qtwebengine=ON
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+install -dm755 "$PKGDIR/usr/bin"
+for f in qmake6 qtpaths6 qtdiag6 qml6; do
+    if [ -x "$PKGDIR/usr/lib/qt6/bin/$f" ]; then
+        ln -sfv "../lib/qt6/bin/$f" "$PKGDIR/usr/bin/$f"
+    fi
+done
+"""

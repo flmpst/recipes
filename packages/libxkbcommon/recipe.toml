@@ -1,0 +1,37 @@
+[package]
+name = "libxkbcommon"
+version = "1.13.2"
+release = 1
+arch = "x86_64"
+description = "Keymap handling library for toolkits and Wayland compositors (BLFS trunk)"
+homepage = "https://xkbcommon.org/"
+licenses = ["MIT"]
+tags = ["blfs", "wayland", "input", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/lfs-book/libxkbcommon/archive/v1.13.2/libxkbcommon-1.13.2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "bison", "wayland-protocols"]
+run = ["glibc", "xkeyboard-config", "wayland", "libxml2"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D enable-docs=false \
+    -D enable-x11=false \
+    -D enable-wayland=true
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

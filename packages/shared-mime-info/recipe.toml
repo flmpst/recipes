@@ -1,0 +1,35 @@
+[package]
+name = "shared-mime-info"
+version = "2.5.1"
+release = 1
+arch = "x86_64"
+description = "Freedesktop.org Shared MIME Info database (BLFS trunk)"
+homepage = "https://gitlab.freedesktop.org/xdg/shared-mime-info"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "desktop", "xdg"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/shared-mime-info-2.5.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gettext"]
+run = ["glibc", "glib", "libxml2"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D update-mimedb=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

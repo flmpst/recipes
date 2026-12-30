@@ -1,0 +1,34 @@
+[package]
+name = "xkeyboard-config"
+version = "2.49"
+release = 1
+arch = "noarch"
+description = "X keyboard configuration database (BLFS trunk)"
+homepage = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
+licenses = ["MIT"]
+tags = ["blfs", "input", "wayland"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://anduin.linuxfromscratch.org/BLFS/xkeyboard/xkeyboard-config-2.49.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "python"]
+run = []
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

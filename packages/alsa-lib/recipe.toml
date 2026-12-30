@@ -1,0 +1,44 @@
+[package]
+name = "alsa-lib"
+version = "1.2.16.1"
+release = 1
+arch = "x86_64"
+description = "Advanced Linux Sound Architecture (ALSA) userspace library (BLFS trunk)"
+homepage = "https://www.alsa-project.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "audio", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" ./configure --host=i686-pc-linux-gnu --prefix=/usr --libdir=/usr/lib32 --disable-static --disable-python
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -rf "$PKGDIR/etc" "$PKGDIR/usr/lib" "$PKGDIR/usr/share"
+"""

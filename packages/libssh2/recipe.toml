@@ -1,0 +1,33 @@
+[package]
+name = "libssh2"
+version = "1.11.1"
+release = 1
+arch = "x86_64"
+description = "Client-side C library implementing the SSH2 protocol (BLFS trunk)"
+homepage = "https://libssh2.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "networking", "security", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "openssl", "zlib"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --disable-static \
+            --disable-docker-tests
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

@@ -1,0 +1,31 @@
+[package]
+name = "popt"
+version = "1.19"
+release = 1
+arch = "x86_64"
+description = "C library for parsing command line parameters (BLFS trunk)"
+homepage = "https://github.com/rpm-software-management/popt"
+licenses = ["MIT"]
+tags = ["blfs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-1.19.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""
