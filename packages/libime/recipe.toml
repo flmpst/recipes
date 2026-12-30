@@ -1,0 +1,47 @@
+[package]
+name = "libime"
+version = "1.1.17"
+release = 1
+arch = "x86_64"
+description = "Generic input method library and language model support for Fcitx 5"
+homepage = "https://github.com/fcitx/libime"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["slfs", "ime", "chinese", "library"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/fcitx/libime/archive/1.1.17/libime-1.1.17.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/kpu/kenlm/archive/4cb443e60b7bf2c0ddf3c745378f76cb59e254e5/kenlm-4cb443e60b7bf2c0ddf3c745378f76cb59e254e5.tar.gz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["cmake", "extra-cmake-modules", "boost", "pkgconf"]
+run = ["fcitx5", "boost", "zstd"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+prepare = """
+tar -xf "$SRCDIR/../kenlm-4cb443e60b7bf2c0ddf3c745378f76cb59e254e5.tar.gz"
+rm -rf src/libime/core/kenlm
+mv kenlm-4cb443e60b7bf2c0ddf3c745378f76cb59e254e5 -T src/libime/core/kenlm
+"""
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -D BUILD_SHARED_LIBS=ON \
+      -D ENABLE_TEST=OFF \
+      -W no-author "$SRCDIR"
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

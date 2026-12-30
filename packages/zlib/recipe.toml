@@ -1,0 +1,42 @@
+[package]
+name = "zlib"
+version = "1.3.2"
+release = 1
+arch = "x86_64"
+description = "Compression library (MLFS 13.1 multilib)"
+homepage = "https://zlib.net/"
+licenses = ["Zlib"]
+tags = ["mlfs", "base", "compression"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://zlib.net/fossils/zlib-1.3.2.tar.gz"
+skip_verify = true
+
+[build]
+system = "custom"
+configure = """
+./configure --prefix=/usr
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -fv "$PKGDIR/usr/lib/libz.a"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CFLAGS="${CFLAGS:-} -m32" CXXFLAGS="${CXXFLAGS:-} -m32" ./configure --prefix=/usr --libdir=/usr/lib32
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -fv "$PKGDIR/usr/lib32/libz.a"
+"""

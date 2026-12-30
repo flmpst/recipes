@@ -1,0 +1,28 @@
+[package]
+name = "bison"
+version = "3.8.2"
+release = 1
+arch = "x86_64"
+description = "GNU general-purpose parser generator (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/bison/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/bison/bison-3.8.2.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["m4"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --docdir=/usr/share/doc/bison-3.8.2
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

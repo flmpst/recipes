@@ -1,0 +1,45 @@
+[package]
+name = "mkinitrd"
+version = "0.2.0"
+release = 1
+arch = "noarch"
+description = "Initramfs generator and early-boot init scripts (including SRE recovery profile) for FlmpLinux"
+homepage = "https://github.com/flmpst/mkinitrd"
+licenses = ["GPL-2.0-only"]
+tags = ["flmp", "base", "boot", "initramfs"]
+essential = true
+multi_arch = "foreign"
+impact = "reboot"
+
+[[sources]]
+url = "git+https://github.com/flmpst/mkinitrd.git"
+ref = "main"
+
+[depends]
+build = ["make"]
+run = [
+    "bash",
+    "binutils",
+    "busybox",
+    "cpio",
+    "gzip",
+    "kmod",
+    "util-linux",
+    "zstd",
+]
+
+[[depends.opt]]
+pkg = "sysmanager"
+reason = "SysManager Recovery Environment (SRE) payload for mkinitrd -p sre"
+
+[[depends.opt]]
+pkg = "btrfs-progs"
+reason = "Btrfs snapshot & rollback tools inside SRE recovery images"
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+install = """
+make DESTDIR="$PKGDIR" install
+"""

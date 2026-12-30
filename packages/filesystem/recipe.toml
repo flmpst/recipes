@@ -1,0 +1,65 @@
+[package]
+name = "filesystem"
+version = "0.1"
+release = 1
+arch = "x86_64"
+description = "Base FHS directory skeleton, compatibility symlinks (keeping /usr/sbin separate), and FlmpLinux identity"
+homepage = "https://github.com/flmpst"
+licenses = ["MIT"]
+tags = ["flmplinux", "base", "essential"]
+essential = true
+multi_arch = "none"
+impact = "critical_runtime"
+backup = ["etc/os-release", "etc/hosts", "etc/shells"]
+
+[build]
+system = "custom"
+install = """
+# Top-level FHS directories allowed by pkgbuilder lint
+install -dm755 "$PKGDIR"/{boot,etc,opt,srv}
+install -dm755 "$PKGDIR"/usr/{bin,sbin,lib,lib32,include,share,local}
+install -dm755 "$PKGDIR"/usr/lib/tmpfiles.d
+install -dm755 "$PKGDIR"/var/{cache,lib,log,spool}
+
+# Compatibility symlinks (FlmpLinux does NOT merge /usr/sbin into /usr/bin)
+ln -sfn usr/bin   "$PKGDIR/bin"
+ln -sfn usr/sbin  "$PKGDIR/sbin"
+ln -sfn usr/lib   "$PKGDIR/lib"
+ln -sfn usr/lib   "$PKGDIR/lib64"
+ln -sfn usr/lib32 "$PKGDIR/lib32"
+
+# Virtual/runtime top-level dirs are created by the root_aware 20-systemd-tmpfiles
+# trigger during both live and --root installs (no post_commit needed).
+cat > "$PKGDIR/usr/lib/tmpfiles.d/flmplinux-fhs.conf" << "EOF"
+d /dev   0755 root root -
+d /proc  0555 root root -
+d /sys   0555 root root -
+d /run   0755 root root -
+d /tmp   1777 root root -
+d /root  0750 root root -
+d /home  0755 root root -
+d /mnt   0755 root root -
+d /media 0755 root root -
+EOF
+
+cat > "$PKGDIR/etc/os-release" << "EOF"
+NAME="FlmpLinux"
+PRETTY_NAME="FlmpLinux 0.1"
+ID=flmplinux
+VERSION="0.1"
+VERSION_ID=0.1
+HOME_URL="https://github.com/flmpst"
+EOF
+
+cat > "$PKGDIR/etc/hosts" << "EOF"
+127.0.0.1 localhost
+::1       localhost
+EOF
+
+cat > "$PKGDIR/etc/shells" << "EOF"
+/bin/sh
+/bin/bash
+/usr/bin/sh
+/usr/bin/bash
+EOF
+"""

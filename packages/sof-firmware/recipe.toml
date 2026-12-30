@@ -1,0 +1,37 @@
+[package]
+name = "sof-firmware"
+version = "2026.09.2"
+release = 1
+arch = "noarch"
+description = "Sound Open Firmware binaries and ALSA DSP topologies (Intel Meteor Lake / Tiger Lake / AMD)"
+homepage = "https://www.sofproject.org/"
+licenses = ["BSD-3-Clause", "ISC"]
+tags = ["external", "firmware", "audio", "intel"]
+multi_arch = "foreign"
+impact = "reboot"
+
+[[sources]]
+url = "https://github.com/thesofproject/sof-bin/releases/download/v2026.09.2/sof-bin-2026.09.2.tar.gz"
+sha256 = "5f7bc30b2b5c1e6b0da55a33fc44e2b7f56ae9b06952edcde614f51ef6b943e1"
+
+[depends]
+build = []
+run = ["alsa-lib"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+compile = """
+:
+"""
+install = """
+install -vdm755 "$PKGDIR/usr/lib/firmware/intel" "$PKGDIR/usr/bin"
+for d in sof*; do
+    [ -d "$d" ] && cp -a "$d" "$PKGDIR/usr/lib/firmware/intel/"
+done
+if [ -d tools ]; then
+    cp -a tools/* "$PKGDIR/usr/bin/"
+fi
+install -vDm644 LICENCE* Notice* -t "$PKGDIR/usr/share/licenses/sof-firmware/"
+"""

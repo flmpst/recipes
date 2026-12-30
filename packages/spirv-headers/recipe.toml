@@ -1,0 +1,35 @@
+[package]
+name = "spirv-headers"
+version = "1.4.370.0"
+release = 1
+arch = "noarch"
+description = "Machine-readable files for the SPIR-V Registry (Khronos Vulkan SDK)"
+homepage = "https://github.com/KhronosGroup/SPIRV-Headers"
+licenses = ["MIT"]
+tags = ["glfs", "graphics", "vulkan", "spirv"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/vulkan-sdk-1.4.370.0/SPIRV-Headers-vulkan-sdk-1.4.370.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja"]
+run = []
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

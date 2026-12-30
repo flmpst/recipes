@@ -1,0 +1,33 @@
+[package]
+name = "binutils"
+version = "2.47"
+release = 1
+arch = "x86_64"
+description = "GNU binary utilities (linker, assembler, objdump) (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/binutils/"
+licenses = ["GPL-3.0-or-later", "LGPL-3.0-or-later"]
+tags = ["mlfs", "base", "toolchain"]
+essential = true
+multi_arch = "none"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://sourceware.org/pub/binutils/releases/binutils-2.47.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["glibc", "zlib", "zstd"]
+
+[build]
+system = "custom"
+out_of_tree = true
+configure = """
+"$SRCDIR/configure" --prefix=/usr     --sysconfdir=/etc     --enable-ld=default     --enable-plugins     --enable-shared     --disable-werror     --enable-64-bit-bfd     --enable-new-dtags     --with-system-zlib     --with-lib-path=/usr/lib     --enable-default-hash-style=gnu
+"""
+compile = """
+make -j$JOBS tooldir=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" tooldir=/usr install
+rm -rfv "$PKGDIR/usr/lib"/lib{bfd,ctf,ctf-nobfd,gprofng,opcodes,sframe}.a         "$PKGDIR/usr/share/doc/gprofng"         "$PKGDIR/usr/share/info/dir"
+"""

@@ -1,0 +1,39 @@
+[package]
+name = "fcitx5-chinese-addons"
+version = "5.1.15"
+release = 1
+arch = "x86_64"
+description = "Chinese input method engines (Pinyin, Table, Cloudpinyin, Punctuation) for Fcitx 5"
+homepage = "https://github.com/fcitx/fcitx5-chinese-addons"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["slfs", "ime", "chinese", "pinyin"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/fcitx/fcitx5-chinese-addons/archive/5.1.15/fcitx5-chinese-addons-5.1.15.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "extra-cmake-modules", "boost", "pkgconf"]
+run = ["fcitx5", "fcitx5-qt", "libime", "curl", "gettext"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -D ENABLE_TEST=OFF \
+      -D ENABLE_OPENCC=OFF \
+      -D ENABLE_BROWSER=OFF \
+      -D ENABLE_CLOUDPINYIN=OFF \
+      -W no-author "$SRCDIR"
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

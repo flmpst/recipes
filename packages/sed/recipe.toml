@@ -1,0 +1,34 @@
+[package]
+name = "sed"
+version = "4.10"
+release = 1
+arch = "x86_64"
+description = "GNU stream editor (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/sed/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/sed/sed-4.10.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["acl"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""
+compile = """
+make -j$JOBS
+make html
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -vDm644 doc/sed.html -t "$PKGDIR/usr/share/doc/sed-4.10/"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

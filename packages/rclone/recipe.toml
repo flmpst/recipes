@@ -1,0 +1,36 @@
+[package]
+name = "rclone"
+version = "1.76.1"
+release = 1
+arch = "x86_64"
+description = "Command-line program to sync files and directories to and from cloud storage"
+homepage = "https://rclone.org/"
+licenses = ["MIT"]
+tags = ["external", "network", "storage", "cli", "go"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/rclone/rclone/releases/download/v1.76.1/rclone-v1.76.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["go"]
+run = ["glibc"]
+
+[build]
+system = "go"
+compile = """
+export CGO_ENABLED=1
+go build -trimpath -tags cmount -ldflags="-s -w" -o rclone .
+"""
+install = """
+install -vDm755 rclone -t "$PKGDIR/usr/bin/"
+ln -svf /usr/bin/rclone "$PKGDIR/usr/bin/rclonefs"
+install -dm755 "$PKGDIR/usr/sbin"
+ln -svf /usr/bin/rclone "$PKGDIR/usr/sbin/mount.rclone"
+install -vDm644 rclone.1 -t "$PKGDIR/usr/share/man/man1/"
+./rclone genautocomplete bash "$PKGDIR/usr/share/bash-completion/completions/rclone"
+./rclone genautocomplete fish "$PKGDIR/usr/share/fish/vendor_completions.d/rclone.fish"
+./rclone genautocomplete zsh "$PKGDIR/usr/share/zsh/site-functions/_rclone"
+"""

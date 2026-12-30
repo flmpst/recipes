@@ -1,0 +1,33 @@
+[package]
+name = "inetutils"
+version = "2.8"
+release = 1
+arch = "x86_64"
+description = "GNU basic networking utilities (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/inetutils/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "network"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/inetutils/inetutils-2.8.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["ncurses", "readline"]
+
+[build]
+system = "autotools"
+prepare = """
+sed -i 's/def HAVE_TERMCAP_TGETENT/ 1/' telnet/telnet.c
+"""
+configure = """
+./configure --prefix=/usr     --bindir=/usr/bin     --localstatedir=/var     --disable-logger     --disable-whois     --disable-rcp     --disable-rexec     --disable-rlogin     --disable-rsh     --disable-servers
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/sbin"
+mv -v "$PKGDIR/usr/bin/ifconfig" "$PKGDIR/usr/sbin/ifconfig"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

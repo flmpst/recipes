@@ -1,0 +1,49 @@
+[package]
+name = "libelf"
+version = "0.195"
+release = 1
+arch = "x86_64"
+description = "ELF object file access library from elfutils (MLFS 13.1 multilib)"
+homepage = "https://sourceware.org/elfutils/"
+licenses = ["LGPL-3.0-or-later", "GPL-2.0-or-later"]
+tags = ["mlfs", "base"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://sourceware.org/ftp/elfutils/0.195/elfutils-0.195.tar.bz2"
+skip_verify = true
+
+[depends]
+provides = ["elfutils"]
+run = ["zlib", "bzip2", "xz", "zstd"]
+
+[build]
+system = "custom"
+configure = """
+./configure --prefix=/usr     --disable-debuginfod     --enable-libdebuginfod=dummy
+"""
+compile = """
+make -j$JOBS -C lib
+make -j$JOBS -C libelf
+"""
+install = """
+make DESTDIR="$PKGDIR" -C libelf install
+install -vDm644 config/libelf.pc "$PKGDIR/usr/lib/pkgconfig/libelf.pc"
+rm -fv "$PKGDIR/usr/lib/libelf.a"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" CXX="g++ -m32" ./configure     --prefix=/usr     --libdir=/usr/lib32     --host=i686-pc-linux-gnu     --disable-debuginfod     --enable-libdebuginfod=dummy
+"""
+compile = """
+make -j$JOBS -C lib
+make -j$JOBS -C libelf
+"""
+install = """
+make DESTDIR="$PKGDIR" -C libelf install
+install -vDm644 config/libelf.pc "$PKGDIR/usr/lib32/pkgconfig/libelf.pc"
+rm -fv "$PKGDIR/usr/lib32/libelf.a"
+"""

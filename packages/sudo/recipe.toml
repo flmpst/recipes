@@ -1,0 +1,63 @@
+[package]
+name = "sudo"
+version = "1.9.17p2"
+release = 1
+arch = "x86_64"
+description = "Execute a command as another user with PAM integration (BLFS trunk)"
+homepage = "https://www.sudo.ws/"
+licenses = ["ISC"]
+tags = ["blfs", "security", "pam", "sysadmin"]
+multi_arch = "none"
+impact = "critical_runtime"
+backup = ["etc/sudoers", "etc/pam.d/sudo", "etc/sudoers.d/00-wheel"]
+
+[[sources]]
+url = "https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc"]
+run = ["glibc", "linux-pam", "openssl", "zlib"]
+
+[build]
+system = "autotools"
+prepare = '''
+sed -e 's/\([->.a-zA-Z_]*\)->length/ASN1_STRING_length(\1)/' \
+    -i lib/iolog/hostcheck.c
+'''
+configure = """
+./configure --prefix=/usr \
+            --libexecdir=/usr/lib \
+            --with-secure-path \
+            --with-env-editor \
+            --docdir=/usr/share/doc/sudo-1.9.17p2 \
+            --with-passprompt="[sudo] password for %p: "
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install_uid=$(id -u) install_gid=$(id -g) install
+chmod 4755 "$PKGDIR/usr/bin/sudo"
+
+install -vdm755 "$PKGDIR/etc/pam.d"
+install -vdm750 "$PKGDIR/etc/sudoers.d"
+
+cat > "$PKGDIR/etc/pam.d/sudo" << "EOF"
+# Begin /etc/pam.d/sudo
+
+auth      include     system-auth
+account   include     system-account
+session   required    pam_env.so
+session   include     system-session
+
+# End /etc/pam.d/sudo
+EOF
+chmod 644 "$PKGDIR/etc/pam.d/sudo"
+
+cat > "$PKGDIR/etc/sudoers.d/00-wheel" << "EOF"
+%wheel ALL=(ALL:ALL) ALL
+EOF
+chmod 440 "$PKGDIR/etc/sudoers.d/00-wheel"
+rm -rf "$PKGDIR/run"
+"""

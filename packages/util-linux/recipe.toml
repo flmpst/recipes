@@ -1,0 +1,57 @@
+[package]
+name = "util-linux"
+version = "2.42.2"
+release = 1
+arch = "x86_64"
+description = "Miscellaneous Linux system utilities (MLFS 13.1 systemd multilib)"
+homepage = "https://github.com/util-linux/util-linux"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later", "BSD-3-Clause"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+backup = ["etc/pam.d/runuser", "etc/pam.d/runuser-l"]
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.2.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["ncurses", "readline", "libcap", "zlib", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --bindir=/usr/bin     --libdir=/usr/lib     --runstatedir=/run     --sbindir=/usr/sbin     --disable-chfn-chsh     --disable-login     --disable-nologin     --disable-su     --disable-setpriv     --disable-runuser     --disable-pylibmount     --disable-liblastlog2     --disable-makeinstall-chown     --disable-makeinstall-setuid     --disable-static     --without-python     ADJTIME_PATH=/var/lib/hwclock/adjtime     --docdir=/usr/share/doc/util-linux-2.42.2
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -vdm755 "$PKGDIR/etc/pam.d"
+cat > "$PKGDIR/etc/pam.d/runuser" << "EOF"
+# Begin /etc/pam.d/runuser
+
+auth      sufficient  pam_rootok.so
+auth      include     system-auth
+account   include     system-account
+session   optional    pam_keyinit.so revoke
+session   required    pam_limits.so
+session   include     system-session
+
+# End /etc/pam.d/runuser
+EOF
+cp -v "$PKGDIR/etc/pam.d/runuser" "$PKGDIR/etc/pam.d/runuser-l"
+sed -i 's/runuser/runuser-l/g' "$PKGDIR/etc/pam.d/runuser-l"
+
+rm -rf "$PKGDIR/run"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" NCURSESW6_CONFIG=no ac_cv_path_NCURSESW6_CONFIG=false ./configure --host=i686-pc-linux-gnu     --libdir=/usr/lib32     --runstatedir=/run     --sbindir=/usr/sbin     --disable-chfn-chsh     --disable-login     --disable-nologin     --disable-su     --disable-setpriv     --disable-runuser     --disable-pylibmount     --disable-liblastlog2     --disable-wall     --disable-makeinstall-chown     --disable-use-tty-group     --disable-static     --without-python     ADJTIME_PATH=/var/lib/hwclock/adjtime
+"""
+install = """
+sed -i 's/^install-exec-hook-wall:.*/install-exec-hook-wall:/' Makefile
+make DESTDIR="$PKGDIR" install
+rm -rf "$PKGDIR/etc" "$PKGDIR/run" "$PKGDIR/usr/lib" "$PKGDIR/usr/libexec"
+"""

@@ -1,0 +1,36 @@
+[package]
+name = "expat"
+version = "2.8.3"
+release = 1
+arch = "x86_64"
+description = "Stream-oriented XML parser library (MLFS 13.1 multilib)"
+homepage = "https://libexpat.github.io/"
+licenses = ["MIT"]
+tags = ["mlfs", "base"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/libexpat/libexpat/releases/download/R_2_8_3/expat-2.8.3.tar.xz"
+skip_verify = true
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --disable-static     --docdir=/usr/share/doc/expat-2.8.3
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/share/doc/expat-2.8.3"
+install -v -m644 doc/*.{html,css} "$PKGDIR/usr/share/doc/expat-2.8.3/"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" ./configure     --prefix=/usr     --libdir=/usr/lib32     --host=i686-pc-linux-gnu     --disable-static
+"""
+compile = """
+sed -e "/^am__append_1/ s/doc//" -i Makefile
+make -j$JOBS
+"""

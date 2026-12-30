@@ -1,0 +1,46 @@
+[package]
+name = "fcitx5"
+version = "5.1.23"
+release = 1
+arch = "x86_64"
+description = "Next-generation input method framework with Wayland and X11 support"
+homepage = "https://fcitx-im.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["slfs", "ime", "desktop", "wayland"]
+multi_arch = "none"
+impact = "session"
+
+[[sources]]
+url = "https://github.com/fcitx/fcitx5/archive/5.1.23/fcitx5-5.1.23.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/facebook/yoga/archive/042f5013152eb81c1552dec945b88f7b95ca350f/yoga-042f5013152eb81c1552dec945b88f7b95ca350f.tar.gz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["cmake", "extra-cmake-modules", "pkgconf", "wayland-protocols"]
+run = ["cairo", "dbus", "enchant", "expat", "fmt", "gdk-pixbuf", "iso-codes", "json-c", "libxkbcommon", "pango", "systemd", "wayland", "xcb-imdkit"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+prepare = """
+tar -xf "$SRCDIR/../yoga-042f5013152eb81c1552dec945b88f7b95ca350f.tar.gz"
+rm -rf third_party/yoga
+mv yoga-042f5013152eb81c1552dec945b88f7b95ca350f -T third_party/yoga
+"""
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -D ENABLE_TEST=OFF \
+      -W no-author "$SRCDIR"
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

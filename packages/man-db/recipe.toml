@@ -1,0 +1,25 @@
+[package]
+name = "man-db"
+version = "2.13.1"
+release = 1
+arch = "x86_64"
+description = "Utility for reading online manual pages (MLFS 13.1 systemd)"
+homepage = "https://man-db.gitlab.io/man-db/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["mlfs", "base", "docs"]
+multi_arch = "none"
+impact = "none"
+backup = ["etc/man_db.conf"]
+
+[[sources]]
+url = "https://download.savannah.gnu.org/releases/man-db/man-db-2.13.1.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["gdbm", "groff", "less", "libpipeline", "zlib", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --docdir=/usr/share/doc/man-db-2.13.1     --sysconfdir=/etc     --disable-setuid     --enable-cache-owner=bin     --with-browser=/usr/bin/lynx     --with-vgrind=/usr/bin/vgrind     --with-grap=/usr/bin/grap
+"""

@@ -1,0 +1,24 @@
+[package]
+name = "psmisc"
+version = "23.7"
+release = 1
+arch = "x86_64"
+description = "Miscellaneous process utilities (fuser, killall, pstree) (MLFS 13.1)"
+homepage = "https://gitlab.com/psmisc/psmisc"
+licenses = ["GPL-2.0-or-later"]
+tags = ["mlfs", "base"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftp.osuosl.org/pub/lfs/lfs-packages/13.1/psmisc-23.7.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["ncurses"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""

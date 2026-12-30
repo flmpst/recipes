@@ -1,0 +1,28 @@
+[package]
+name = "efibootmgr"
+version = "18"
+release = 1
+arch = "x86_64"
+description = "Linux user-space application to modify the UEFI Boot Manager"
+homepage = "https://github.com/rhboot/efibootmgr"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "efi", "boot", "sysadmin"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/rhboot/efibootmgr/archive/18/efibootmgr-18.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc", "pkgconf", "popt"]
+run = ["glibc", "efivar", "popt"]
+
+[build]
+system = "custom"
+compile = """
+make -j"$JOBS" EFIDIR=FlmpLinux EFI_LOADER=grubx64.efi
+"""
+install = """
+make DESTDIR="$PKGDIR" EFIDIR=FlmpLinux install
+"""

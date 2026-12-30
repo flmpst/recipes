@@ -1,0 +1,51 @@
+[package]
+name = "openssl"
+version = "4.0.1"
+release = 1
+arch = "x86_64"
+description = "Open Source toolkit for TLS/SSL and cryptography (MLFS 13.1 multilib)"
+homepage = "https://www.openssl.org/"
+licenses = ["Apache-2.0"]
+tags = ["mlfs", "base", "security"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+backup = ["etc/ssl/openssl.cnf"]
+
+[[sources]]
+url = "https://github.com/openssl/openssl/releases/download/openssl-4.0.1/openssl-4.0.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["perl"]
+run = ["zlib"]
+
+[build]
+system = "custom"
+configure = """
+./config --prefix=/usr     --openssldir=/etc/ssl     --libdir=lib     shared     zlib-dynamic
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" INSTALL_LIBS= MANSUFFIX=ssl install
+if [ -d "$PKGDIR/usr/share/doc/openssl" ]; then
+    mv -v "$PKGDIR/usr/share/doc/openssl" "$PKGDIR/usr/share/doc/openssl-4.0.1"
+else
+    install -dm755 "$PKGDIR/usr/share/doc/openssl-4.0.1"
+fi
+cp -vfr doc/* "$PKGDIR/usr/share/doc/openssl-4.0.1/"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+./config --prefix=/usr     --openssldir=/etc/ssl     --libdir=lib32     shared     zlib-dynamic     no-docs     linux-x86
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" INSTALL_LIBS= install_sw
+"""

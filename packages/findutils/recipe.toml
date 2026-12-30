@@ -1,0 +1,26 @@
+[package]
+name = "findutils"
+version = "4.11.0"
+release = 1
+arch = "x86_64"
+description = "GNU file finding utilities (find, locate, xargs) (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/findutils/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/findutils/findutils-4.11.0.tar.xz"
+skip_verify = true
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --localstatedir=/var/lib/locate
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

@@ -1,0 +1,52 @@
+[package]
+name = "ncurses"
+version = "6.6"
+release = 1
+arch = "x86_64"
+description = "Terminal-independent character screen handling library (MLFS 13.1 multilib)"
+homepage = "https://invisible-island.net/ncurses/"
+licenses = ["MIT"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://invisible-mirror.net/archives/ncurses/ncurses-6.6.tar.gz"
+skip_verify = true
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --mandir=/usr/share/man     --with-shared     --without-debug     --without-normal     --with-cxx-shared     --enable-pc-files     --with-pkg-config-libdir=/usr/lib/pkgconfig
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+sed -e 's/^#if.*XOPEN.*$/#if 1/' -i "$PKGDIR/usr/include/curses.h"
+for lib in ncurses form panel menu; do
+    ln -sfv "lib${lib}w.so" "$PKGDIR/usr/lib/lib${lib}.so"
+    ln -sfv "${lib}w.pc"    "$PKGDIR/usr/lib/pkgconfig/${lib}.pc"
+done
+ln -sfv libncursesw.so "$PKGDIR/usr/lib/libcurses.so"
+install -dm755 "$PKGDIR/usr/share/doc/ncurses-6.6"
+cp -v -R doc/* "$PKGDIR/usr/share/doc/ncurses-6.6/"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" CXX="g++ -m32" ./configure     --prefix=/usr     --host=i686-pc-linux-gnu     --libdir=/usr/lib32     --mandir=/usr/share/man     --with-shared     --without-debug     --without-normal     --with-cxx-shared     --enable-pc-files     --with-pkg-config-libdir=/usr/lib32/pkgconfig
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/lib32/pkgconfig"
+for lib in ncurses form panel menu; do
+    rm -vf "$PKGDIR/usr/lib32/lib${lib}.so"
+    echo "INPUT(-l${lib}w)" > "$PKGDIR/usr/lib32/lib${lib}.so"
+    ln -sfv "${lib}w.pc" "$PKGDIR/usr/lib32/pkgconfig/${lib}.pc"
+done
+rm -vf "$PKGDIR/usr/lib32/libcursesw.so"
+echo "INPUT(-lncursesw)" > "$PKGDIR/usr/lib32/libcursesw.so"
+ln -sfv libncurses.so "$PKGDIR/usr/lib32/libcurses.so"
+rm -rf "$PKGDIR/etc" "$PKGDIR/run" "$PKGDIR/usr/lib" "$PKGDIR/usr/libexec"
+"""

@@ -1,0 +1,29 @@
+[package]
+name = "gzip"
+version = "1.14"
+release = 1
+arch = "x86_64"
+description = "GNU compression utility (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/gzip/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "compression"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/gzip/gzip-1.14.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["bash"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

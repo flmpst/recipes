@@ -1,0 +1,33 @@
+[package]
+name = "fzf"
+version = "0.77.0"
+release = 1
+arch = "x86_64"
+description = "General-purpose command-line fuzzy finder written in Go"
+homepage = "https://github.com/junegunn/fzf"
+licenses = ["MIT"]
+tags = ["external", "cli", "search", "go"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/junegunn/fzf/archive/v0.77.0/fzf-0.77.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["go"]
+run = ["glibc", "bash"]
+
+[build]
+system = "go"
+compile = """
+export CGO_ENABLED=1
+go build -trimpath -ldflags="-s -w -X main.version=0.77.0 -X main.revision=flmplinux" -o fzf .
+"""
+install = """
+install -vDm755 fzf -t "$PKGDIR/usr/bin/"
+install -vDm755 bin/fzf-tmux -t "$PKGDIR/usr/bin/"
+install -vDm644 man/man1/fzf.1 man/man1/fzf-tmux.1 -t "$PKGDIR/usr/share/man/man1/"
+install -vDm644 shell/*.bash shell/*.zsh shell/*.fish -t "$PKGDIR/usr/share/fzf/"
+install -vDm644 plugin/fzf.vim -t "$PKGDIR/usr/share/vim/vimfiles/plugin/"
+"""

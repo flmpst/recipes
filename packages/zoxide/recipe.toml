@@ -1,0 +1,32 @@
+[package]
+name = "zoxide"
+version = "0.11.0"
+release = 1
+arch = "x86_64"
+description = "Smarter cd command inspired by z and autojump"
+homepage = "https://github.com/ajeetdsouza/zoxide"
+licenses = ["MIT"]
+tags = ["external", "cli", "shell", "rust"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/ajeetdsouza/zoxide/archive/v0.11.0/zoxide-0.11.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["rust"]
+run = ["glibc"]
+
+[build]
+system = "cargo"
+compile = """
+cargo build --release --locked
+"""
+install = """
+install -vDm755 target/release/zoxide -t "$PKGDIR/usr/bin/"
+install -vDm644 man/man1/*.1 -t "$PKGDIR/usr/share/man/man1/"
+install -vDm644 contrib/completions/zoxide.bash "$PKGDIR/usr/share/bash-completion/completions/zoxide"
+install -vDm644 contrib/completions/zoxide.fish -t "$PKGDIR/usr/share/fish/vendor_completions.d/"
+install -vDm644 contrib/completions/_zoxide -t "$PKGDIR/usr/share/zsh/site-functions/"
+"""

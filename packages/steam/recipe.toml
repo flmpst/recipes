@@ -1,0 +1,40 @@
+[package]
+name = "steam"
+version = "1.0.0.87"
+release = 1
+arch = "x86_64"
+description = "Valve Steam digital distribution client launcher"
+homepage = "https://store.steampowered.com/"
+licenses = ["Proprietary"]
+tags = ["glfs", "gaming", "steam", "multilib"]
+multi_arch = "none"
+impact = "none"
+notices = [
+    "Requires 32-bit multilib graphics and runtime libraries (glibc:i386, libdrm:i386, mesa:i386, vulkan-loader:i386).",
+]
+
+[[sources]]
+url = "https://repo.steampowered.com/steam/archive/precise/steam_1.0.0.87.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make"]
+run = ["bash", "curl", "desktop-file-utils", "mesa", "vulkan-loader", "xdg-user-dirs"]
+
+[build]
+system = "custom"
+prepare = """
+ln -sf /usr/bin/true steamdeps
+"""
+compile = """
+:
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+if [ -d "$PKGDIR/usr/share/doc/steam" ]; then
+    mv -v "$PKGDIR/usr/share/doc/steam" "$PKGDIR/usr/share/doc/steam-1.0.0.87"
+fi
+if ls subprojects/steam-devices/*.rules >/dev/null 2>&1; then
+    install -vDm644 subprojects/steam-devices/*.rules -t "$PKGDIR/usr/lib/udev/rules.d/"
+fi
+"""

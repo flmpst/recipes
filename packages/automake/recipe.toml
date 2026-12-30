@@ -1,0 +1,30 @@
+[package]
+name = "automake"
+version = "1.18.1"
+release = 1
+arch = "noarch"
+description = "GNU tool for automatically generating Makefile.in files (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/automake/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/automake/automake-1.18.1.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["autoconf", "perl"]
+
+[build]
+system = "autotools"
+strip = false
+auto_elf_deps = false
+configure = """
+./configure --prefix=/usr --docdir=/usr/share/doc/automake-1.18.1
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

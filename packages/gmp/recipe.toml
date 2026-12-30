@@ -1,0 +1,58 @@
+[package]
+name = "gmp"
+version = "6.3.0"
+release = 1
+arch = "x86_64"
+description = "GNU Multiple Precision Arithmetic Library (MLFS 13.1 multilib)"
+homepage = "https://gmplib.org/"
+licenses = ["GPL-2.0-or-later", "LGPL-3.0-or-later"]
+tags = ["mlfs", "base", "toolchain"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/gmp/gmp-6.3.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "m4"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+prepare = """
+sed -i '/long long t1;/,+1s/()/(...)/' configure
+"""
+configure = """
+./configure --prefix=/usr     --enable-cxx     --disable-static     --docdir=/usr/share/doc/gmp-6.3.0
+"""
+compile = '''
+make -j$JOBS
+make html
+'''
+install = """
+make DESTDIR="$PKGDIR" install
+make DESTDIR="$PKGDIR" install-html
+rm -f "$PKGDIR/usr/share/info/dir"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+strip_non_lib = false
+prepare = """
+sed -i '/long long t1;/,+1s/()/(...)/' configure
+"""
+configure = """
+CFLAGS="-m32 -O2 -pedantic -fomit-frame-pointer -mtune=generic -march=i686" CXXFLAGS="-m32 -O2 -pedantic -fomit-frame-pointer -mtune=generic -march=i686" ABI="32" PKG_CONFIG_PATH="/usr/lib32/pkgconfig" ./configure --prefix=/usr     --host=i686-pc-linux-gnu     --disable-static     --enable-cxx     --libdir=/usr/lib32     --includedir=/usr/include/m32/gmp
+"""
+compile = '''
+sed -i 's/$(exec_prefix)\/include/$(includedir)/' Makefile
+make -j$JOBS
+'''
+install = """
+make DESTDIR="$PWD/DESTDIR" install
+install -dm755 "$PKGDIR/usr/lib32" "$PKGDIR/usr/include/m32/gmp"
+cp -a DESTDIR/usr/lib32/* "$PKGDIR/usr/lib32/"
+cp -a DESTDIR/usr/include/m32/gmp/* "$PKGDIR/usr/include/m32/gmp/"
+rm -rf DESTDIR
+"""

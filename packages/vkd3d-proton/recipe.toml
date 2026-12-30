@@ -1,0 +1,117 @@
+[package]
+name = "vkd3d-proton"
+version = "3.0.1"
+release = 1
+arch = "x86_64"
+description = "Vulkan-based Direct3D 12 translation layer for Wine and Proton"
+homepage = "https://github.com/HansKristian-Work/vkd3d-proton"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["glfs", "gaming", "wine", "vulkan", "direct3d12"]
+multi_arch = "none"
+impact = "none"
+notices = [
+    "DLLs are installed under /usr/lib/vkd3d-proton/{win64,win32} for linking into a Wine prefix.",
+]
+
+[[sources]]
+url = "https://github.com/HansKristian-Work/vkd3d-proton/archive/v3.0.1/vkd3d-proton-3.0.1.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/f88a2d766840fc825af1fc065977953ba1fa4a91.tar.gz"
+filename = "SPIRV-Headers-f88a2d766840fc825af1fc065977953ba1fa4a91.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/Vulkan-Headers/archive/8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz"
+filename = "Vulkan-Headers-8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/HansKristian-Work/dxil-spirv/archive/31ecc70656cbfb30f5fb6ea1a6b67a0e89424346.tar.gz"
+filename = "dxil-spirv-31ecc70656cbfb30f5fb6ea1a6b67a0e89424346.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Cross/archive/4b7bcb7e5cf71015b3299088d22004bfe4e13a5e.tar.gz"
+filename = "SPIRV-Cross-4b7bcb7e5cf71015b3299088d22004bfe4e13a5e.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Tools/archive/64f5770f59db933d46b9cad6edc42b4186409ef4.tar.gz"
+filename = "SPIRV-Tools-64f5770f59db933d46b9cad6edc42b4186409ef4.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/doitsujin/dxbc-spirv/archive/29c93aeecd55533a357fdd7c95be5587d1c1f506.tar.gz"
+filename = "dxbc-spirv-29c93aeecd55533a357fdd7c95be5587d1c1f506.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/c8ad050fcb29e42a2f57d9f59e97488f465c436d.tar.gz"
+filename = "SPIRV-Headers-c8ad050fcb29e42a2f57d9f59e97488f465c436d.tar.gz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "glslang", "mingw-w64-gcc"]
+run = ["wine", "vulkan-loader"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+prepare = """
+mkdir -p _sub
+tar -xf "$SRCDIR/../SPIRV-Headers-f88a2d766840fc825af1fc065977953ba1fa4a91.tar.gz" -C _sub
+tar -xf "$SRCDIR/../Vulkan-Headers-8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz" -C _sub
+tar -xf "$SRCDIR/../dxil-spirv-31ecc70656cbfb30f5fb6ea1a6b67a0e89424346.tar.gz" -C _sub
+tar -xf "$SRCDIR/../SPIRV-Cross-4b7bcb7e5cf71015b3299088d22004bfe4e13a5e.tar.gz" -C _sub
+tar -xf "$SRCDIR/../SPIRV-Tools-64f5770f59db933d46b9cad6edc42b4186409ef4.tar.gz" -C _sub
+tar -xf "$SRCDIR/../dxbc-spirv-29c93aeecd55533a357fdd7c95be5587d1c1f506.tar.gz" -C _sub
+tar -xf "$SRCDIR/../SPIRV-Headers-c8ad050fcb29e42a2f57d9f59e97488f465c436d.tar.gz" -C _sub
+
+rm -rf khronos/SPIRV-Headers khronos/Vulkan-Headers subprojects/dxil-spirv
+cp -RT _sub/SPIRV-Headers-f88a2d766840fc825af1fc065977953ba1fa4a91 khronos/SPIRV-Headers
+mv -T _sub/Vulkan-Headers-* khronos/Vulkan-Headers
+mv -T _sub/dxil-spirv-* subprojects/dxil-spirv
+rm -rf subprojects/dxil-spirv/third_party/SPIRV-Cross \
+       subprojects/dxil-spirv/third_party/spirv-headers \
+       subprojects/dxil-spirv/third_party/SPIRV-Tools \
+       subprojects/dxil-spirv/subprojects/dxbc-spirv
+mv -T _sub/SPIRV-Cross-* subprojects/dxil-spirv/third_party/SPIRV-Cross
+mv -T _sub/SPIRV-Headers-f88a2d766840fc825af1fc065977953ba1fa4a91 subprojects/dxil-spirv/third_party/spirv-headers
+mv -T _sub/SPIRV-Tools-* subprojects/dxil-spirv/third_party/SPIRV-Tools
+mv -T _sub/dxbc-spirv-* subprojects/dxil-spirv/subprojects/dxbc-spirv
+rm -rf subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers
+mv -T _sub/SPIRV-Headers-c8ad050fcb29e42a2f57d9f59e97488f465c436d subprojects/dxil-spirv/subprojects/dxbc-spirv/submodules/spirv_headers
+rm -rf _sub
+
+sed "165s/.*/  command : ['echo', '0'],/" -i meson.build
+"""
+configure = """
+meson setup build-win64 \
+            --cross-file=build-win64.txt \
+            --buildtype=release \
+            --prefix="$PWD/stage-win64"
+meson setup build-win32 \
+            --cross-file=build-win32.txt \
+            --buildtype=release \
+            --prefix="$PWD/stage-win32"
+"""
+compile = """
+ninja -C build-win64
+ninja -C build-win32
+"""
+install = """
+ninja -C build-win64 install
+ninja -C build-win32 install
+install -vDm755 stage-win64/bin/*.dll -t "$PKGDIR/usr/lib/vkd3d-proton/win64/"
+install -vDm755 stage-win32/bin/*.dll -t "$PKGDIR/usr/lib/vkd3d-proton/win32/"
+"""

@@ -1,0 +1,30 @@
+[package]
+name = "pkgbuilder"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+description = "FlmpLinux declarative TOML recipe builder for .flp v2 packages"
+homepage = "https://github.com/flmpst/pkgbuilder"
+licenses = ["MIT"]
+tags = ["flmp", "base", "devel", "package-manager"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "git+https://github.com/flmpst/pkgbuilder.git"
+ref = "main"
+
+[depends]
+build = ["go", "git"]
+run = ["bash", "binutils", "coreutils", "file", "tar", "xz", "zstd", "gzip", "bzip2", "patch", "git"]
+
+[build]
+system = "custom"
+strip = false
+compile = """
+go mod tidy
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o pkgbuilder ./cmd/pkgbuilder
+"""
+install = """
+install -vDm755 pkgbuilder "$PKGDIR/usr/bin/pkgbuilder"
+"""

@@ -1,0 +1,63 @@
+[package]
+name = "bzip2"
+version = "1.0.8"
+release = 1
+arch = "x86_64"
+description = "High-quality data compressor (MLFS 13.1 multilib)"
+homepage = "https://sourceware.org/bzip2/"
+licenses = ["bzip2-1.0.6"]
+tags = ["mlfs", "base", "compression"]
+essential = true
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://www.sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://www.linuxfromscratch.org/patches/downloads/bzip2/bzip2-1.0.8-install_docs-1.patch"
+no_extract = true
+skip_verify = true
+
+[build]
+system = "custom"
+prepare = '''
+patch -Np1 -i "$SRCDIR/../bzip2-1.0.8-install_docs-1.patch"
+sed -i 's@\(ln -s -f \)$(PREFIX)/bin/@\1@' Makefile
+sed -i "s@(PREFIX)/man@(PREFIX)/share/man@g" Makefile
+'''
+configure = ""
+compile = """
+make -j$JOBS -f Makefile-libbz2_so
+make clean
+make -j$JOBS
+"""
+install = """
+make PREFIX="$PKGDIR/usr" install
+install -dm755 "$PKGDIR/usr/lib" "$PKGDIR/usr/bin"
+cp -av libbz2.so.* "$PKGDIR/usr/lib/"
+ln -sfv libbz2.so.1.0.8 "$PKGDIR/usr/lib/libbz2.so"
+ln -sfv libbz2.so.1.0.8 "$PKGDIR/usr/lib/libbz2.so.1"
+cp -v bzip2-shared "$PKGDIR/usr/bin/bzip2"
+for i in bzcat bunzip2; do
+    ln -sfv bzip2 "$PKGDIR/usr/bin/$i"
+done
+rm -fv "$PKGDIR/usr/lib/libbz2.a"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+prepare = """
+sed -e "s/^CC=.*/CC=gcc -m32/" -i Makefile Makefile-libbz2_so
+"""
+configure = ""
+compile = """
+make -j$JOBS -f Makefile-libbz2_so
+"""
+install = """
+install -vDm755 libbz2.so.1.0.8 "$PKGDIR/usr/lib32/libbz2.so.1.0.8"
+ln -sfv libbz2.so.1.0.8 "$PKGDIR/usr/lib32/libbz2.so"
+ln -sfv libbz2.so.1.0.8 "$PKGDIR/usr/lib32/libbz2.so.1"
+ln -sfv libbz2.so.1.0.8 "$PKGDIR/usr/lib32/libbz2.so.1.0"
+"""

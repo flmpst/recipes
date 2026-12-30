@@ -1,0 +1,24 @@
+[package]
+name = "patch"
+version = "2.8"
+release = 1
+arch = "x86_64"
+description = "GNU utility for applying diff files to originals (MLFS 13.1)"
+homepage = "https://savannah.gnu.org/projects/patch/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/patch/patch-2.8.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["attr"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""

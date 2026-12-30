@@ -1,0 +1,29 @@
+[package]
+name = "lazygit"
+version = "0.68.0"
+release = 1
+arch = "x86_64"
+description = "Simple terminal UI for Git commands"
+homepage = "https://github.com/jesseduffield/lazygit"
+licenses = ["MIT"]
+tags = ["external", "cli", "git", "tui", "go"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/jesseduffield/lazygit/archive/v0.68.0/lazygit-0.68.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["go"]
+run = ["glibc", "git"]
+
+[build]
+system = "go"
+compile = """
+export CGO_ENABLED=1
+go build -trimpath -ldflags="-s -w -X main.version=0.68.0 -X main.buildSource=flmplinux" -o lazygit .
+"""
+install = """
+install -vDm755 lazygit -t "$PKGDIR/usr/bin/"
+"""

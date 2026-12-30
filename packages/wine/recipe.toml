@@ -1,0 +1,42 @@
+[package]
+name = "wine"
+version = "11.22"
+release = 1
+arch = "x86_64"
+description = "Compatibility layer for running Windows applications on Linux (WoW64 x86_64+i386)"
+homepage = "https://www.winehq.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["glfs", "gaming", "wine", "wow64"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://dl.winehq.org/wine/source/11.x/wine-11.22.tar.xz"
+skip_verify = true
+
+[[sources]]
+url = "https://www.linuxfromscratch.org/glfs/view/13.1/download/wine/wine-11.22-avoid_idata_section-1.patch"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["bison", "flex", "pkgconf", "mingw-w64-gcc"]
+run = ["freetype", "fontconfig", "libx11", "libxext", "wayland", "vulkan-loader", "alsa-lib", "pulseaudio", "gnutls"]
+
+[build]
+system = "autotools"
+out_of_tree = true
+prepare = """
+patch -Np1 -i "$SRCDIR/../wine-11.22-avoid_idata_section-1.patch"
+"""
+configure = """
+"$SRCDIR/configure" --prefix=/usr \
+                    --disable-tests \
+                    --enable-archs=x86_64,i386
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

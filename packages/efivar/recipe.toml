@@ -1,0 +1,30 @@
+[package]
+name = "efivar"
+version = "39"
+release = 1
+arch = "x86_64"
+description = "Tools and libraries to manipulate UEFI variables"
+homepage = "https://github.com/rhboot/efivar"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "efi", "boot", "library"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/rhboot/efivar/archive/39/efivar-39.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make -j"$JOBS" ENABLE_DOCS=0
+"""
+install = """
+make DESTDIR="$PKGDIR" ENABLE_DOCS=0 LIBDIR=/usr/lib install
+install -vDm644 docs/efivar.1 -t "$PKGDIR/usr/share/man/man1/"
+install -vDm644 docs/*.3 -t "$PKGDIR/usr/share/man/man3/"
+"""

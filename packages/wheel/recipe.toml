@@ -1,0 +1,31 @@
+[package]
+name = "wheel"
+version = "0.48.0"
+release = 1
+arch = "noarch"
+description = "Built-package format for Python (MLFS 13.1)"
+homepage = "https://wheel.readthedocs.io/"
+licenses = ["MIT"]
+tags = ["mlfs", "base", "python"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://pypi.org/packages/source/w/wheel/wheel-0.48.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["python", "flit-core", "packaging"]
+run = ["python", "packaging"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+configure = ""
+compile = """
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+"""
+install = """
+pip3 install --no-index --find-links dist --no-user --no-deps --root="$PKGDIR" --prefix=/usr wheel
+"""

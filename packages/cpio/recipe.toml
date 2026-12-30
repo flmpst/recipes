@@ -1,0 +1,36 @@
+[package]
+name = "cpio"
+version = "2.15"
+release = 1
+arch = "x86_64"
+description = "GNU cpio — tool to copy files into or out of a cpio or tar archive"
+homepage = "https://www.gnu.org/software/cpio/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["blfs", "base", "boot", "archive"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://ftp.gnu.org/gnu/cpio/cpio-2.15.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+prepare = """
+# GCC 15 C23 strict function pointer prototype fix (BLFS 13.1)
+sed -e '/^extern int (\\*xstat)/s/()/(const char * restrict, struct stat * restrict)/' -i src/extern.h
+sed -e '/^int (\\*xstat)/s/()/(const char * restrict, struct stat * restrict)/' -i src/global.c
+"""
+configure = """
+./configure --prefix=/usr --enable-mt --with-rmt=/usr/libexec/rmt
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

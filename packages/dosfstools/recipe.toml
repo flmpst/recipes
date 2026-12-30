@@ -1,0 +1,35 @@
+[package]
+name = "dosfstools"
+version = "4.2"
+release = 1
+arch = "x86_64"
+description = "FAT/VFAT filesystem utilities (mkfs.fat, fsck.fat) for EFI System Partitions"
+homepage = "https://github.com/dosfstools/dosfstools"
+licenses = ["GPL-3.0-or-later"]
+tags = ["blfs", "filesystem", "efi", "boot"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/dosfstools/dosfstools/releases/download/v4.2/dosfstools-4.2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --sbindir=/usr/sbin \
+            --enable-compat-symlinks \
+            --mandir=/usr/share/man \
+            --docdir=/usr/share/doc/dosfstools-4.2
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

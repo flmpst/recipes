@@ -1,0 +1,46 @@
+[package]
+name = "alacritty"
+version = "0.17.0"
+release = 1
+arch = "x86_64"
+description = "Cross-platform, OpenGL GPU-accelerated terminal emulator"
+homepage = "https://alacritty.org/"
+licenses = ["Apache-2.0", "MIT"]
+tags = ["slfs", "desktop", "terminal", "rust"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/alacritty/alacritty/archive/v0.17.0/alacritty-0.17.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["rust", "cmake", "pkgconf", "ncurses", "freetype", "fontconfig", "libxcb"]
+run = ["freetype", "fontconfig", "libxkbcommon", "mesa", "wayland", "libxcb"]
+
+[build]
+system = "cargo"
+compile = """
+cargo build --release
+if command -v scdoc >/dev/null 2>&1; then
+    for f in extra/man/*.scd; do
+        scdoc < "$f" > "${f%.*}"
+    done
+fi
+"""
+install = """
+install -vDm755 target/release/alacritty -t "$PKGDIR/usr/bin/"
+install -vDm644 extra/linux/Alacritty.desktop -t "$PKGDIR/usr/share/applications/"
+install -vDm644 extra/logo/alacritty-term.svg "$PKGDIR/usr/share/icons/hicolor/scalable/apps/Alacritty.svg"
+install -vdm755 "$PKGDIR/usr/share/terminfo"
+tic -o "$PKGDIR/usr/share/terminfo" -xe alacritty,alacritty-direct extra/alacritty.info
+install -vDm644 extra/completions/alacritty.bash "$PKGDIR/usr/share/bash-completion/completions/alacritty"
+install -vDm644 extra/completions/_alacritty -t "$PKGDIR/usr/share/zsh/site-functions/"
+install -vDm644 extra/completions/alacritty.fish -t "$PKGDIR/usr/share/fish/vendor_completions.d/"
+for f in extra/man/*.1 extra/man/*.5; do
+    if [ -f "$f" ]; then
+        install -vDm644 "$f" -t "$PKGDIR/usr/share/man/man${f##*.}/"
+    fi
+done
+install -vDm644 README.md docs/* -t "$PKGDIR/usr/share/doc/alacritty-0.17.0/"
+"""

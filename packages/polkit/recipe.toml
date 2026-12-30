@@ -1,0 +1,63 @@
+post_commit = """
+if [ -f /usr/lib/polkit-1/polkit-agent-helper-1 ]; then
+    chown root:root /usr/lib/polkit-1/polkit-agent-helper-1
+    chmod 4755 /usr/lib/polkit-1/polkit-agent-helper-1
+fi
+if [ -f /usr/bin/pkexec ]; then
+    chown root:root /usr/bin/pkexec
+    chmod 4755 /usr/bin/pkexec
+fi
+"""
+
+[package]
+name = "polkit"
+version = "128"
+release = 1
+arch = "x86_64"
+description = "Application development toolkit for controlling system-wide privileges (BLFS trunk systemd)"
+homepage = "https://github.com/polkit-org/polkit"
+licenses = ["LGPL-2.0-or-later"]
+tags = ["blfs", "security", "pam", "desktop", "systemd"]
+multi_arch = "none"
+impact = "session"
+backup = ["etc/pam.d/polkit-1"]
+
+[[sources]]
+url = "https://github.com/polkit-org/polkit/archive/128/polkit-128.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gettext"]
+run = ["glibc", "glib", "duktape", "linux-pam", "systemd", "expat"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D man=false \
+    -D session_tracking=logind \
+    -D tests=false \
+    -D js_engine=duktape
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+chmod 4755 "$PKGDIR/usr/bin/pkexec" "$PKGDIR/usr/lib/polkit-1/polkit-agent-helper-1"
+install -vdm755 "$PKGDIR/etc/pam.d"
+cat > "$PKGDIR/etc/pam.d/polkit-1" << "EOF"
+# Begin /etc/pam.d/polkit-1
+
+auth     include        system-auth
+account  include        system-account
+password include        system-password
+session  include        system-session
+
+# End /etc/pam.d/polkit-1
+EOF
+chmod 644 "$PKGDIR/etc/pam.d/polkit-1"
+"""

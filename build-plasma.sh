@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export TMPDIR="${TMPDIR:-/var/tmp}"
+JOBS="${JOBS:-8}"
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+SKIP_OPTIONAL="${SKIP_OPTIONAL:-}"
+
+PKGS=(
+    "kdecoration"
+    "libkscreen"
+    "libksysguard"
+    "breeze"
+    "breeze-gtk"
+    "layer-shell-qt"
+    "plasma-activities"
+    "libplasma"
+    "kscreenlocker"
+    "kglobalacceld"
+    "kwayland"
+    "aurorae"
+    "knighttime"
+    "plasma-keyboard"
+    "kwin"
+    "plasma5support"
+    "plasma-activities-stats"
+    "kpipewire"
+    "union"
+    "plasma-workspace"
+    "plasma-disks"
+    "bluedevil"
+    "kde-gtk-config"
+    "kmenuedit"
+    "kscreen"
+    "kwallet-pam"
+    "kwrited"
+    "milou"
+    "plasma-nm"
+    "plasma-pa"
+    "plasma-workspace-wallpapers"
+    "polkit-kde-agent-1"
+    "powerdevil"
+    "plasma-desktop"
+    "ksshaskpass"
+    "sddm-kcm"
+    "kactivitymanagerd"
+    "plasma-integration"
+    "xdg-desktop-portal-kde"
+    "drkonqi"
+    "plasma-vault"
+    "kde-cli-tools"
+    "systemsettings"
+    "plasma-firewall"
+    "plasma-systemmonitor"
+    "qqc2-breeze-style"
+    "ksystemstats"
+    "oxygen-sounds"
+    "kdeplasma-addons"
+    "plasma-welcome"
+    "ocean-sound-theme"
+    "print-manager"
+    "oxygen"
+    "spectacle"
+    "plasma-setup"
+    "kinfocenter"
+    "plasma-thunderbolt"
+)
+
+for pkg in "${PKGS[@]}"; do
+    if [[ " $SKIP_OPTIONAL " == *" $pkg "* ]]; then
+        echo "[SKIP] $pkg"
+        continue
+    fi
+    echo "=== Building Plasma: $pkg ==="
+    pushd "$ROOT_DIR/$pkg" >/dev/null
+    pkgbuilder b -j "$JOBS"
+    sudo fmpm install "./${pkg}-6.8.4-1-x86_64.flp"
+    popd >/dev/null
+done
+
+echo "=== KDE Plasma 6.8.4 build complete ==="

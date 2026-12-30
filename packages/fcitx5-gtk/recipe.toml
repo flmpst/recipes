@@ -1,0 +1,45 @@
+post_commit = """
+if command -v gtk-query-immodules-3.0 >/dev/null 2>&1; then
+    gtk-query-immodules-3.0 --update-cache
+fi
+"""
+
+[package]
+name = "fcitx5-gtk"
+version = "5.1.7"
+release = 1
+arch = "x86_64"
+description = "GTK 3 and GTK 4 input method modules for Fcitx 5"
+homepage = "https://github.com/fcitx/fcitx5-gtk"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["slfs", "ime", "gtk"]
+multi_arch = "none"
+impact = "session"
+
+[[sources]]
+url = "https://github.com/fcitx/fcitx5-gtk/archive/5.1.7/fcitx5-gtk-5.1.7.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "extra-cmake-modules", "gobject-introspection", "pkgconf"]
+run = ["fcitx5", "gtk3", "gtk4"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -D ENABLE_GIR=ON \
+      -D ENABLE_GTK2_IM_MODULE=OFF \
+      -D ENABLE_GTK3_IM_MODULE=ON \
+      -D ENABLE_GTK4_IM_MODULE=ON \
+      -W no-author "$SRCDIR"
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

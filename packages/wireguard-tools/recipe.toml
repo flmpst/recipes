@@ -1,0 +1,35 @@
+[package]
+name = "wireguard-tools"
+version = "1.0.20260223"
+release = 1
+arch = "x86_64"
+description = "Userspace configuration tools (wg, wg-quick) and systemd units for WireGuard"
+homepage = "https://www.wireguard.com/"
+licenses = ["GPL-2.0-only"]
+tags = ["external", "network", "vpn", "security"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://git.zx2c4.com/wireguard-tools/snapshot/wireguard-tools-1.0.20260223.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc"]
+run = ["glibc", "bash", "iproute2"]
+
+[build]
+system = "custom"
+compile = """
+make -C src -j"$JOBS"
+"""
+install = """
+make -C src DESTDIR="$PKGDIR" \
+     PREFIX=/usr \
+     SYSCONFDIR=/etc \
+     SYSTEMDUNITDIR=/usr/lib/systemd/system \
+     WITH_BASHCOMPLETION=yes \
+     WITH_WGQUICK=yes \
+     WITH_SYSTEMDUNITS=yes \
+     install
+"""

@@ -1,0 +1,28 @@
+[package]
+name = "iana-etc"
+version = "20260805"
+release = 1
+arch = "noarch"
+description = "IANA network services and protocols data (MLFS 13.1)"
+homepage = "https://github.com/Mic92/iana-etc"
+licenses = ["MIT"]
+tags = ["mlfs", "base", "network"]
+essential = true
+multi_arch = "foreign"
+impact = "none"
+backup = ["etc/services", "etc/protocols"]
+
+[[sources]]
+url = "https://github.com/Mic92/iana-etc/releases/download/20260805/iana-etc-20260805.tar.gz"
+skip_verify = true
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+configure = ""
+compile = ""
+install = """
+install -vDm644 services  "$PKGDIR/etc/services"
+install -vDm644 protocols "$PKGDIR/etc/protocols"
+"""

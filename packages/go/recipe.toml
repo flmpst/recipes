@@ -1,0 +1,44 @@
+[package]
+name = "go"
+version = "1.27.3"
+release = 1
+arch = "x86_64"
+description = "The Go programming language compiler and standard library"
+homepage = "https://go.dev/"
+licenses = ["BSD-3-Clause"]
+tags = ["slfs", "devel", "compiler", "go"]
+multi_arch = "none"
+impact = "none"
+notices = [
+    "Bootstraps using the installed Go toolchain (GOROOT_BOOTSTRAP defaults to $(go env GOROOT)).",
+]
+
+[[sources]]
+url = "https://github.com/golang/go/archive/go1.27.3/go-go1.27.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["go", "gcc", "bash"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+strip = false
+compile = """
+export GOROOT_BOOTSTRAP="${GOROOT_BOOTSTRAP:-$(go env GOROOT)}"
+cd src
+CGO_ENABLED=1 GOROOT_FINAL=/opt/go-1.27.3 sh make.bash -v
+"""
+install = """
+install -vdm755 "$PKGDIR/opt/go-1.27.3" "$PKGDIR/usr/bin" "$PKGDIR/usr/share/doc"
+ln -sfvn go-1.27.3 "$PKGDIR/opt/go"
+for d in bin pkg src lib misc api test; do
+    cp -a "$d" "$PKGDIR/opt/go-1.27.3/"
+done
+install -vDm644 go.env -t "$PKGDIR/opt/go-1.27.3/"
+ln -svf /opt/go/bin/go "$PKGDIR/usr/bin/go"
+ln -svf /opt/go/bin/gofmt "$PKGDIR/usr/bin/gofmt"
+rm -rf "$PKGDIR/opt/go-1.27.3/pkg/bootstrap" \
+       "$PKGDIR/opt/go-1.27.3/pkg/obj/go-build"
+cp -a doc "$PKGDIR/usr/share/doc/go-1.27.3"
+"""

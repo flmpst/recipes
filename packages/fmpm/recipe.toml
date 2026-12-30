@@ -1,0 +1,33 @@
+[package]
+name = "fmpm"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+description = "FlmpLinux Package Manager v2 (atomic transactions, path triggers, and dependency solver)"
+homepage = "https://github.com/flmpst/fmpm"
+licenses = ["MIT"]
+tags = ["flmp", "base", "package-manager"]
+essential = true
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "git+https://github.com/flmpst/fmpm.git"
+ref = "main"
+
+[depends]
+build = ["go", "git"]
+run = ["ca-certificates"]
+
+[build]
+system = "custom"
+strip = false
+compile = """
+go mod tidy
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/fmpm ./cmd/fmpm
+"""
+install = """
+install -vDm755 build/fmpm "$PKGDIR/usr/bin/fmpm"
+install -vdm755 "$PKGDIR/usr/lib/fmpm/triggers" "$PKGDIR/etc/fmpm"
+install -vDm644 triggers/*.toml -t "$PKGDIR/usr/lib/fmpm/triggers/"
+"""

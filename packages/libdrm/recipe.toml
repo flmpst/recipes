@@ -1,0 +1,59 @@
+[package]
+name = "libdrm"
+version = "2.4.134"
+release = 1
+arch = "x86_64"
+description = "Userspace interface to kernel DRM services (MLFS/GLFS multilib)"
+homepage = "https://dri.freedesktop.org/libdrm/"
+licenses = ["MIT"]
+tags = ["glfs", "graphics", "drm", "multilib"]
+multi_arch = "same"
+impact = "session"
+
+[[sources]]
+url = "https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["libpciaccess", "systemd"]
+
+[build]
+system = "meson"
+out_of_tree = true
+prepare = """
+sed -i '/not.*system/s/system/cpu_family/' meson.build
+"""
+configure = """
+meson setup --prefix=/usr \
+            --buildtype=release \
+            -D tests=false \
+            -D udev=true \
+            -D valgrind=disabled \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup --prefix=/usr \
+            --libdir=/usr/lib32 \
+            --buildtype=release \
+            --cross-file=lib32 \
+            -D tests=false \
+            -D udev=true \
+            -D valgrind=disabled \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

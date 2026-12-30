@@ -1,0 +1,58 @@
+[package]
+name = "spirv-tools"
+version = "1.4.370.0"
+release = 1
+arch = "x86_64"
+description = "API and commands for processing SPIR-V modules (Khronos Vulkan SDK)"
+homepage = "https://github.com/KhronosGroup/SPIRV-Tools"
+licenses = ["Apache-2.0"]
+tags = ["glfs", "graphics", "vulkan", "spirv", "multilib"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Tools/archive/vulkan-sdk-1.4.370.0/SPIRV-Tools-vulkan-sdk-1.4.370.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "python", "spirv-headers"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D SPIRV_WERROR=OFF \
+      -D BUILD_SHARED_LIBS=ON \
+      -D SPIRV_TOOLS_BUILD_STATIC=OFF \
+      -D SPIRV-Headers_SOURCE_DIR=/usr \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+env = { CC = "gcc -m32", CXX = "g++ -m32", PKG_CONFIG_PATH = "/usr/lib32/pkgconfig" }
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_INSTALL_LIBDIR=lib32 \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D SPIRV_WERROR=OFF \
+      -D BUILD_SHARED_LIBS=ON \
+      -D SPIRV_TOOLS_BUILD_STATIC=OFF \
+      -D SPIRV-Headers_SOURCE_DIR=/usr \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

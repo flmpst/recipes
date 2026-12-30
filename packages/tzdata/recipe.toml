@@ -1,0 +1,43 @@
+[package]
+name = "tzdata"
+version = "2026c"
+release = 1
+arch = "noarch"
+description = "IANA time zone and daylight-saving time data"
+homepage = "https://www.iana.org/time-zones"
+licenses = ["LicenseRef-Public-Domain"]
+tags = ["mlfs", "base", "timezone"]
+essential = true
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://www.iana.org/time-zones/repository/releases/tzdata2026c.tar.gz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["glibc"]
+run = []
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+compile = """
+:
+"""
+install = """
+export PATH="$PATH:/usr/sbin"
+mkdir -p tzwork
+tar -xf "$SRCDIR/tzdata2026c.tar.gz" -C tzwork
+ZONEINFO="$PKGDIR/usr/share/zoneinfo"
+mkdir -pv "$ZONEINFO"/{posix,right}
+for tz in etcetera southamerica northamerica europe africa antarctica asia australasia backward; do
+    zic -L /dev/null          -d "$ZONEINFO"       "tzwork/$tz"
+    zic -L /dev/null          -d "$ZONEINFO/posix" "tzwork/$tz"
+    zic -L tzwork/leapseconds -d "$ZONEINFO/right" "tzwork/$tz"
+done
+cp -v tzwork/zone.tab tzwork/zone1970.tab tzwork/iso3166.tab tzwork/leap-seconds.list "$ZONEINFO/" 2>/dev/null ||     cp -v tzwork/zone.tab tzwork/zone1970.tab tzwork/iso3166.tab "$ZONEINFO/"
+zic -d "$ZONEINFO" -p America/New_York
+"""

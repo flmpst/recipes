@@ -1,0 +1,175 @@
+post_commit = """
+systemd-machine-id-setup || true
+if command -v udevadm >/dev/null 2>&1; then
+    udevadm hwdb --update || true
+fi
+if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reexec || true
+fi
+"""
+
+[package]
+name = "systemd"
+version = "262.2"
+release = 1
+arch = "x86_64"
+description = "System and service manager with PAM and multilib support (BLFS trunk + MLFS)"
+homepage = "https://systemd.io/"
+licenses = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+tags = ["mlfs", "blfs", "base", "init", "multilib"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+backup = [
+    "etc/pam.d/systemd-user",
+    "etc/systemd/journald.conf",
+    "etc/systemd/logind.conf",
+    "etc/systemd/networkd.conf",
+    "etc/systemd/pstore.conf",
+    "etc/systemd/resolved.conf",
+    "etc/systemd/sleep.conf",
+    "etc/systemd/system.conf",
+    "etc/systemd/timesyncd.conf",
+    "etc/systemd/user.conf",
+    "etc/udev/udev.conf",
+]
+
+[[sources]]
+url = "https://github.com/systemd/systemd/archive/v262.2/systemd-262.2.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://anduin.linuxfromscratch.org/LFS/systemd-man-pages-262.2.tar.xz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "gperf", "jinja2", "pkgconf", "linux-pam"]
+run = ["acl", "libcap", "kmod", "util-linux", "openssl", "xz", "zstd", "lz4", "libxcrypt", "linux-pam"]
+
+[build]
+system = "meson"
+out_of_tree = true
+prepare = """
+sed -e 's/GROUP="render"/GROUP="video"/' \
+    -e 's/GROUP="sgx", //' \
+    -i rules.d/50-udev-default.rules.in
+"""
+configure = """
+PAM_OPT=disabled
+PAM_DIR=no
+if [ -f /usr/include/security/pam_modules.h ]; then
+    PAM_OPT=enabled
+    PAM_DIR=/etc/pam.d
+fi
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D default-dnssec=no \
+    -D firstboot=false \
+    -D install-tests=false \
+    -D ldconfig=false \
+    -D sysusers=true \
+    -D rpmmacrosdir=no \
+    -D homed=disabled \
+    -D man=auto \
+    -D mode=release \
+    -D pam="$PAM_OPT" \
+    -D pamconfdir="$PAM_DIR" \
+    -D dev-kvm-mode=0660 \
+    -D nobody-group=nogroup \
+    -D sysupdate=disabled \
+    -D ukify=disabled \
+    -D bootloader=disabled \
+    -D docdir=/usr/share/doc/systemd-262.2
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+install -dm755 "$PKGDIR/usr/share/man" "$PKGDIR/etc/pam.d" "$PKGDIR/etc/systemd/user-environment-generators"
+tar -xf "$SRCDIR/../systemd-man-pages-262.2.tar.xz" \
+    --no-same-owner --strip-components=1 \
+    -C "$PKGDIR/usr/share/man"
+
+cat > "$PKGDIR/etc/pam.d/systemd-user" << "EOF"
+# Begin /etc/pam.d/systemd-user
+
+account  required    pam_access.so
+account  include     system-account
+
+session  required    pam_env.so
+session  required    pam_limits.so
+session  required    pam_loginuid.so
+session  optional    pam_keyinit.so force revoke
+session  optional    pam_systemd.so
+
+auth     required    pam_deny.so
+password required    pam_deny.so
+
+# End /etc/pam.d/systemd-user
+EOF
+
+cat > "$PKGDIR/etc/systemd/user-environment-generators/50-profile.sh" << "EOF"
+#!/usr/bin/env -S -i /usr/bin/bash
+# SPDX-License-Identifier: MIT
+
+. /etc/profile
+
+unset XDG_RUNTIME_DIR
+for i in $(locale); do
+  unset ${i%=*}
+done
+unset SHLVL
+for i in $(declare -pF | awk '{print $3}'); do
+  unset -f $i
+done
+
+python3 << _EOF
+import os
+for var in os.environ:
+  if var in ['LC_CTYPE', '_']:
+    continue
+  print(var + '=' + os.environ[var])
+_EOF
+EOF
+chmod 755 "$PKGDIR/etc/systemd/user-environment-generators/50-profile.sh"
+rm -rf "$PKGDIR/run"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+env = { LANG = "C.UTF-8" }
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    --cross-file=lib32 \
+    -D default-dnssec=no \
+    -D firstboot=false \
+    -D install-tests=false \
+    -D ldconfig=false \
+    -D sysusers=false \
+    -D rpmmacrosdir=no \
+    -D homed=disabled \
+    -D userdb=false \
+    -D man=disabled \
+    -D mode=release \
+    -D pam=disabled \
+    -D pamconfdir=no \
+    -D nobody-group=nogroup \
+    -D sysupdate=disabled \
+    -D ukify=disabled
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PWD/DESTDIR" ninja -C "$BUILDDIR" install
+install -dm755 "$PKGDIR/usr/lib32/pkgconfig"
+cp -av DESTDIR/usr/lib32/libsystemd.so* "$PKGDIR/usr/lib32/"
+cp -av DESTDIR/usr/lib32/libudev.so*    "$PKGDIR/usr/lib32/"
+cp -v  DESTDIR/usr/lib32/pkgconfig/*    "$PKGDIR/usr/lib32/pkgconfig/"
+rm -rf DESTDIR
+"""

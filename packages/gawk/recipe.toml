@@ -1,0 +1,34 @@
+[package]
+name = "gawk"
+version = "5.4.1"
+release = 1
+arch = "x86_64"
+description = "GNU Awk pattern scanning and text processing language (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/gawk/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/gawk/gawk-5.4.1.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["mpfr", "readline"]
+
+[build]
+system = "autotools"
+prepare = """
+sed -i 's/extras//' Makefile.in
+"""
+configure = """
+./configure --prefix=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+ln -sfv gawk.1 "$PKGDIR/usr/share/man/man1/awk.1"
+install -vDm644 doc/{awkforai.txt,*.{eps,pdf,jpg}} -t "$PKGDIR/usr/share/doc/gawk-5.4.1/"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

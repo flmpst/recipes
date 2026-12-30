@@ -1,0 +1,42 @@
+post_commit = """
+if command -v setcap >/dev/null 2>&1 && [ -f /usr/sbin/mtr-packet ]; then
+    setcap cap_net_raw+ep /usr/sbin/mtr-packet || true
+fi
+"""
+
+[package]
+name = "mtr"
+version = "0.96"
+release = 1
+arch = "x86_64"
+description = "Combines the functionality of traceroute and ping into a single CLI diagnostic tool"
+homepage = "https://www.bitwizard.nl/mtr/"
+licenses = ["GPL-2.0-only"]
+tags = ["external", "network", "cli", "debug"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/traviscross/mtr/archive/v0.96/mtr-0.96.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["autoconf", "automake", "pkgconf"]
+run = ["glibc", "ncurses", "jansson", "libcap"]
+
+[build]
+system = "autotools"
+prepare = """
+./bootstrap.sh
+"""
+configure = """
+./configure --prefix=/usr \
+            --sbindir=/usr/sbin \
+            --without-gtk
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

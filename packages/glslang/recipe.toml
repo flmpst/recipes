@@ -1,0 +1,56 @@
+[package]
+name = "glslang"
+version = "1.4.370.0"
+release = 1
+arch = "x86_64"
+description = "Khronos reference front-end for GLSL/ESSL and HLSL to SPIR-V"
+homepage = "https://github.com/KhronosGroup/glslang"
+licenses = ["BSD-3-Clause"]
+tags = ["glfs", "graphics", "vulkan", "shader", "multilib"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/KhronosGroup/glslang/archive/vulkan-sdk-1.4.370.0/glslang-vulkan-sdk-1.4.370.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "python", "spirv-headers", "spirv-tools"]
+run = ["spirv-tools"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D ALLOW_EXTERNAL_SPIRV_TOOLS=ON \
+      -D BUILD_SHARED_LIBS=ON \
+      -D GLSLANG_TESTS=OFF \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+env = { CC = "gcc -m32", CXX = "g++ -m32", PKG_CONFIG_PATH = "/usr/lib32/pkgconfig" }
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_INSTALL_LIBDIR=lib32 \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D ALLOW_EXTERNAL_SPIRV_TOOLS=ON \
+      -D BUILD_SHARED_LIBS=ON \
+      -D GLSLANG_TESTS=OFF \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

@@ -1,0 +1,36 @@
+[package]
+name = "kbd"
+version = "2.10.0"
+release = 1
+arch = "x86_64"
+description = "Keytable files and keyboard utilities for Linux console (MLFS 13.1)"
+homepage = "https://kbd-project.org/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["mlfs", "base"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/utils/kbd/kbd-2.10.0.tar.xz"
+skip_verify = true
+
+[[sources]]
+url = "https://www.linuxfromscratch.org/patches/downloads/kbd/kbd-2.10.0-backspace-1.patch"
+no_extract = true
+skip_verify = true
+
+[build]
+system = "autotools"
+prepare = """
+patch -Np1 -i "$SRCDIR/../kbd-2.10.0-backspace-1.patch"
+sed -i '/RESIZECONS_PROGS=/s/yes/no/' configure
+sed -i 's/resizecons.8 //' docs/man/man8/Makefile.in
+"""
+configure = """
+./configure --prefix=/usr --disable-vlock
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/share/doc/kbd-2.10.0"
+cp -R docs/doc/* "$PKGDIR/usr/share/doc/kbd-2.10.0/"
+"""

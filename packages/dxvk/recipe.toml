@@ -1,0 +1,87 @@
+[package]
+name = "dxvk"
+version = "3.1.1"
+release = 1
+arch = "x86_64"
+description = "Vulkan-based translation layer for Direct3D 8/9/10/11 under Wine"
+homepage = "https://github.com/doitsujin/dxvk"
+licenses = ["Zlib"]
+tags = ["glfs", "gaming", "wine", "vulkan", "direct3d"]
+multi_arch = "none"
+impact = "none"
+notices = [
+    "DLLs are installed under /usr/lib/dxvk/{win64,win32} for linking into a Wine prefix.",
+]
+
+[[sources]]
+url = "https://github.com/doitsujin/dxvk/archive/v3.1.1/dxvk-3.1.1.tar.gz"
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/doitsujin/libdisplay-info/archive/275e6459c7ab1ddd4b125f28d0440716e4888078.tar.gz"
+filename = "libdisplay-info-275e6459c7ab1ddd4b125f28d0440716e4888078.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/SPIRV-Headers/archive/04f10f650d514df88b76d25e83db360142c7b174.tar.gz"
+filename = "SPIRV-Headers-04f10f650d514df88b76d25e83db360142c7b174.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/KhronosGroup/Vulkan-Headers/archive/8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz"
+filename = "Vulkan-Headers-8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz"
+no_extract = true
+skip_verify = true
+
+[[sources]]
+url = "https://github.com/doitsujin/dxbc-spirv/archive/bf14419e5fa7eacb817b7b632f03cb61d61bbad7.tar.gz"
+filename = "dxbc-spirv-bf14419e5fa7eacb817b7b632f03cb61d61bbad7.tar.gz"
+no_extract = true
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "glslang", "mingw-w64-gcc"]
+run = ["wine", "vulkan-loader"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+prepare = """
+mkdir -p _sub
+tar -xf "$SRCDIR/../libdisplay-info-275e6459c7ab1ddd4b125f28d0440716e4888078.tar.gz" -C _sub
+tar -xf "$SRCDIR/../SPIRV-Headers-04f10f650d514df88b76d25e83db360142c7b174.tar.gz" -C _sub
+tar -xf "$SRCDIR/../Vulkan-Headers-8864cdc896bbc2a9b6eb36b3218fc9ef57908d77.tar.gz" -C _sub
+tar -xf "$SRCDIR/../dxbc-spirv-bf14419e5fa7eacb817b7b632f03cb61d61bbad7.tar.gz" -C _sub
+
+rm -rf subprojects/libdisplay-info include/spirv include/vulkan subprojects/dxbc-spirv
+mv -T _sub/libdisplay-info-* subprojects/libdisplay-info
+cp -RT _sub/SPIRV-Headers-* include/spirv
+mv -T _sub/Vulkan-Headers-* include/vulkan
+mv -T _sub/dxbc-spirv-* subprojects/dxbc-spirv
+rm -rf subprojects/dxbc-spirv/submodules/spirv_headers
+mv -T _sub/SPIRV-Headers-* subprojects/dxbc-spirv/submodules/spirv_headers
+rm -rf _sub
+"""
+configure = """
+meson setup build-win64 \
+            --cross-file=build-win64.txt \
+            --buildtype=release \
+            --prefix="$PWD/stage-win64"
+meson setup build-win32 \
+            --cross-file=build-win32.txt \
+            --buildtype=release \
+            --prefix="$PWD/stage-win32"
+"""
+compile = """
+ninja -C build-win64
+ninja -C build-win32
+"""
+install = """
+ninja -C build-win64 install
+ninja -C build-win32 install
+install -vDm755 stage-win64/bin/*.dll -t "$PKGDIR/usr/lib/dxvk/win64/"
+install -vDm755 stage-win32/bin/*.dll -t "$PKGDIR/usr/lib/dxvk/win32/"
+"""

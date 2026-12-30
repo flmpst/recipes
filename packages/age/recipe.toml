@@ -1,0 +1,30 @@
+[package]
+name = "age"
+version = "1.4.0"
+release = 1
+arch = "x86_64"
+description = "Simple, modern, and secure file encryption tool and key generator"
+homepage = "https://age-encryption.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["external", "security", "crypto", "cli", "go"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/FiloSottile/age/archive/v1.4.0/age-1.4.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["go"]
+run = ["glibc"]
+
+[build]
+system = "go"
+compile = """
+export CGO_ENABLED=1
+go build -trimpath -ldflags="-s -w -X main.Version=v1.4.0" -o build/ ./cmd/...
+"""
+install = """
+install -vDm755 build/age build/age-keygen -t "$PKGDIR/usr/bin/"
+install -vDm644 doc/age.1 doc/age-keygen.1 -t "$PKGDIR/usr/share/man/man1/"
+"""

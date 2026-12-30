@@ -1,0 +1,30 @@
+[package]
+name = "flex"
+version = "2.6.4"
+release = 1
+arch = "x86_64"
+description = "Fast lexical analyzer generator (MLFS 13.1)"
+homepage = "https://github.com/westes/flex"
+licenses = ["BSD-2-Clause"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["m4"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --disable-static     --docdir=/usr/share/doc/flex-2.6.4
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+ln -sfv flex   "$PKGDIR/usr/bin/lex"
+ln -sfv flex.1 "$PKGDIR/usr/share/man/man1/lex.1"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

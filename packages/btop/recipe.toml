@@ -1,0 +1,31 @@
+[package]
+name = "btop"
+version = "1.4.7"
+release = 1
+arch = "x86_64"
+description = "Resource monitor showing CPU, memory, disks, network, and processes"
+homepage = "https://github.com/aristocratos/btop"
+licenses = ["Apache-2.0"]
+tags = ["slfs", "cli", "monitor"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/aristocratos/btop/archive/v1.4.7/btop-1.4.7.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+prepare = """
+sed -i 's|doc/btop|&-1.4.7|g' Makefile
+"""
+compile = """
+make -j"$(nproc)"
+"""
+install = """
+make DESTDIR="$PKGDIR" PREFIX=/usr install
+"""

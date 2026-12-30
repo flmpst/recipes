@@ -1,0 +1,36 @@
+[package]
+name = "neovim"
+version = "0.13.0"
+release = 1
+arch = "x86_64"
+description = "Hyperextensible Vim-based text editor with Lua scripting and built-in LSP"
+homepage = "https://neovim.io/"
+licenses = ["Apache-2.0"]
+tags = ["external", "editor", "devel", "cli"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/neovim/neovim/archive/v0.13.0/neovim-0.13.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gettext", "pkgconf", "curl"]
+run = ["glibc", "libuv", "luajit", "msgpack-c", "tree-sitter", "unibilium", "libvterm"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" \
+      -G Ninja \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_INSTALL_PREFIX=/usr \
+      -D USE_BUNDLED=OFF
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

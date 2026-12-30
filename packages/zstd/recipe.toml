@@ -1,0 +1,38 @@
+[package]
+name = "zstd"
+version = "1.5.7"
+release = 1
+arch = "x86_64"
+description = "Zstandard fast real-time compression algorithm (MLFS 13.1 multilib)"
+homepage = "https://facebook.github.io/zstd/"
+licenses = ["BSD-3-Clause", "GPL-2.0-only"]
+tags = ["mlfs", "base", "compression"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz"
+skip_verify = true
+
+[build]
+system = "custom"
+configure = ""
+compile = """
+make -j$JOBS prefix=/usr
+"""
+install = """
+make prefix=/usr DESTDIR="$PKGDIR" install
+rm -fv "$PKGDIR/usr/lib/libzstd.a"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = ""
+compile = """
+CC="gcc -m32" make -j$JOBS prefix=/usr libdir=/usr/lib32
+"""
+install = """
+make prefix=/usr libdir=/usr/lib32 DESTDIR="$PKGDIR" install
+rm -fv "$PKGDIR/usr/lib32/libzstd.a"
+"""

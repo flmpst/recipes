@@ -1,0 +1,62 @@
+name: Lint Recipes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate TOML and shell phases
+        run: |
+          python3 - << 'EOF'
+          from pathlib import Path
+          import subprocess, sys, tomllib
+
+          errors = []
+          recipes = sorted(Path("packages").glob("*/recipe.toml"))
+          print(f"Checking {len(recipes)} recipes...")
+
+          for p in recipes:
+              try:
+                  data = tomllib.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  errors.append(f"{p}: TOML parse error: {e}")
+                  continue
+
+              pkg = data.get("package", {})
+              for req in ("name", "version", "release", "arch"):
+                  if req not in pkg:
+                      errors.append(f"{p}: missing package.{req}")
+
+              scripts = []
+              if "post_commit" in data and isinstance(data["post_commit"], str):
+                  scripts.append(("post_commit", data["post_commit"]))
+              for phase in ("prepare", "configure", "compile", "check", "install"):
+                  val = data.get("build", {}).get(phase)
+                  if isinstance(val, str):
+                      scripts.append((f"build.{phase}", val))
+              for arch, cfg in data.get("arch", {}).items():
+                  for phase in ("prepare", "configure", "compile", "check", "install"):
+                      val = cfg.get(phase)
+                      if isinstance(val, str):
+                          scripts.append((f"arch.{arch}.{phase}", val))
+
+              for label, script in scripts:
+                  r = subprocess.run(["bash", "-n"], input=script, text=True, capture_output=True)
+                  if r.returncode != 0:
+                      errors.append(f"{p} [{label}]: bash -n failed: {r.stderr.strip()}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"All {len(recipes)} recipes passed TOML and bash -n checks.")
+          EOF

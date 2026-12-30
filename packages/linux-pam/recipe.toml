@@ -1,0 +1,115 @@
+[package]
+name = "linux-pam"
+version = "1.7.4"
+release = 1
+arch = "x86_64"
+description = "Pluggable Authentication Modules for Linux with systemd-ready /etc/pam.d base stack (BLFS trunk)"
+homepage = "https://github.com/linux-pam/linux-pam"
+licenses = ["BSD-3-Clause", "GPL-2.0-or-later"]
+tags = ["blfs", "base", "security", "pam", "multilib"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+backup = [
+    "etc/pam.d/system-account",
+    "etc/pam.d/system-auth",
+    "etc/pam.d/system-session",
+    "etc/pam.d/system-password",
+    "etc/pam.d/other",
+]
+
+[[sources]]
+url = "https://github.com/linux-pam/linux-pam/releases/download/v1.7.4/Linux-PAM-1.7.4.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc", "libxcrypt"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D docs=disabled \
+    -D docdir=/usr/share/doc/Linux-PAM-1.7.4
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+chmod 4755 "$PKGDIR/usr/sbin/unix_chkpwd"
+
+install -vdm755 "$PKGDIR/etc/pam.d"
+
+cat > "$PKGDIR/etc/pam.d/system-account" << "EOF"
+# Begin /etc/pam.d/system-account
+
+account   required    pam_unix.so
+
+# End /etc/pam.d/system-account
+EOF
+
+cat > "$PKGDIR/etc/pam.d/system-auth" << "EOF"
+# Begin /etc/pam.d/system-auth
+
+auth      required    pam_unix.so
+
+# End /etc/pam.d/system-auth
+EOF
+
+cat > "$PKGDIR/etc/pam.d/system-session" << "EOF"
+# Begin /etc/pam.d/system-session
+
+session   required    pam_unix.so
+session   required    pam_loginuid.so
+session   optional    pam_systemd.so
+
+# End /etc/pam.d/system-session
+EOF
+
+cat > "$PKGDIR/etc/pam.d/system-password" << "EOF"
+# Begin /etc/pam.d/system-password
+
+password  required    pam_unix.so       yescrypt shadow try_first_pass
+
+# End /etc/pam.d/system-password
+EOF
+
+cat > "$PKGDIR/etc/pam.d/other" << "EOF"
+# Begin /etc/pam.d/other
+
+auth        required        pam_warn.so
+auth        required        pam_deny.so
+account     required        pam_warn.so
+account     required        pam_deny.so
+password    required        pam_warn.so
+password    required        pam_deny.so
+session     required        pam_warn.so
+session     required        pam_deny.so
+
+# End /etc/pam.d/other
+EOF
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --libdir=/usr/lib32 \
+    --buildtype=release \
+    --cross-file=lib32 \
+    -D docs=disabled \
+    -D securedir=/usr/lib32/security
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+rm -rf "$PKGDIR/etc" "$PKGDIR/run" "$PKGDIR/usr/lib" "$PKGDIR/usr/libexec"
+"""

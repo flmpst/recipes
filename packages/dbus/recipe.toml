@@ -1,0 +1,71 @@
+post_commit = """
+dbus-uuidgen --ensure || true
+if [ -f /usr/libexec/dbus-daemon-launch-helper ] && getent group messagebus >/dev/null 2>&1; then
+    chown root:messagebus /usr/libexec/dbus-daemon-launch-helper
+    chmod 4750 /usr/libexec/dbus-daemon-launch-helper
+fi
+"""
+
+[package]
+name = "dbus"
+version = "1.16.6"
+release = 1
+arch = "x86_64"
+description = "Freedesktop.org message bus system with systemd and multilib support (BLFS trunk + MLFS)"
+homepage = "https://www.freedesktop.org/wiki/Software/dbus/"
+licenses = ["AFL-2.1", "GPL-2.0-or-later"]
+tags = ["mlfs", "blfs", "base", "ipc", "multilib"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://dbus.freedesktop.org/releases/dbus/dbus-1.16.6.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["expat", "systemd"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    --wrap-mode=nofallback \
+    -D systemd=enabled
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+ln -sfv /etc/machine-id "$PKGDIR/var/lib/dbus/machine-id"
+if [ -d "$PKGDIR/usr/share/doc/dbus" ]; then
+    mv -v "$PKGDIR/usr/share/doc/dbus" "$PKGDIR/usr/share/doc/dbus-1.16.6"
+fi
+rm -rf "$PKGDIR/run"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --libdir=/usr/lib32 \
+    --buildtype=release \
+    --cross-file=lib32 \
+    --wrap-mode=nofallback \
+    -D systemd=enabled \
+    -D xml_docs=disabled \
+    -D doxygen_docs=disabled
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+rm -rf "$PKGDIR/etc" "$PKGDIR/run" "$PKGDIR/usr/lib" "$PKGDIR/usr/libexec"
+"""

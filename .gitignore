@@ -1,0 +1,6 @@
+*.flp
+*.tar.gz
+*.tar.xz
+*.log
+.DS_Store
+__pycache__/

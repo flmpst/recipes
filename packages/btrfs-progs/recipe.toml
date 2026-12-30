@@ -1,0 +1,35 @@
+[package]
+name = "btrfs-progs"
+version = "7.3"
+release = 1
+arch = "x86_64"
+description = "Btrfs filesystem administration and recovery utilities"
+homepage = "https://btrfs.readthedocs.io/"
+licenses = ["GPL-2.0-only"]
+tags = ["blfs", "filesystem", "btrfs", "storage", "boot"]
+essential = true
+multi_arch = "none"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v7.3.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["pkgconf", "python", "setuptools"]
+run = ["glibc", "lzo", "systemd", "util-linux", "zlib", "zstd", "e2fsprogs"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --disable-static \
+            --disable-documentation
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -vDm644 btrfs-completion "$PKGDIR/usr/share/bash-completion/completions/btrfs"
+"""

@@ -1,0 +1,29 @@
+[package]
+name = "markupsafe"
+version = "3.0.3"
+release = 1
+arch = "x86_64"
+description = "Python module for XML/HTML markup-safe strings (MLFS 13.1)"
+homepage = "https://markupsafe.palletsprojects.com/"
+licenses = ["BSD-3-Clause"]
+tags = ["mlfs", "base", "python"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://pypi.org/packages/source/M/MarkupSafe/markupsafe-3.0.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["python", "setuptools", "wheel"]
+run = ["python"]
+
+[build]
+system = "custom"
+configure = ""
+compile = """
+pip3 wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+"""
+install = """
+pip3 install --no-index --find-links dist --no-user --no-deps --root="$PKGDIR" --prefix=/usr MarkupSafe
+"""

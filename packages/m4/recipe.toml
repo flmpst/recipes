@@ -1,0 +1,25 @@
+[package]
+name = "m4"
+version = "1.4.21"
+release = 1
+arch = "x86_64"
+description = "GNU macro processor (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/m4/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/m4/m4-1.4.21.tar.xz"
+skip_verify = true
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

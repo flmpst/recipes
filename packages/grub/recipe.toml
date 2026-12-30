@@ -1,0 +1,56 @@
+[package]
+name = "grub"
+version = "2.14"
+release = 1
+arch = "x86_64"
+description = "GNU GRUB bootloader (i386-pc, x86_64-efi, and i386-efi) (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/grub/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "bootloader"]
+multi_arch = "none"
+impact = "none"
+backup = ["etc/grub.d/40_custom"]
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/grub/grub-2.14.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["bison", "flex", "python", "gettext", "xz"]
+run = ["xz", "gettext"]
+
+[build]
+system = "custom"
+prepare = """
+sed 's/--image-base/--nonexist-linker-option/' -i configure
+"""
+configure = ""
+compile = """
+unset {C,CPP,CXX,LD}FLAGS
+mkdir -p build-pc build-efi64 build-efi32
+
+(
+    cd build-pc
+    ../configure --prefix=/usr         --sbindir=/usr/sbin         --sysconfdir=/etc         --disable-efiemu         --disable-werror
+    make -j$JOBS
+)
+
+(
+    cd build-efi64
+    ../configure --prefix=/usr         --sbindir=/usr/sbin         --sysconfdir=/etc         --target=x86_64         --with-platform=efi         --disable-efiemu         --disable-werror
+    make -j$JOBS
+)
+
+(
+    cd build-efi32
+    ../configure --prefix=/usr         --sbindir=/usr/sbin         --sysconfdir=/etc         --target=i386         --with-platform=efi         --disable-efiemu         --disable-werror
+    make -j$JOBS
+)
+"""
+install = """
+unset {C,CPP,CXX,LD}FLAGS
+make -C build-pc    DESTDIR="$PKGDIR" install
+make -C build-efi64 DESTDIR="$PKGDIR" install
+make -C build-efi32 DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

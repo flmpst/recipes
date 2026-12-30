@@ -1,0 +1,30 @@
+[package]
+name = "bash"
+version = "5.3"
+release = 1
+arch = "x86_64"
+description = "GNU Bourne-Again Shell (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/bash/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "shell"]
+essential = true
+multi_arch = "none"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/bash/bash-5.3.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["readline", "ncurses"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --without-bash-malloc     --with-installed-readline     --docdir=/usr/share/doc/bash-5.3
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+ln -sfv bash "$PKGDIR/usr/bin/sh"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

@@ -1,0 +1,55 @@
+[package]
+name = "vim"
+version = "9.2.1025"
+release = 1
+arch = "x86_64"
+description = "Vi IMproved text editor (MLFS 13.1)"
+homepage = "https://www.vim.org/"
+licenses = ["Vim"]
+tags = ["mlfs", "base", "editor"]
+multi_arch = "none"
+impact = "none"
+backup = ["etc/vimrc"]
+
+[[sources]]
+url = "https://github.com/vim/vim/archive/v9.2.1025/vim-9.2.1025.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["ncurses", "acl", "attr"]
+
+[build]
+system = "autotools"
+prepare = """
+echo '#define SYS_VIMRC_FILE "/etc/vimrc"' >> src/feature.h
+"""
+configure = """
+./configure --prefix=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+ln -sfv vim "$PKGDIR/usr/bin/vi"
+for L in "$PKGDIR"/usr/share/man/{,*/}man1/vim.1; do
+    if [ -e "$L" ]; then
+        ln -sfv vim.1 "$(dirname "$L")/vi.1"
+    fi
+done
+install -dm755 "$PKGDIR/usr/share/doc" "$PKGDIR/etc"
+ln -sfv ../vim/vim92/doc "$PKGDIR/usr/share/doc/vim-9.2.1025"
+cat > "$PKGDIR/etc/vimrc" << "EOF"
+" Begin /etc/vimrc
+
+source $VIMRUNTIME/defaults.vim
+let skip_defaults_vim=1
+
+set nocompatible
+set backspace=2
+set mouse=
+syntax on
+if (&term == "xterm") || (&term == "putty")
+  set background=dark
+endif
+
+" End /etc/vimrc
+EOF
+"""

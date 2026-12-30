@@ -1,0 +1,48 @@
+[package]
+name = "libcap"
+version = "2.78"
+release = 1
+arch = "x86_64"
+description = "POSIX 1003.1e capabilities library and tools (MLFS 13.1 multilib)"
+homepage = "https://sites.google.com/site/fullycapable/"
+licenses = ["BSD-3-Clause", "GPL-2.0-only"]
+tags = ["mlfs", "base", "security"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+backup = ["etc/security/capability.conf"]
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.78.tar.xz"
+skip_verify = true
+
+[build]
+system = "custom"
+prepare = """
+sed -i '/install -m.*STA/d' libcap/Makefile
+"""
+configure = ""
+compile = """
+make -j$JOBS prefix=/usr lib=lib
+if [ -f /usr/include/security/pam_modules.h ]; then
+    make -C pam_cap
+fi
+"""
+install = """
+make prefix=/usr lib=lib DESTDIR="$PKGDIR" install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+prepare = """
+sed -i '/install -m.*STA/d' libcap/Makefile
+"""
+configure = ""
+compile = """
+make -j$JOBS CC="gcc -m32 -march=i686" -C libcap
+"""
+install = """
+make CC="gcc -m32 -march=i686" lib=lib32 prefix=/usr DESTDIR="$PKGDIR" -C libcap install
+sed -e "s|^libdir=.*|libdir=/usr/lib32|" -i "$PKGDIR/usr/lib32/pkgconfig"/lib{cap,psx}.pc
+chmod -v 755 "$PKGDIR/usr/lib32/libcap.so.2.78"
+"""

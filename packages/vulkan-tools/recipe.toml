@@ -1,0 +1,35 @@
+[package]
+name = "vulkan-tools"
+version = "1.4.370.0"
+release = 1
+arch = "x86_64"
+description = "Vulkan utilities and diagnostic tools (vulkaninfo, vkcube)"
+homepage = "https://github.com/KhronosGroup/Vulkan-Tools"
+licenses = ["Apache-2.0"]
+tags = ["glfs", "graphics", "vulkan", "tools"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/KhronosGroup/Vulkan-Tools/archive/vulkan-sdk-1.4.370.0/Vulkan-Tools-vulkan-sdk-1.4.370.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf", "vulkan-headers", "vulkan-loader", "glslang", "wayland", "wayland-protocols", "libx11"]
+run = ["vulkan-loader", "wayland", "libx11"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -D CMAKE_INSTALL_PREFIX=/usr \
+      -D CMAKE_BUILD_TYPE=Release \
+      -D CMAKE_SKIP_INSTALL_RPATH=ON \
+      -G Ninja "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

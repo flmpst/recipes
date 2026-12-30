@@ -1,0 +1,38 @@
+[package]
+name = "breeze"
+version = "6.8.4"
+release = 1
+arch = "x86_64"
+description = "KDE Plasma 6.8.4 - breeze"
+homepage = "https://kde.org/plasma-desktop/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["kde", "plasma"]
+
+[[sources]]
+# BLFS git MD5: 99c41d95d45eaf3a702e40efdee6c015
+url = "https://download.kde.org/stable/plasma/6.8.4/breeze-6.8.4.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["extra-cmake-modules", "qt6"]
+run = ["qt6"]
+
+[build]
+system = "cmake"
+configure = '''
+cmake -B build -S . \
+    -D CMAKE_INSTALL_PREFIX=/usr \
+    -D CMAKE_INSTALL_LIBEXECDIR=libexec \
+    -D KDE_INSTALL_USE_QT_SYS_PATHS=ON \
+    -D CMAKE_SKIP_INSTALL_RPATH=ON \
+    -D CMAKE_BUILD_TYPE=Release \
+    -D BUILD_QT5=OFF \
+    -D BUILD_TESTING=OFF \
+    -W no-author
+'''
+compile = '''
+cmake --build build -j"$JOBS"
+'''
+install = '''
+DESTDIR="$PKGDIR" cmake --install build
+'''

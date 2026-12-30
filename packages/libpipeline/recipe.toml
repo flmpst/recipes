@@ -1,0 +1,21 @@
+[package]
+name = "libpipeline"
+version = "1.5.8"
+release = 1
+arch = "x86_64"
+description = "C library for manipulating pipelines of subprocesses (MLFS 13.1)"
+homepage = "https://libpipeline.gitlab.io/libpipeline/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://download.savannah.gnu.org/releases/libpipeline/libpipeline-1.5.8.tar.gz"
+skip_verify = true
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr
+"""

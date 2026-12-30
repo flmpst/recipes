@@ -1,0 +1,45 @@
+[package]
+name = "kmod"
+version = "34.2"
+release = 1
+arch = "x86_64"
+description = "Linux kernel module handling libraries and tools (MLFS 13.1 multilib)"
+homepage = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git"
+licenses = ["LGPL-2.1-or-later", "GPL-2.0-or-later"]
+tags = ["mlfs", "base", "kernel"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-34.2.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["zlib", "xz", "zstd", "openssl"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR"     --prefix=/usr     --buildtype=release     -D manpages=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j$JOBS
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR"     --prefix=/usr     --buildtype=release     --cross-file=lib32     -D manpages=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j$JOBS
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

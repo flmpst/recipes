@@ -1,0 +1,30 @@
+[package]
+name = "pcre2"
+version = "10.47"
+release = 1
+arch = "x86_64"
+description = "Perl Compatible Regular Expressions library v2 (MLFS 13.1 multilib)"
+homepage = "https://github.com/PCRE2Project/pcre2"
+licenses = ["BSD-3-Clause"]
+tags = ["mlfs", "base"]
+multi_arch = "same"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.47/pcre2-10.47.tar.bz2"
+skip_verify = true
+
+[depends]
+run = ["zlib", "bzip2", "readline"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --docdir=/usr/share/doc/pcre2-10.47     --enable-unicode     --enable-jit     --enable-pcre2-16     --enable-pcre2-32     --enable-pcre2grep-libz     --enable-pcre2grep-libbz2     --enable-pcre2test-libreadline     --disable-static
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" CXX="g++ -m32" ./configure     --prefix=/usr     --libdir=/usr/lib32     --host=i686-pc-linux-gnu     --enable-unicode     --enable-jit     --enable-pcre2-16     --enable-pcre2-32     --enable-pcre2grep-libz     --enable-pcre2grep-libbz2     --enable-pcre2test-libreadline     --disable-static
+"""

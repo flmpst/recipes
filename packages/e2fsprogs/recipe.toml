@@ -1,0 +1,41 @@
+[package]
+name = "e2fsprogs"
+version = "1.47.4"
+release = 1
+arch = "x86_64"
+description = "Ext2/3/4 filesystem utilities (MLFS 13.1)"
+homepage = "https://e2fsprogs.sourceforge.net/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["mlfs", "base", "filesystem"]
+essential = true
+multi_arch = "none"
+impact = "critical_runtime"
+backup = ["etc/mke2fs.conf"]
+
+[[sources]]
+url = "https://downloads.sourceforge.net/project/e2fsprogs/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["texinfo"]
+run = ["util-linux"]
+
+[build]
+system = "custom"
+out_of_tree = true
+configure = """
+"$SRCDIR/configure" --prefix=/usr     --sysconfdir=/etc     --enable-elf-shlibs     --disable-libblkid     --disable-libuuid     --disable-uuidd     --disable-fsck
+"""
+compile = """
+make -j$JOBS
+makeinfo -o doc/com_err.info "$SRCDIR/lib/et/com_err.texinfo"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -fv "$PKGDIR/usr/lib"/{libcom_err,libe2p,libext2fs,libss}.a
+if [ -f "$PKGDIR/usr/share/info/libext2fs.info.gz" ]; then
+    gunzip -v "$PKGDIR/usr/share/info/libext2fs.info.gz"
+fi
+install -vDm644 doc/com_err.info "$PKGDIR/usr/share/info/com_err.info"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

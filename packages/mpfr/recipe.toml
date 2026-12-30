@@ -1,0 +1,33 @@
+[package]
+name = "mpfr"
+version = "4.2.2"
+release = 1
+arch = "x86_64"
+description = "Multiple-precision floating-point library with correct rounding (MLFS 13.1)"
+homepage = "https://www.mpfr.org/"
+licenses = ["LGPL-3.0-or-later"]
+tags = ["mlfs", "base", "toolchain"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/mpfr/mpfr-4.2.2.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["gmp"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --disable-static     --enable-thread-safe     --docdir=/usr/share/doc/mpfr-4.2.2
+"""
+compile = """
+make -j$JOBS
+make html
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+make DESTDIR="$PKGDIR" install-html
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

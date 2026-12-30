@@ -1,0 +1,33 @@
+[package]
+name = "tcpdump"
+version = "4.99.7"
+release = 1
+arch = "x86_64"
+description = "Command-line packet analyzer and network traffic capture utility"
+homepage = "https://www.tcpdump.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["external", "network", "debug", "security"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.tcpdump.org/release/tcpdump-4.99.7.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["pkgconf"]
+run = ["glibc", "libpcap", "openssl", "libcap-ng"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --sbindir=/usr/sbin \
+            --with-crypto
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

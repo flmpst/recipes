@@ -1,0 +1,31 @@
+[package]
+name = "linux-api-headers"
+version = "7.1.8"
+release = 1
+arch = "x86_64"
+description = "Kernel headers sanitized for use in userspace (MLFS 13.1)"
+homepage = "https://www.kernel.org/"
+licenses = ["GPL-2.0-only"]
+tags = ["mlfs", "base", "headers"]
+essential = true
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.1.8.tar.xz"
+skip_verify = true
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+configure = ""
+compile = """
+make mrproper
+make headers
+find usr/include -type f ! -name '*.h' -delete
+"""
+install = """
+install -dm755 "$PKGDIR/usr/include"
+cp -rv usr/include/* "$PKGDIR/usr/include/"
+"""

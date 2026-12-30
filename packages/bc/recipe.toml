@@ -1,0 +1,27 @@
+[package]
+name = "bc"
+version = "7.0.3"
+release = 1
+arch = "x86_64"
+description = "Arbitrary precision numeric processing language (MLFS 13.1)"
+homepage = "https://github.com/gavinhoward/bc"
+licenses = ["BSD-2-Clause"]
+tags = ["mlfs", "base"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/gavinhoward/bc/releases/download/7.0.3/bc-7.0.3.tar.xz"
+skip_verify = true
+
+[build]
+system = "custom"
+configure = """
+CC='gcc -std=c99' ./configure --prefix=/usr -G -O3 -r
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

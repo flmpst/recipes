@@ -1,0 +1,76 @@
+[package]
+name = "mesa"
+version = "26.2.7"
+release = 1
+arch = "x86_64"
+description = "Open-source OpenGL, Vulkan, and VA-API graphics drivers (virgl + Intel + AMD + llvmpipe)"
+homepage = "https://mesa3d.org/"
+licenses = ["MIT"]
+tags = ["glfs", "graphics", "opengl", "vulkan", "multilib"]
+multi_arch = "same"
+impact = "session"
+
+[[sources]]
+url = "https://mesa.freedesktop.org/archive/mesa-26.2.7.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "python", "mako", "pyyaml", "glslang", "llvm", "libclc", "wayland-protocols", "xorgproto", "bison", "flex"]
+run = ["libdrm", "libglvnd", "wayland", "libx11", "libxcb", "libxext", "libxfixes", "libxshmfence", "libxxf86vm", "llvm", "vulkan-loader", "zstd", "zlib", "expat", "libelf"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+# Includes virgl for QEMU virtio-gpu 3D acceleration alongside Intel (iris/crocus), AMD (radeonsi), and llvmpipe.
+# Switch gallium-drivers / vulkan-drivers to 'auto' if building for broader hardware targets.
+meson setup --prefix=/usr \
+            --buildtype=release \
+            -D glvnd=enabled \
+            -D platforms=x11,wayland \
+            -D gallium-drivers=virgl,iris,crocus,radeonsi,llvmpipe \
+            -D vulkan-drivers=intel,intel_hasvk,amd,swrast,virtio \
+            -D video-codecs=all \
+            -D valgrind=disabled \
+            -D libunwind=disabled \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+strip_non_lib = false
+configure = """
+meson setup --prefix=/usr \
+            --libdir=/usr/lib32 \
+            --buildtype=release \
+            --cross-file=lib32 \
+            -D glvnd=enabled \
+            -D platforms=x11,wayland \
+            -D gallium-drivers=virgl,iris,crocus,radeonsi,llvmpipe \
+            -D vulkan-drivers=intel,intel_hasvk,amd,swrast,virtio \
+            -D video-codecs=all \
+            -D valgrind=disabled \
+            -D libunwind=disabled \
+            "$SRCDIR"
+sed -i 's|/usr/lib/|/usr/lib32/|g' ./build.ninja
+"""
+compile = """
+BINDGEN_EXTRA_CLANG_ARGS="-m32" ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+# Keep /usr/lib32 and 32-bit Vulkan ICD manifests only so 64-bit files do not collide
+rm -rf "$PKGDIR/usr/include" "$PKGDIR/usr/bin" "$PKGDIR/usr/share/drirc.d" "$PKGDIR/usr/share/glvnd"
+if [ -d "$PKGDIR/usr/share/vulkan/icd.d" ]; then
+    find "$PKGDIR/usr/share/vulkan/icd.d" -type f ! -name '*i686*' -delete
+fi
+if [ -d "$PKGDIR/usr/share/vulkan/implicit_layer.d" ]; then
+    find "$PKGDIR/usr/share/vulkan/implicit_layer.d" -type f ! -name '*i686*' -delete
+fi
+"""

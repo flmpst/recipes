@@ -1,0 +1,37 @@
+[package]
+name = "bat"
+version = "0.27.0"
+release = 1
+arch = "x86_64"
+description = "Cat clone with syntax highlighting, line numbers, and Git integration"
+homepage = "https://github.com/sharkdp/bat"
+licenses = ["Apache-2.0", "MIT"]
+tags = ["external", "cli", "rust"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/sharkdp/bat/archive/v0.27.0/bat-0.27.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["rust", "pkgconf"]
+run = ["glibc", "libgit2", "oniguruma", "zlib"]
+
+[build]
+system = "cargo"
+compile = """
+export BAT_ASSETS_GEN_DIR="$PWD/assets-out"
+cargo build --release --locked
+"""
+install = """
+install -vDm755 target/release/bat -t "$PKGDIR/usr/bin/"
+if [ -f assets-out/assets/manual/bat.1 ]; then
+    install -vDm644 assets-out/assets/manual/bat.1 -t "$PKGDIR/usr/share/man/man1/"
+fi
+if [ -f assets-out/assets/completions/bat.bash ]; then
+    install -vDm644 assets-out/assets/completions/bat.bash "$PKGDIR/usr/share/bash-completion/completions/bat"
+    install -vDm644 assets-out/assets/completions/bat.fish -t "$PKGDIR/usr/share/fish/vendor_completions.d/"
+    install -vDm644 assets-out/assets/completions/bat.zsh "$PKGDIR/usr/share/zsh/site-functions/_bat"
+fi
+"""

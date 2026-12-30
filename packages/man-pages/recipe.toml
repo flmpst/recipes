@@ -1,0 +1,28 @@
+[package]
+name = "man-pages"
+version = "6.18"
+release = 1
+arch = "noarch"
+description = "Linux man pages (MLFS 13.1)"
+homepage = "https://www.kernel.org/doc/man-pages/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["mlfs", "base", "docs"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.18.tar.xz"
+skip_verify = true
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+prepare = """
+rm -v man3/crypt*
+"""
+configure = ""
+compile = ""
+install = """
+make -R GIT=false prefix=/usr DESTDIR="$PKGDIR" install
+"""

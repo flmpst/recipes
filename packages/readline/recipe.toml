@@ -1,0 +1,52 @@
+[package]
+name = "readline"
+version = "8.3"
+release = 1
+arch = "x86_64"
+description = "GNU Readline command-line editing library (MLFS 13.1 multilib)"
+homepage = "https://tiswww.case.edu/php/chet/readline/rltop.html"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "same"
+impact = "critical_runtime"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/readline/readline-8.3.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["ncurses"]
+
+[build]
+system = "custom"
+prepare = '''
+sed -i '/MV.*old/d' Makefile.in
+sed -i '/{OLDSUFF}/c:' support/shlib-install
+sed -i 's/-Wl,-rpath,[^ ]*//' support/shobj-conf
+sed -e '270a\     else\n       chars_avail = 1;'     -e '288i\   result = -1;'     -i.orig input.c
+'''
+configure = """
+./configure --prefix=/usr     --disable-static     --with-curses     --docdir=/usr/share/doc/readline-8.3
+"""
+compile = """
+make -j$JOBS SHLIB_LIBS="-lncursesw"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/share/doc/readline-8.3"
+install -v -m644 doc/*.{ps,pdf,html,dvi} "$PKGDIR/usr/share/doc/readline-8.3/"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+CC="gcc -m32" ./configure     --host=i686-pc-linux-gnu     --prefix=/usr     --libdir=/usr/lib32     --disable-static     --with-curses
+"""
+compile = """
+make -j$JOBS SHLIB_LIBS="-lncursesw"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

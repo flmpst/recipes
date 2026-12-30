@@ -1,0 +1,24 @@
+[package]
+name = "less"
+version = "704"
+release = 1
+arch = "x86_64"
+description = "Terminal pager program (MLFS 13.1)"
+homepage = "https://www.greenwoodsoftware.com/less/"
+licenses = ["GPL-3.0-or-later", "BSD-2-Clause"]
+tags = ["mlfs", "base"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.greenwoodsoftware.com/less/less-704.tar.gz"
+skip_verify = true
+
+[depends]
+run = ["ncurses", "pcre2"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc
+"""

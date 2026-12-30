@@ -1,0 +1,38 @@
+[package]
+name = "nvme-cli"
+version = "3.3"
+release = 1
+arch = "x86_64"
+description = "NVM-Express user space management and diagnostic tooling for Linux"
+homepage = "https://github.com/linux-nvme/nvme-cli"
+licenses = ["GPL-2.0-only"]
+tags = ["external", "storage", "sysadmin", "hardware"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/linux-nvme/nvme-cli/archive/v3.3/nvme-cli-3.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "systemd"]
+run = ["glibc", "json-c", "libnvme", "systemd", "util-linux"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup --prefix=/usr \
+            --sbindir=/usr/sbin \
+            --sysconfdir=/etc \
+            --buildtype=release \
+            -D udevrulesdir=/usr/lib/udev/rules.d \
+            -D systemddir=/usr/lib/systemd/system \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

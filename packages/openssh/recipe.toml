@@ -1,0 +1,86 @@
+[package]
+name = "openssh"
+version = "10.6p2"
+release = 1
+arch = "x86_64"
+description = "OpenSSH SSH client and daemon with PAM and systemd service unit (BLFS trunk)"
+homepage = "https://www.openssh.com/"
+licenses = ["BSD-2-Clause", "ISC"]
+tags = ["blfs", "network", "security", "pam", "ssh"]
+multi_arch = "none"
+impact = "none"
+backup = ["etc/ssh/sshd_config", "etc/ssh/ssh_config", "etc/pam.d/sshd"]
+
+[[sources]]
+url = "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["make", "gcc", "pkgconf"]
+run = ["glibc", "openssl", "zlib", "linux-pam", "libxcrypt"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --sysconfdir=/etc/ssh \
+            --with-privsep-path=/var/lib/sshd \
+            --with-default-path=/usr/bin \
+            --with-superuser-path=/usr/sbin:/usr/bin \
+            --with-pid-dir=/run \
+            --with-pam
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+install -v -m700 -d "$PKGDIR/var/lib/sshd"
+make DESTDIR="$PKGDIR" install
+install -v -m755 contrib/ssh-copy-id "$PKGDIR/usr/bin/"
+install -v -m644 contrib/ssh-copy-id.1 "$PKGDIR/usr/share/man/man1/"
+
+# Enable PAM in sshd_config and ship /etc/pam.d/sshd
+sed -i 's/^#UsePAM no/UsePAM yes/' "$PKGDIR/etc/ssh/sshd_config"
+grep -q '^UsePAM yes' "$PKGDIR/etc/ssh/sshd_config" || echo "UsePAM yes" >> "$PKGDIR/etc/ssh/sshd_config"
+
+install -vdm755 "$PKGDIR/etc/pam.d" "$PKGDIR/usr/lib/systemd/system" "$PKGDIR/usr/lib/sysusers.d"
+cat > "$PKGDIR/etc/pam.d/sshd" << "EOF"
+# Begin /etc/pam.d/sshd
+
+auth      optional    pam_faildelay.so  delay=3000000
+auth      requisite   pam_nologin.so
+auth      include     system-auth
+
+account   required    pam_access.so
+account   include     system-account
+
+session   required    pam_env.so
+session   required    pam_limits.so
+session   include     system-session
+
+password  include     system-password
+
+# End /etc/pam.d/sshd
+EOF
+chmod 644 "$PKGDIR/etc/pam.d/sshd"
+
+cat > "$PKGDIR/usr/lib/sysusers.d/openssh.conf" << "EOF"
+u sshd 50 "Privilege-separated SSH" /var/lib/sshd /usr/bin/false
+EOF
+
+cat > "$PKGDIR/usr/lib/systemd/system/sshd.service" << "EOF"
+[Unit]
+Description=OpenSSH Daemon
+After=network.target sshdgenkeys.service
+
+[Service]
+ExecStartPre=/usr/bin/ssh-keygen -A
+ExecStart=/usr/sbin/sshd -D
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOF
+"""

@@ -1,0 +1,35 @@
+[package]
+name = "iproute2"
+version = "7.1.0"
+release = 1
+arch = "x86_64"
+description = "IPv4/IPv6 networking and traffic control utilities (MLFS 13.1)"
+homepage = "https://wiki.linuxfoundation.org/networking/iproute2"
+licenses = ["GPL-2.0-only"]
+tags = ["mlfs", "base", "network"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.1.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["bison", "flex", "pkgconf"]
+run = ["libelf", "libcap"]
+
+[build]
+system = "custom"
+prepare = """
+sed -i /ARPD/d Makefile
+rm -fv man/man8/arpd.8
+"""
+configure = ""
+compile = """
+make -j$JOBS NETNS_RUN_DIR=/run/netns
+"""
+install = """
+make DESTDIR="$PKGDIR" SBINDIR=/usr/sbin install
+install -vDm644 COPYING README* -t "$PKGDIR/usr/share/doc/iproute2-7.1.0/"
+"""

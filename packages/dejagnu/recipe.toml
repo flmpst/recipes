@@ -1,0 +1,38 @@
+[package]
+name = "dejagnu"
+version = "1.6.3"
+release = 1
+arch = "noarch"
+description = "Framework for testing other programs (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/dejagnu/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base", "devel"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/dejagnu/dejagnu-1.6.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["texinfo"]
+run = ["expect"]
+
+[build]
+system = "custom"
+out_of_tree = true
+strip = false
+auto_elf_deps = false
+configure = """
+"$SRCDIR/configure" --prefix=/usr
+"""
+compile = """
+makeinfo --html --no-split -o doc/dejagnu.html "$SRCDIR/doc/dejagnu.texi"
+makeinfo --plaintext       -o doc/dejagnu.txt  "$SRCDIR/doc/dejagnu.texi"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+install -dm755 "$PKGDIR/usr/share/doc/dejagnu-1.6.3"
+install -m644 doc/dejagnu.{html,txt} "$PKGDIR/usr/share/doc/dejagnu-1.6.3/"
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

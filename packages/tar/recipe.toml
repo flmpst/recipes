@@ -1,0 +1,38 @@
+[package]
+name = "tar"
+version = "1.35"
+release = 1
+arch = "x86_64"
+description = "GNU tape archiver utility (MLFS 13.1)"
+homepage = "https://www.gnu.org/software/tar/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/tar/tar-1.35.tar.xz"
+skip_verify = true
+
+[[sources]]
+url = "https://www.linuxfromscratch.org/patches/downloads/tar/tar-1.35-acl_fix-1.patch"
+no_extract = true
+skip_verify = true
+
+[depends]
+run = ["acl", "attr"]
+
+[build]
+system = "autotools"
+prepare = """
+patch -Np1 -i "$SRCDIR/../tar-1.35-acl_fix-1.patch"
+"""
+configure = """
+FORCE_UNSAFE_CONFIGURE=1 ./configure --prefix=/usr
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+make -C doc DESTDIR="$PKGDIR" install-html docdir=/usr/share/doc/tar-1.35
+rm -f "$PKGDIR/usr/share/info/dir"
+"""

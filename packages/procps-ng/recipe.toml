@@ -1,0 +1,25 @@
+[package]
+name = "procps-ng"
+version = "4.0.7"
+release = 1
+arch = "x86_64"
+description = "Utilities for monitoring system processes (MLFS 13.1 systemd)"
+homepage = "https://gitlab.com/procps-ng/procps"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["mlfs", "base"]
+essential = true
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://ftp.osuosl.org/pub/lfs/lfs-packages/13.1/procps-ng-4.0.7.tar.xz"
+skip_verify = true
+
+[depends]
+run = ["ncurses", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr     --docdir=/usr/share/doc/procps-ng-4.0.7     --disable-static     --disable-kill     --enable-watch8bit     --with-systemd
+"""

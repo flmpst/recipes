@@ -1,0 +1,58 @@
+[package]
+name = "gamemode"
+version = "1.8.2"
+release = 1
+arch = "x86_64"
+description = "Feral Interactive daemon and library to optimize Linux system performance on demand"
+homepage = "https://github.com/FeralInteractive/gamemode"
+licenses = ["BSD-3-Clause"]
+tags = ["glfs", "gaming", "performance", "multilib"]
+multi_arch = "same"
+impact = "none"
+notices = [
+    "Enable the user service with: systemctl --user enable --now gamemoded",
+]
+
+[[sources]]
+url = "https://github.com/FeralInteractive/gamemode/releases/download/1.8.2/gamemode-1.8.2.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["systemd", "dbus", "inih", "polkit"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup --prefix=/usr \
+            --libexecdir=/usr/libexec/gamemode \
+            --buildtype=release \
+            -D with-sd-bus-provider=systemd \
+            -D with-examples=false \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""
+
+[arch.i386]
+libdir = "/usr/lib32"
+configure = """
+meson setup --prefix=/usr \
+            --libdir=/usr/lib32 \
+            --buildtype=release \
+            --cross-file=lib32 \
+            -D with-sd-bus-provider=no-daemon \
+            -D with-examples=false \
+            "$SRCDIR"
+"""
+compile = """
+ninja
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+"""

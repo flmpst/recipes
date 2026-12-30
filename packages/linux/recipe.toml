@@ -1,0 +1,61 @@
+[package]
+name = "linux"
+version = "7.1.8"
+release = 1
+arch = "x86_64"
+description = "The Linux kernel and modules for FlmpLinux (MLFS 13.1 + public x86_64 desktop & gaming config)"
+homepage = "https://www.kernel.org/"
+licenses = ["GPL-2.0-only"]
+tags = ["mlfs", "base", "kernel", "boot"]
+essential = true
+multi_arch = "none"
+impact = "reboot"
+notices = [
+    "Kernel image installed to /boot/vmlinuz-7.1.8-flmp; depmod (50-depmod) and initramfs generation (90-mkinitrd) are triggered automatically by fmpm.",
+    "Update GRUB if needed: grub-mkconfig -o /boot/grub/grub.cfg",
+]
+
+[[sources]]
+url = "https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.1.8.tar.xz"
+skip_verify = true
+
+[[sources]]
+url = "config"
+no_extract = true
+
+[depends]
+build = ["bc", "bison", "flex", "libelf", "openssl", "perl", "python", "kmod", "zstd", "cpio"]
+run = ["kmod", "linux-firmware"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+prepare = """
+make mrproper
+cp -v "$RECIPEDIR/config" .config
+"""
+configure = """
+make olddefconfig
+"""
+compile = """
+make -j"$JOBS" bzImage modules
+"""
+install = """
+KVER="$(make -s kernelrelease)"
+install -vdm755 "$PKGDIR/boot" "$PKGDIR/usr/lib/modules"
+
+install -vDm644 arch/x86/boot/bzImage "$PKGDIR/boot/vmlinuz-${KVER}"
+install -vDm644 System.map            "$PKGDIR/boot/System.map-${KVER}"
+install -vDm644 .config               "$PKGDIR/boot/config-${KVER}"
+
+# DEPMOD=/usr/bin/true: fmpm's 50-depmod trigger runs depmod cleanly against $FMPM_ROOT
+make INSTALL_MOD_PATH="$PKGDIR/usr" \
+     INSTALL_MOD_STRIP=1 \
+     DEPMOD=/usr/bin/true \
+     modules_install
+
+# Remove dangling build/source symlinks pointing into temporary build sandbox
+rm -f "$PKGDIR/usr/lib/modules/${KVER}/build" \
+      "$PKGDIR/usr/lib/modules/${KVER}/source"
+"""
