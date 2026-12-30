@@ -1,0 +1,33 @@
+[package]
+name = "libclc"
+version = "23.1.0"
+release = 1
+arch = "noarch"
+description = "OpenCL C programming language library requirements for Mesa Clover/Rusticl (BLFS trunk)"
+homepage = "https://libclc.llvm.org/"
+licenses = ["Apache-2.0 WITH LLVM-exception"]
+tags = ["blfs", "llvm", "mesa", "opencl"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "python", "llvm"]
+run = ["llvm"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR/libclc" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

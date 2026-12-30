@@ -1,0 +1,34 @@
+[package]
+name = "rdfind"
+version = "1.8.0"
+release = 1
+arch = "x86_64"
+description = "Redundant data find utility for deduplicating identical files"
+homepage = "https://rdfind.pauldreik.se/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["utils", "firmware"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/pauldreik/rdfind/archive/releases/1.8.0/rdfind-1.8.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["autoconf", "automake", "gcc", "make"]
+run = ["glibc", "openssl"]
+
+[build]
+system = "autotools"
+prepare = """
+autoreconf -fi
+"""
+configure = """
+./configure --prefix=/usr
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

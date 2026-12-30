@@ -1,0 +1,34 @@
+[package]
+name = "fmt"
+version = "12.2.1"
+release = 1
+arch = "x86_64"
+description = "Open-source formatting library for C++ (BLFS trunk)"
+homepage = "https://fmt.dev/"
+licenses = ["MIT"]
+tags = ["blfs", "devel", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/fmtlib/fmt/archive/12.2.1/fmt-12.2.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS=ON -DFMT_TEST=OFF -DFMT_DOC=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

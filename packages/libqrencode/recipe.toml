@@ -1,0 +1,34 @@
+[package]
+name = "libqrencode"
+version = "4.1.1"
+release = 1
+arch = "x86_64"
+description = "C library for encoding data in a QR Code symbol (BLFS trunk)"
+homepage = "https://fukuchi.org/works/qrencode/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "kde", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/fukuchi/libqrencode/archive/v4.1.1/libqrencode-4.1.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_SHARED_LIBS=ON -DWITH_TOOLS=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

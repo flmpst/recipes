@@ -1,0 +1,32 @@
+[package]
+name = "xorgproto"
+version = "2026.1"
+release = 1
+arch = "noarch"
+description = "Combined X.Org protocol headers (BLFS trunk)"
+homepage = "https://xorg.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xorg", "headers"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://xorg.freedesktop.org/archive/individual/proto/xorgproto-2026.1.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja"]
+run = []
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

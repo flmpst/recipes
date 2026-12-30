@@ -1,0 +1,28 @@
+[package]
+name = "luajit"
+version = "20260213"
+release = 1
+arch = "x86_64"
+description = "Just-In-Time compiler for Lua 5.1 (BLFS trunk)"
+homepage = "https://luajit.org/"
+licenses = ["MIT"]
+tags = ["blfs", "lua", "devel"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://anduin.linuxfromscratch.org/BLFS/luajit/luajit-20260213.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make PREFIX=/usr amalg -j"$JOBS"
+"""
+install = """
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+"""

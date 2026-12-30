@@ -1,0 +1,32 @@
+[package]
+name = "gobject-introspection"
+version = "1.86.0"
+release = 1
+arch = "x86_64"
+description = "Middleware layer between C libraries using GObject and language bindings (BLFS trunk)"
+homepage = "https://gi.readthedocs.io/"
+licenses = ["LGPL-2.0-or-later", "GPL-2.0-or-later"]
+tags = ["blfs", "gnome", "devel"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "flex", "bison", "python"]
+run = ["glibc", "glib", "libffi", "python"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

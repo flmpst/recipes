@@ -1,0 +1,31 @@
+[package]
+name = "lzo"
+version = "2.10"
+release = 1
+arch = "x86_64"
+description = "Portable lossless data compression library (BLFS trunk)"
+homepage = "https://www.oberhumer.com/opensource/lzo/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "compression", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --enable-shared --disable-static --docdir=/usr/share/doc/lzo-2.10
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

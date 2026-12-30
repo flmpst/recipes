@@ -1,0 +1,34 @@
+[package]
+name = "libgit2"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+description = "Linkable C library implementation of Git"
+homepage = "https://libgit2.org/"
+licenses = ["GPL-2.0-only WITH GCC-exception-2.0"]
+tags = ["devel", "vcs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/libgit2/libgit2/archive/v2.0.0/libgit2-2.0.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf", "python"]
+run = ["glibc", "openssl", "pcre2", "zlib", "libssh2"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTS=OFF -DUSE_SSH=ON
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

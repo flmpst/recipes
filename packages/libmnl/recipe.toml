@@ -1,0 +1,31 @@
+[package]
+name = "libmnl"
+version = "1.0.5"
+release = 1
+arch = "x86_64"
+description = "Minimalistic user-space library oriented to Netlink developers (BLFS trunk)"
+homepage = "https://netfilter.org/projects/libmnl/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "networking", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://netfilter.org/projects/libmnl/files/libmnl-1.0.5.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

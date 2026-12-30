@@ -1,0 +1,31 @@
+[package]
+name = "libxcb"
+version = "1.17.0"
+release = 1
+arch = "x86_64"
+description = "X protocol C-language Binding library (BLFS trunk)"
+homepage = "https://xcb.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xorg", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "python", "xorgproto"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --without-doxygen
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

@@ -1,0 +1,31 @@
+[package]
+name = "libxxf86vm"
+version = "1.1.7"
+release = 1
+arch = "x86_64"
+description = "X11 XFree86 video mode extension library (BLFS trunk)"
+homepage = "https://xorg.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xorg", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://www.x.org/pub/individual/lib/libXxf86vm-1.1.7.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "xorgproto"]
+run = ["glibc", "libx11", "libxext"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

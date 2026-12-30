@@ -1,0 +1,29 @@
+[package]
+name = "libvterm"
+version = "0.3.3"
+release = 1
+arch = "x86_64"
+description = "Abstract VT220/xterm/ECMA-48 terminal emulator C library"
+homepage = "https://www.leonerd.org.uk/code/libvterm/"
+licenses = ["MIT"]
+tags = ["lib", "neovim", "terminal"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "libtool", "perl"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make PREFIX=/usr -j"$JOBS"
+"""
+install = """
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/lib/libvterm.a"
+"""

@@ -1,0 +1,32 @@
+[package]
+name = "libnvme"
+version = "1.17"
+release = 1
+arch = "x86_64"
+description = "C library for NVM Express on Linux (BLFS trunk)"
+homepage = "https://github.com/linux-nvme/libnvme"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "storage", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/linux-nvme/libnvme/archive/v1.17/libnvme-1.17.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc", "json-c", "openssl", "dbus"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release -D python=disabled -D docs=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

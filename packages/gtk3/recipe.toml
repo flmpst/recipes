@@ -1,0 +1,33 @@
+[package]
+name = "gtk3"
+version = "3.24.52"
+release = 1
+arch = "x86_64"
+description = "GTK+ 3 graphical user interface toolkit (BLFS trunk)"
+homepage = "https://www.gtk.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "gtk", "gui"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/gtk/3.24/gtk-3.24.52.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "wayland-protocols"]
+run = ["glibc", "cairo", "gdk-pixbuf", "glib", "pango", "wayland", "libxkbcommon", "libx11", "libxrandr", "libxfixes"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release \
+    -D man=false -D broadway_backend=true -D demos=false -D examples=false -D tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

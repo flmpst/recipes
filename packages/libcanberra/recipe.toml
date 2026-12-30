@@ -1,0 +1,31 @@
+[package]
+name = "libcanberra"
+version = "0.30"
+release = 1
+arch = "x86_64"
+description = "Portable sound event library implementing the XDG Sound Theme spec (BLFS trunk)"
+homepage = "https://0pointer.de/lennart/projects/libcanberra/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "audio", "desktop", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "alsa-lib", "libtool"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-oss --disable-gtk --disable-gtk3 --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

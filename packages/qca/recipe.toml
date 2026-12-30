@@ -1,0 +1,34 @@
+[package]
+name = "qca"
+version = "2.3.12"
+release = 1
+arch = "x86_64"
+description = "Qt Cryptographic Architecture built against Qt 6 (BLFS trunk)"
+homepage = "https://userbase.kde.org/QCA"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "kde", "qt6", "crypto"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.kde.org/stable/qca/2.3.12/qca-2.3.12.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "qt6"]
+run = ["glibc", "qt6", "openssl", "ca-certificates"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DQT6=ON -DBUILD_TESTS=OFF -DQCA_INSTALL_IN_QT_PREFIX=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""
