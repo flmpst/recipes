@@ -32,7 +32,7 @@ CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/sysman-sre ./cmd/sysm
 install = """
 install -Dm755 build/sysmgr "$PKGDIR/usr/sbin/sysmgr"
 install -Dm755 build/sysman "$PKGDIR/usr/bin/sysman"
-install -Dm755 build/sysman-sre "$PKGDIR/usr/sbin/sysman-sre"
+install -Dm755 build/sysman-sre "$PKGDIR/usr/lib/sysmanager/sysman-sre"
 
 install -Dm644 dist/dbus-1/system.d/org.flmp.SysManager.conf \
     "$PKGDIR/usr/share/dbus-1/system.d/org.flmp.SysManager.conf"
