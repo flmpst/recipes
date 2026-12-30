@@ -1,0 +1,28 @@
+[package]
+name = "mako"
+version = "1.4.3"
+release = 1
+arch = "noarch"
+description = "Hyperfast and lightweight templating for Python (BLFS trunk)"
+homepage = "https://www.makotemplates.org/"
+licenses = ["MIT"]
+tags = ["blfs", "python", "mesa"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://files.pythonhosted.org/packages/source/M/Mako/mako-1.4.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["python", "setuptools", "wheel"]
+run = ["python", "markupsafe"]
+
+[build]
+system = "custom"
+compile = """
+pip3 wheel -w dist --no-build-isolation --no-deps --no-cache-dir "$SRCDIR"
+"""
+install = """
+pip3 install --no-index --find-links=dist --no-cache-dir --no-user --root="$PKGDIR" Mako
+"""

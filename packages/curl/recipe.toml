@@ -1,0 +1,35 @@
+[package]
+name = "curl"
+version = "8.24.0"
+release = 1
+arch = "x86_64"
+description = "Command line tool and library for transferring data with URLs (BLFS trunk)"
+homepage = "https://curl.se/"
+licenses = ["MIT"]
+tags = ["blfs", "networking", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://curl.se/download/curl-8.24.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "openssl", "zlib", "zstd", "ca-certificates"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --disable-static \
+            --with-openssl \
+            --enable-threaded-resolver \
+            --with-ca-path=/etc/ssl/certs
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

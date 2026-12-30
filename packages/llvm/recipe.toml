@@ -1,0 +1,45 @@
+[package]
+name = "llvm"
+version = "23.1.0"
+release = 1
+arch = "x86_64"
+description = "LLVM compiler infrastructure and Clang/LLD toolchain (BLFS trunk)"
+homepage = "https://llvm.org/"
+licenses = ["Apache-2.0 WITH LLVM-exception"]
+tags = ["blfs", "devel", "compiler", "graphics"]
+provides = ["clang", "lld"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "python", "gcc"]
+run = ["glibc", "libffi", "libxml2", "ncurses", "zlib", "zstd"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR/llvm" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLLVM_ENABLE_PROJECTS="clang;lld" \
+    -DLLVM_ENABLE_FFI=ON \
+    -DLLVM_BUILD_LLVM_DYLIB=ON \
+    -DLLVM_LINK_LLVM_DYLIB=ON \
+    -DLLVM_ENABLE_RTTI=ON \
+    -DLLVM_TARGETS_TO_BUILD="host;AMDGPU;NVPTX" \
+    -DLLVM_BINUTILS_INCDIR=/usr/include \
+    -DLLVM_INCLUDE_BENCHMARKS=OFF \
+    -DLLVM_INCLUDE_TESTS=OFF \
+    -Wno-dev
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

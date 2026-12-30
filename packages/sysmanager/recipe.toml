@@ -1,0 +1,47 @@
+[package]
+name = "sysmanager"
+version = "0.5.0"
+release = 1
+arch = "x86_64"
+description = "FlmpLinux system manager daemon (sysmgr), CLI (sysman), and SRE offline transaction engine (sysman-sre)"
+homepage = "https://github.com/flmpst/sysmanager"
+licenses = ["GPL-3.0-or-later"]
+tags = ["flmp", "system", "sre", "btrfs"]
+multi_arch = "none"
+impact = "service_restart"
+
+[[sources]]
+url = "git+https://github.com/flmpst/sysmanager.git"
+ref = "master"
+
+[depends]
+build = ["go"]
+run = ["glibc", "dbus", "polkit", "systemd", "btrfs-progs", "fmpm"]
+
+[build]
+system = "custom"
+prepare = '''
+sed -i '\|replace github.com/flmpst/fmpm|d' go.mod
+go mod tidy
+'''
+compile = """
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/sysmgr ./cmd/sysmgr
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/sysman ./cmd/sysman
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/sysman-sre ./cmd/sysman-sre
+"""
+install = """
+install -Dm755 build/sysmgr "$PKGDIR/usr/sbin/sysmgr"
+install -Dm755 build/sysman "$PKGDIR/usr/bin/sysman"
+install -Dm755 build/sysman-sre "$PKGDIR/usr/sbin/sysman-sre"
+
+install -Dm644 dist/dbus-1/system.d/org.flmp.SysManager.conf \
+    "$PKGDIR/usr/share/dbus-1/system.d/org.flmp.SysManager.conf"
+install -Dm644 dist/polkit-1/actions/org.flmp.SysManager.policy \
+    "$PKGDIR/usr/share/polkit-1/actions/org.flmp.SysManager.policy"
+install -Dm644 dist/polkit-1/rules.d/50-sysmanager.rules \
+    "$PKGDIR/usr/share/polkit-1/rules.d/50-sysmanager.rules"
+install -Dm644 dist/systemd/sysmgr-snapshot-daily.service \
+    "$PKGDIR/usr/lib/systemd/system/sysmgr-snapshot-daily.service"
+install -Dm644 dist/systemd/sysmgr-snapshot-daily.timer \
+    "$PKGDIR/usr/lib/systemd/system/sysmgr-snapshot-daily.timer"
+"""

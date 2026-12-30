@@ -1,0 +1,38 @@
+[package]
+name = "cmake"
+version = "4.5.2"
+release = 1
+arch = "x86_64"
+description = "Cross-platform open-source build system generator (BLFS trunk)"
+homepage = "https://cmake.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "devel", "build"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://cmake.org/files/v4.5/cmake-4.5.2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "curl", "expat", "zlib", "zstd", "openssl"]
+
+[build]
+system = "custom"
+configure = """
+sed -i '/"lib64"/s/64//' Modules/GNUInstallDirs.cmake
+./bootstrap --prefix=/usr \
+            --system-libs \
+            --mandir=/share/man \
+            --no-system-jsoncpp \
+            --no-system-cppdap \
+            --no-system-librhash \
+            --docdir=/share/doc/cmake-4.5.2
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

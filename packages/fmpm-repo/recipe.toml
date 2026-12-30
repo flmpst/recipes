@@ -1,0 +1,29 @@
+[package]
+name = "fmpm-repo"
+version = "2.0.0"
+release = 1
+arch = "x86_64"
+description = "Static FMPM v2 repository generator (by-hash, Release.json, OpenPGP, CNF, GC)"
+homepage = "https://github.com/flmpst/fmpm-repo"
+licenses = ["GPL-3.0-or-later"]
+tags = ["flmp", "dev", "packaging"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "git+https://github.com/flmpst/fmpm-repo.git"
+ref = "main"
+
+[depends]
+build = ["go"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+go mod tidy
+CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o build/fmpm-repo ./cmd/fmpm-repo
+"""
+install = """
+install -Dm755 build/fmpm-repo "$PKGDIR/usr/bin/fmpm-repo"
+"""

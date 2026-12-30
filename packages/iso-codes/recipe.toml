@@ -1,0 +1,34 @@
+[package]
+name = "iso-codes"
+version = "4.20.1"
+release = 1
+arch = "noarch"
+description = "ISO language, territory, currency, and script codes and translations (BLFS trunk)"
+homepage = "https://salsa.debian.org/iso-codes-team/iso-codes"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "i18n", "desktop"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.20.1/iso-codes-v4.20.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "python", "gettext"]
+run = []
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

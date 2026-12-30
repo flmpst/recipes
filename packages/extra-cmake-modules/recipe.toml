@@ -1,0 +1,37 @@
+[package]
+name = "extra-cmake-modules"
+version = "6.32.0"
+release = 1
+arch = "noarch"
+description = "Extra modules and scripts for CMake used by KDE Frameworks 6 (BLFS trunk)"
+homepage = "https://invent.kde.org/frameworks/extra-cmake-modules"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "kde", "kf6", "devel"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://download.kde.org/stable/frameworks/6.32/extra-cmake-modules-6.32.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja"]
+run = ["cmake"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_HTML_DOCS=OFF \
+    -DBUILD_QTHELP_DOCS=OFF \
+    -DBUILD_TESTING=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

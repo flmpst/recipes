@@ -1,0 +1,36 @@
+[package]
+name = "libxml2"
+version = "2.15.4"
+release = 1
+arch = "x86_64"
+description = "XML C parser and toolkit (BLFS trunk)"
+homepage = "https://gitlab.gnome.org/GNOME/libxml2"
+licenses = ["MIT"]
+tags = ["blfs", "lib", "xml"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "python"]
+run = ["glibc", "zlib", "xz"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --sysconfdir=/etc \
+            --disable-static \
+            --with-history \
+            --with-icu=no \
+            --with-python=/usr/bin/python3
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

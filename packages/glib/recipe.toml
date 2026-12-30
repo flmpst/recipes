@@ -1,0 +1,39 @@
+[package]
+name = "glib"
+version = "2.90.3"
+release = 1
+arch = "x86_64"
+description = "Low-level core library forming the basis for GTK, D-Bus, and PipeWire (BLFS trunk)"
+homepage = "https://gitlab.gnome.org/GNOME/glib"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "lib", "base"]
+provides = ["glib2"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "python", "packaging"]
+run = ["glibc", "libffi", "pcre2", "zlib"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --buildtype=release \
+    -D introspection=disabled \
+    -D man-pages=disabled \
+    -D sysprof=disabled \
+    -D tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

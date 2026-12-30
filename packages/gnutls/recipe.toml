@@ -1,0 +1,36 @@
+[package]
+name = "gnutls"
+version = "3.8.14"
+release = 1
+arch = "x86_64"
+description = "Secure communications library implementing SSL, TLS, and DTLS (BLFS trunk)"
+homepage = "https://www.gnutls.org/"
+licenses = ["LGPL-2.1-or-later", "GPL-3.0-or-later"]
+tags = ["blfs", "security", "tls", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf"]
+run = ["glibc", "gmp", "zlib", "zstd", "ca-certificates"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr \
+            --docdir=/usr/share/doc/gnutls-3.8.14 \
+            --disable-static \
+            --with-default-trust-store-pkcs11="pkcs11:" \
+            --with-included-libtasn1 \
+            --with-included-unistring
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

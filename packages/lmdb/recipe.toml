@@ -1,0 +1,29 @@
+[package]
+name = "lmdb"
+version = "1.0.4"
+release = 1
+arch = "x86_64"
+description = "Lightning Memory-Mapped Database library (BLFS trunk)"
+homepage = "https://symas.com/lmdb/"
+licenses = ["OLDAP-2.8"]
+tags = ["blfs", "database", "lib", "kde"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.4/openldap-LMDB_1.0.4.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make -C libraries/liblmdb -j"$JOBS"
+"""
+install = """
+sed -i 's| liblmdb.a||' libraries/liblmdb/Makefile
+make -C libraries/liblmdb prefix=/usr DESTDIR="$PKGDIR" install
+"""
