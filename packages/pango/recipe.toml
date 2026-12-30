@@ -1,0 +1,32 @@
+[package]
+name = "pango"
+version = "1.59.0"
+release = 1
+arch = "x86_64"
+description = "Library for laying out and rendering internationalized text (BLFS trunk)"
+homepage = "https://pango.gnome.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "graphics", "fonts", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/pango/1.59/pango-1.59.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection"]
+run = ["glibc", "cairo", "fontconfig", "freetype", "glib"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release -D build-testsuite=false -D build-examples=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

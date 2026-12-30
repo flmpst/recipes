@@ -1,0 +1,32 @@
+[package]
+name = "inih"
+version = "63"
+release = 1
+arch = "x86_64"
+description = "Simple .INI file parser written in C (BLFS trunk)"
+homepage = "https://github.com/benhoyt/inih"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/benhoyt/inih/archive/r63/inih-r63.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release -D distro_install=true
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

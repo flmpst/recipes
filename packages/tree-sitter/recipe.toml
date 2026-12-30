@@ -1,0 +1,29 @@
+[package]
+name = "tree-sitter"
+version = "0.27.3"
+release = 1
+arch = "x86_64"
+description = "Incremental parsing library for programming tools and Neovim"
+homepage = "https://tree-sitter.github.io/"
+licenses = ["MIT"]
+tags = ["devel", "lib", "neovim"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/tree-sitter/tree-sitter/archive/v0.27.3/tree-sitter-0.27.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make PREFIX=/usr -j"$JOBS"
+"""
+install = """
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/lib/libtree-sitter.a"
+"""

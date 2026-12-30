@@ -1,0 +1,28 @@
+[package]
+name = "pyyaml"
+version = "6.0.5"
+release = 1
+arch = "x86_64"
+description = "YAML parser and emitter for Python (BLFS trunk)"
+homepage = "https://pyyaml.org/"
+licenses = ["MIT"]
+tags = ["blfs", "python"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://files.pythonhosted.org/packages/source/P/PyYAML/pyyaml-6.0.5.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["python", "setuptools", "wheel"]
+run = ["python"]
+
+[build]
+system = "custom"
+compile = """
+pip3 wheel -w dist --no-build-isolation --no-deps --no-cache-dir "$SRCDIR"
+"""
+install = """
+pip3 install --no-index --find-links=dist --no-cache-dir --no-user --root="$PKGDIR" PyYAML
+"""

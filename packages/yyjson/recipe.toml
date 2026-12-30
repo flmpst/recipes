@@ -1,0 +1,33 @@
+[package]
+name = "yyjson"
+version = "0.13.0"
+release = 1
+arch = "x86_64"
+description = "High performance JSON library written in ANSI C (BLFS trunk)"
+homepage = "https://github.com/ibireme/yyjson"
+licenses = ["MIT"]
+tags = ["blfs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/ibireme/yyjson/archive/0.13.0/yyjson-0.13.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

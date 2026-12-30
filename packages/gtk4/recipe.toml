@@ -1,0 +1,33 @@
+[package]
+name = "gtk4"
+version = "4.24.2"
+release = 1
+arch = "x86_64"
+description = "GTK 4 graphical user interface toolkit (BLFS trunk)"
+homepage = "https://www.gtk.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "gtk", "gui"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "wayland-protocols"]
+run = ["glibc", "cairo", "gdk-pixbuf", "glib", "pango", "wayland", "libxkbcommon", "mesa", "libglvnd"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release \
+    -D build-demos=false -D build-examples=false -D build-testsuite=false -D build-tests=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

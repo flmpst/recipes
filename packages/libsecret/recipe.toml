@@ -1,0 +1,32 @@
+[package]
+name = "libsecret"
+version = "0.21.8.2"
+release = 1
+arch = "x86_64"
+description = "GObject-based library for accessing the Secret Service API (BLFS trunk)"
+homepage = "https://gitlab.gnome.org/GNOME/libsecret"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "security", "desktop", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection"]
+run = ["glibc", "glib", "libgcrypt"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release -D gtk_doc=false -D manpage=false -D vapi=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

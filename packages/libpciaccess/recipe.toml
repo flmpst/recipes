@@ -1,0 +1,32 @@
+[package]
+name = "libpciaccess"
+version = "0.19"
+release = 1
+arch = "x86_64"
+description = "Generic PCI access library (BLFS trunk)"
+homepage = "https://xorg.freedesktop.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xorg", "hardware", "lib"]
+multi_arch = "same"
+impact = "normal"
+
+[[sources]]
+url = "https://www.x.org/pub/individual/lib/libpciaccess-0.19.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc", "zlib"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" --prefix=/usr --buildtype=release
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

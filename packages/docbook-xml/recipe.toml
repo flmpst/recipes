@@ -1,0 +1,26 @@
+[package]
+name = "docbook-xml"
+version = "4.5"
+release = 1
+arch = "noarch"
+description = "DocBook XML 4.5 DTD definitions for kdoctools and XML documentation (BLFS trunk)"
+homepage = "https://docbook.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xml", "docbook"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip"
+skip_verify = true
+
+[depends]
+build = ["coreutils"]
+run = ["libxml2"]
+
+[build]
+system = "custom"
+install = """
+install -vdm755 "$PKGDIR/usr/share/xml/docbook/xml-dtd-4.5"
+cp -af docbook.cat *.dtd ent/ *.mod "$PKGDIR/usr/share/xml/docbook/xml-dtd-4.5/"
+"""

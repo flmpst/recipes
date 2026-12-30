@@ -1,0 +1,29 @@
+[package]
+name = "duktape"
+version = "2.7.0"
+release = 1
+arch = "x86_64"
+description = "Embeddable JavaScript engine used by polkit (BLFS trunk)"
+homepage = "https://duktape.org/"
+licenses = ["MIT"]
+tags = ["blfs", "lib", "polkit"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://duktape.org/duktape-2.7.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+sed -i 's/-Os/-O2/' Makefile.sharedlibrary
+make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr -j"$JOBS"
+"""
+install = """
+make -f Makefile.sharedlibrary INSTALL_PREFIX=/usr DESTDIR="$PKGDIR" install
+"""

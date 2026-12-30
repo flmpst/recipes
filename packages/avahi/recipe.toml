@@ -1,0 +1,39 @@
+[package]
+name = "avahi"
+version = "0.9-rc5"
+release = 1
+arch = "x86_64"
+description = "Multicast DNS-SD service discovery implementation (BLFS trunk)"
+homepage = "https://avahi.org/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "networking", "kde"]
+multi_arch = "none"
+impact = "service_restart"
+
+[[sources]]
+url = "https://github.com/lathiat/avahi/archive/v0.9-rc5/avahi-0.9-rc5.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["autoconf", "automake", "libtool", "gcc", "make", "pkgconf", "gettext"]
+run = ["glibc", "dbus", "expat", "glib", "systemd"]
+
+[build]
+system = "autotools"
+prepare = """
+NOCONFIGURE=1 ./autogen.sh
+"""
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var \
+    --disable-static --disable-mono --disable-monodoc --disable-python \
+    --disable-qt3 --disable-qt4 --disable-qt5 --disable-gtk --disable-gtk3 \
+    --disable-libevent --enable-core-docs=no --with-distro=none \
+    --with-systemdsystemunitdir=/usr/lib/systemd/system
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -rf "$PKGDIR/run"
+"""

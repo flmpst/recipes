@@ -1,0 +1,34 @@
+[package]
+name = "zxing-cpp"
+version = "3.2.2"
+release = 1
+arch = "x86_64"
+description = "C++ port of the ZXing barcode image processing library (BLFS trunk)"
+homepage = "https://github.com/zxing-cpp/zxing-cpp"
+licenses = ["Apache-2.0"]
+tags = ["blfs", "kde", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/zxing-cpp/zxing-cpp/releases/download/v3.2.2/zxing-cpp-3.2.2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DZXING_EXAMPLES=OFF -DZXING_BLACKBOX_TESTS=OFF -DZXING_UNIT_TESTS=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

@@ -1,0 +1,33 @@
+[package]
+name = "libuv"
+version = "1.53.0"
+release = 1
+arch = "x86_64"
+description = "Multi-platform support library with a focus on asynchronous I/O (BLFS trunk)"
+homepage = "https://libuv.org/"
+licenses = ["MIT"]
+tags = ["blfs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://dist.libuv.org/dist/v1.53.0/libuv-v1.53.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "gcc"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DLIBUV_BUILD_TESTS=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

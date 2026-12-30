@@ -1,0 +1,29 @@
+[package]
+name = "unibilium"
+version = "2.1.4"
+release = 1
+arch = "x86_64"
+description = "Terminfo parsing library for Neovim"
+homepage = "https://github.com/neovim/unibilium"
+licenses = ["LGPL-3.0-or-later"]
+tags = ["lib", "neovim", "terminal"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/neovim/unibilium/archive/v2.1.4/unibilium-2.1.4.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "libtool"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make PREFIX=/usr -j"$JOBS"
+"""
+install = """
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/lib/libunibilium.a"
+"""

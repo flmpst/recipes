@@ -1,0 +1,41 @@
+[package]
+name = "mingw-w64-gcc"
+version = "16.2.0"
+release = 1
+arch = "x86_64"
+description = "MinGW-w64 cross-compiler toolchain for building Windows PE DLLs in Wine/DXVK/VKD3D-Proton (GLFS)"
+homepage = "https://www.mingw-w64.org/"
+licenses = ["GPL-3.0-or-later"]
+tags = ["glfs", "gaming", "cross", "compiler"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://ftpmirror.gnu.org/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "gmp", "mpfr", "mpc", "isl"]
+run = ["glibc", "gmp", "mpfr", "mpc", "isl", "zlib", "zstd"]
+
+[build]
+system = "custom"
+out_of_tree = true
+configure = """
+"$SRCDIR/configure" \
+    --prefix=/usr \
+    --target=x86_64-w64-mingw32 \
+    --enable-languages=c,c++ \
+    --enable-shared \
+    --enable-threads=posix \
+    --disable-multilib \
+    --disable-nls \
+    --with-system-zlib
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+rm -rf "$PKGDIR/usr/share/info" "$PKGDIR/usr/share/man"
+"""

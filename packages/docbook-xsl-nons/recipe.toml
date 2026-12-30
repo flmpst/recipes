@@ -1,0 +1,30 @@
+[package]
+name = "docbook-xsl-nons"
+version = "1.79.2"
+release = 1
+arch = "noarch"
+description = "DocBook XSL stylesheets (non-namespaced) for kdoctools and manpages (BLFS trunk)"
+homepage = "https://docbook.org/"
+licenses = ["MIT"]
+tags = ["blfs", "xml", "docbook"]
+multi_arch = "foreign"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/1.79.2/docbook-xsl-nons-1.79.2.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["coreutils"]
+run = ["libxml2", "libxslt", "docbook-xml"]
+
+[build]
+system = "custom"
+install = """
+install -vdm755 "$PKGDIR/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2"
+cp -R VERSION assembly common eclipse epub epub3 extensions fo highlighting html \
+      htmlhelp images javahelp lib manpages params profiling roundtrip slides \
+      template tests tools webhelp website xhtml xhtml-1_1 xhtml5 \
+      "$PKGDIR/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2/"
+ln -s VERSION "$PKGDIR/usr/share/xml/docbook/xsl-stylesheets-nons-1.79.2/VERSION.xsl"
+"""

@@ -1,0 +1,31 @@
+[package]
+name = "libpcap"
+version = "1.11.1"
+release = 1
+arch = "x86_64"
+description = "Portable C/C++ library for network traffic capture (BLFS trunk)"
+homepage = "https://www.tcpdump.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "networking", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "flex", "bison"]
+run = ["glibc", "dbus"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

@@ -1,0 +1,34 @@
+[package]
+name = "libical"
+version = "4.0.9"
+release = 1
+arch = "x86_64"
+description = "Open source implementation of the iCalendar protocols and data formats (BLFS trunk)"
+homepage = "https://github.com/libical/libical"
+licenses = ["LGPL-2.1-only", "MPL-2.0"]
+tags = ["blfs", "kde", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/libical/libical/releases/download/v4.0.9/libical-4.0.9.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf", "perl"]
+run = ["glibc", "glib", "libxml2"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
+    -DSHARED_ONLY=ON -DICAL_BUILD_DOCS=OFF -DICAL_GLIB_VAPI=OFF -DGOBJECT_INTROSPECTION=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

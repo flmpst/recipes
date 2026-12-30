@@ -1,0 +1,35 @@
+[package]
+name = "xcb-imdkit"
+version = "1.0.9"
+release = 1
+arch = "x86_64"
+description = "XCB implementation of the XIM protocol for Fcitx5 (SLFS)"
+homepage = "https://github.com/fcitx/xcb-imdkit"
+licenses = ["LGPL-2.1-only"]
+tags = ["slfs", "fcitx5", "xorg", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/fcitx/xcb-imdkit/archive/1.0.9/xcb-imdkit-1.0.9.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "extra-cmake-modules"]
+run = ["glibc", "libxcb"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_TESTING=OFF
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""

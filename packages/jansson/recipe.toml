@@ -1,0 +1,31 @@
+[package]
+name = "jansson"
+version = "2.15.1"
+release = 1
+arch = "x86_64"
+description = "C library for encoding, decoding, and manipulating JSON data (BLFS trunk)"
+homepage = "https://digip.org/jansson/"
+licenses = ["MIT"]
+tags = ["blfs", "lib"]
+multi_arch = "none"
+impact = "normal"
+
+[[sources]]
+url = "https://github.com/akheron/jansson/releases/download/v2.15.1/jansson-2.15.1.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
+compile = """
+make -j"$JOBS"
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""
