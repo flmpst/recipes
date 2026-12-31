@@ -25,10 +25,8 @@ configure = """
 """
 compile = """
 make -j$JOBS
-make html
 """
 install = """
 make DESTDIR="$PKGDIR" install
-install -vDm644 doc/sed.html -t "$PKGDIR/usr/share/doc/sed-4.10/"
 rm -f "$PKGDIR/usr/share/info/dir"
 """

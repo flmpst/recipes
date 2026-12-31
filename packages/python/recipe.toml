@@ -31,11 +31,15 @@ run = ["expat", "openssl", "zlib", "bzip2", "xz", "libffi", "mpdecimal", "sqlite
 
 [build]
 system = "autotools"
+env = { PYTHONDONTWRITEBYTECODE = "1" }
 prepare = """
 patch -Np1 -i "$SRCDIR/../Python-3.14.7-openssl_4-1.patch"
 """
 configure = """
 ./configure --prefix=/usr     --enable-shared     --with-system-expat     --enable-optimizations     --without-static-libpython
+"""
+compile = """
+make -j$JOBS PROFILE_TASK="-m test --pgo -x test_pickle"
 """
 install = """
 make DESTDIR="$PKGDIR" install
