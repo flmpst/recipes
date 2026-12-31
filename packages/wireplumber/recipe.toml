@@ -8,7 +8,7 @@ homepage = "https://pipewire.pages.freedesktop.org/wireplumber/"
 licenses = ["MIT"]
 tags = ["blfs", "audio", "pipewire", "desktop"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "session"
 
 [[sources]]
 url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.21/wireplumber-0.5.21.tar.bz2"

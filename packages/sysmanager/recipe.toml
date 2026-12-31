@@ -8,7 +8,7 @@ homepage = "https://github.com/flmpst/sysmanager"
 licenses = ["GPL-3.0-or-later"]
 tags = ["flmp", "system", "sre", "btrfs"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "none"
 
 [[sources]]
 url = "git+https://github.com/flmpst/sysmanager.git"

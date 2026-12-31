@@ -8,7 +8,7 @@ homepage = "https://networkmanager.dev/"
 licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
 tags = ["blfs", "networking", "desktop", "systemd"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "none"
 backup = ["etc/NetworkManager/NetworkManager.conf"]
 
 [[sources]]
