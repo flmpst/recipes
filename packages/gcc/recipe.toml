@@ -36,6 +36,7 @@ install = """
 make DESTDIR="$PKGDIR" install
 install -dm755 "$PKGDIR/usr/lib/bfd-plugins" "$PKGDIR/usr/share/gdb/auto-load/usr/lib"
 ln -svr "$PKGDIR/usr/bin/cpp" "$PKGDIR/usr/lib/cpp"
+ln -sf gcc "$PKGDIR/usr/bin/cc"
 ln -sfv gcc.1 "$PKGDIR/usr/share/man/man1/cc.1"
 for plugin in "$PKGDIR"/usr/libexec/gcc/*/16.2.0/liblto_plugin.so; do
     if [ -e "$plugin" ]; then

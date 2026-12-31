@@ -24,10 +24,8 @@ configure = """
 """
 compile = """
 make -j$JOBS
-make html
 """
 install = """
 make DESTDIR="$PKGDIR" install
-make DESTDIR="$PKGDIR" install-html
 rm -f "$PKGDIR/usr/share/info/dir"
 """

@@ -35,7 +35,7 @@ prepare = """
 patch -Np1 -i "$SRCDIR/../Python-3.14.7-openssl_4-1.patch"
 """
 configure = """
-./configure --prefix=/usr     --enable-shared     --with-system-expat     --enable-optimizations     --without-static-libpython
+./configure --prefix=/usr     --enable-shared     --with-system-expat     --without-static-libpython
 """
 install = """
 make DESTDIR="$PKGDIR" install
