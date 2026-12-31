@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kio-6.32.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "karchive", "kauth", "kbookmarks", "kcodecs", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kguiaddons", "ki18n", "kiconthemes", "kitemviews", "kjobwidgets", "knotifications", "kservice", "kwallet", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "solid", "libxml2", "libxslt", "acl"]
 run = ["qt6"]
 
 [build]

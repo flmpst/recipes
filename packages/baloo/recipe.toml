@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/baloo-6.32.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6", "lmdb"]
+build = ["extra-cmake-modules", "qt6", "lmdb", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kfilemetadata", "ki18n", "kidletime", "kio", "solid"]
 run = ["qt6"]
 
 [build]

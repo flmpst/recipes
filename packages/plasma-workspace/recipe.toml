@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-workspace-6.8.4.tar.x
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "baloo", "breeze", "kactivitymanagerd", "karchive", "kauth", "kbookmarks", "kcmutils", "kcolorscheme", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kded", "kglobalaccel", "kguiaddons", "kholidays", "ki18n", "kiconthemes", "kidletime", "kio", "kirigami", "kitemmodels", "knewstuff", "knotifications", "knotifyconfig", "kpackage", "kparts", "kpipewire", "kquickcharts", "krunner", "kscreenlocker", "kservice", "kstatusnotifieritem", "ksvg", "ktexteditor", "ktextwidgets", "kunitconversion", "kuserfeedback", "kwallet", "kwidgetsaddons", "kwin", "kwindowsystem", "kxmlgui", "layer-shell-qt", "libkscreen", "libksysguard", "libplasma", "milou", "networkmanager-qt", "plasma-activities", "plasma-activities-stats", "plasma5support", "prison", "solid", "sonnet", "wayland", "wayland-protocols", "libxkbcommon", "libxcb", "libx11", "libxext", "libxfixes", "libxrandr", "mesa", "libdrm", "libglvnd", "fontconfig", "freetype", "libcanberra", "libqrencode", "systemd", "zlib"]
 run = ["qt6"]
 
 [build]

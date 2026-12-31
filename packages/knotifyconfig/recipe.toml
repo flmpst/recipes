@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/knotifyconfig-6.32.0.tar.
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6", "libcanberra"]
+build = ["extra-cmake-modules", "qt6", "libcanberra", "kcompletion", "kconfig", "kconfigwidgets", "ki18n", "kio", "knotifications"]
 run = ["qt6"]
 
 [build]

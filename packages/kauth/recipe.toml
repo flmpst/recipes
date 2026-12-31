@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kauth-6.32.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6", "polkit-qt"]
+build = ["extra-cmake-modules", "qt6", "polkit-qt", "kcoreaddons", "kwindowsystem"]
 run = ["qt6"]
 
 [build]

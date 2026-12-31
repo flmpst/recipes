@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kunitconversion-6.32.0.ta
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "ki18n"]
 run = ["qt6"]
 
 [build]

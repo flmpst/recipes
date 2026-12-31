@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/oxygen-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "frameworkintegration", "kcmutils", "kcolorscheme", "kcompletion", "kconfig", "kcoreaddons", "kdecoration", "kguiaddons", "ki18n", "kiconthemes", "kservice", "kwidgetsaddons", "kwindowsystem", "libxcb", "libx11"]
 run = ["qt6"]
 
 [build]

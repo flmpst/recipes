@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/frameworkintegration-6.32
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcolorscheme", "kconfig", "kconfigwidgets", "ki18n", "kiconthemes", "knewstuff", "knotifications", "kpackage", "kwidgetsaddons", "libcanberra"]
 run = ["qt6"]
 
 [build]

@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-vault-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kconfig", "kcoreaddons", "kdbusaddons", "ki18n", "kio", "kirigami", "kservice", "kwidgetsaddons", "libksysguard", "libplasma", "networkmanager-qt", "plasma-activities"]
 run = ["qt6"]
 
 [build]

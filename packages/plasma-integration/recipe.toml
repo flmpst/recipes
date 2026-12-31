@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-integration-6.8.4.tar
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "breeze", "kcolorscheme", "kcompletion", "kconfig", "kcoreaddons", "kguiaddons", "ki18n", "kiconthemes", "kio", "kjobwidgets", "knotifications", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "qqc2-breeze-style", "qqc2-desktop-style", "wayland", "wayland-protocols", "libxkbcommon", "libxcb", "libx11", "fontconfig", "freetype"]
 run = ["qt6"]
 
 [build]

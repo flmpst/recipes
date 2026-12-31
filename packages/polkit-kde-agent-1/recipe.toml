@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/polkit-kde-agent-1-6.8.4.tar
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "knotifications", "kwidgetsaddons", "kwindowsystem", "polkit-qt"]
 run = ["qt6"]
 
 [build]

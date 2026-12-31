@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-nm-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcmutils", "kcolorscheme", "kcompletion", "kconfig", "kcoreaddons", "kdbusaddons", "ki18n", "kio", "kirigami", "knotifications", "kservice", "ksvg", "kwallet", "kwidgetsaddons", "kwindowsystem", "libplasma", "modemmanager-qt", "networkmanager", "networkmanager-qt", "prison", "qca", "solid"]
 run = ["qt6"]
 
 [build]

@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/powerdevil-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kauth", "kcmutils", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "ki18n", "kidletime", "kio", "kirigami", "kitemmodels", "knotifications", "kservice", "kxmlgui", "layer-shell-qt", "libkscreen", "libplasma", "plasma-activities", "plasma-workspace", "solid", "systemd", "wayland", "wayland-protocols", "libxcb"]
 run = ["qt6"]
 
 [build]

@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-desktop-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "baloo", "karchive", "kauth", "kbookmarks", "kcmutils", "kcodecs", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kdeclarative", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "kitemmodels", "knewstuff", "knotifications", "knotifyconfig", "kpackage", "krunner", "kservice", "ksvg", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "libksysguard", "libplasma", "plasma-activities", "plasma-activities-stats", "plasma-workspace", "plasma5support", "qqc2-desktop-style", "solid", "sonnet", "libcanberra", "libxkbcommon", "libxcb", "libx11", "wayland", "wayland-protocols", "xkeyboard-config"]
 run = ["qt6"]
 
 [build]

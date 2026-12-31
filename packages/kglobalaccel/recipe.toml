@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kglobalaccel-6.32.0.tar.x
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "libxcb", "libx11"]
 run = ["qt6"]
 
 [build]

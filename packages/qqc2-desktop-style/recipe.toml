@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/qqc2-desktop-style-6.32.0
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcolorscheme", "kconfig", "kcoreaddons", "kguiaddons", "kiconthemes", "kirigami", "sonnet"]
 run = ["qt6"]
 
 [build]
