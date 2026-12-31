@@ -1,7 +1,7 @@
 [package]
 name = "filesystem"
 version = "0.1"
-release = 1
+release = 2
 arch = "x86_64"
 description = "Base FHS directory skeleton, compatibility symlinks (keeping /usr/sbin separate), and FlmpLinux identity"
 homepage = "https://github.com/flmpst"
@@ -18,7 +18,7 @@ install = """
 # Top-level FHS directories allowed by pkgbuilder lint
 install -dm755 "$PKGDIR"/{boot,etc,opt,srv}
 install -dm755 "$PKGDIR"/usr/{bin,sbin,lib,lib32,include,share,local}
-install -dm755 "$PKGDIR"/usr/lib/tmpfiles.d
+install -dm755 "$PKGDIR"/usr/lib/tmpfiles.d "$PKGDIR"/usr/share/shells.d "$PKGDIR"/etc/shells.d
 install -dm755 "$PKGDIR"/var/{cache,lib,log,spool}
 
 # Compatibility symlinks (FlmpLinux does NOT merge /usr/sbin into /usr/bin)
@@ -56,7 +56,16 @@ cat > "$PKGDIR/etc/hosts" << "EOF"
 ::1       localhost
 EOF
 
+cat > "$PKGDIR/usr/share/shells.d/00-base" << "EOF"
+/bin/sh
+/bin/bash
+/usr/bin/sh
+/usr/bin/bash
+EOF
+
 cat > "$PKGDIR/etc/shells" << "EOF"
+# /etc/shells: valid login shells (managed by fmpm shells trigger)
+# Add local shells under /etc/shells.d/
 /bin/sh
 /bin/bash
 /usr/bin/sh
