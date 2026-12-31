@@ -1,7 +1,7 @@
 [package]
 name = "go"
 version = "1.27.3"
-release = 1
+release = 2
 arch = "x86_64"
 description = "The Go programming language compiler and standard library"
 homepage = "https://go.dev/"
@@ -36,7 +36,12 @@ for d in bin pkg src lib misc api test; do
     cp -a "$d" "$PKGDIR/opt/go-1.27.3/"
 done
 install -vDm644 go.env -t "$PKGDIR/opt/go-1.27.3/"
-ln -svf /opt/go/bin/go "$PKGDIR/usr/bin/go"
+cat > "$PKGDIR/usr/bin/go" << "EOF"
+#!/bin/sh
+export GOROOT="${GOROOT:-/opt/go}"
+exec /opt/go/bin/go "$@"
+EOF
+chmod 0755 "$PKGDIR/usr/bin/go"
 ln -svf /opt/go/bin/gofmt "$PKGDIR/usr/bin/gofmt"
 rm -rf "$PKGDIR/opt/go-1.27.3/pkg/bootstrap" \
        "$PKGDIR/opt/go-1.27.3/pkg/obj/go-build"
