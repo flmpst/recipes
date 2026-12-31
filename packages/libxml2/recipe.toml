@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "python"]
+build = ["gcc", "make", "pkgconf", "python", "zlib", "xz"]
 run = ["glibc", "zlib", "xz"]
 
 [build]

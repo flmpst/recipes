@@ -15,7 +15,7 @@ url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/download
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "expat", "libffi", "libxml2"]
 run = ["glibc", "expat", "libffi", "libxml2"]
 
 [build]

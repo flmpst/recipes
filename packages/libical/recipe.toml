@@ -15,7 +15,7 @@ url = "https://github.com/libical/libical/releases/download/v4.0.9/libical-4.0.9
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "pkgconf", "perl"]
+build = ["cmake", "ninja", "pkgconf", "perl", "glib", "libxml2"]
 run = ["glibc", "glib", "libxml2"]
 
 [build]

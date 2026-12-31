@@ -15,7 +15,7 @@ url = "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.
 skip_verify = true
 
 [depends]
-build = ["gcc", "python"]
+build = ["gcc", "python", "bzip2", "zlib", "zstd"]
 run = ["glibc", "bzip2", "zlib", "zstd"]
 
 [build]

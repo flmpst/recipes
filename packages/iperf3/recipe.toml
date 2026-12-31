@@ -15,7 +15,7 @@ url = "https://github.com/esnet/iperf/releases/download/3.22.2/iperf-3.22.2.tar.
 skip_verify = true
 
 [depends]
-build = ["make", "gcc"]
+build = ["make", "gcc", "openssl"]
 run = ["glibc", "openssl"]
 
 [build]

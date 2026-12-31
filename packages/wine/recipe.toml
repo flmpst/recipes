@@ -20,7 +20,7 @@ no_extract = true
 skip_verify = true
 
 [depends]
-build = ["bison", "flex", "pkgconf", "mingw-w64-gcc"]
+build = ["bison", "flex", "pkgconf", "mingw-w64-gcc", "freetype", "fontconfig", "libx11", "libxext", "wayland", "vulkan-loader", "alsa-lib", "gnutls"]
 run = ["freetype", "fontconfig", "libx11", "libxext", "wayland", "vulkan-loader", "alsa-lib", "pulseaudio", "gnutls"]
 
 [build]

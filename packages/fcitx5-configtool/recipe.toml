@@ -15,7 +15,7 @@ url = "https://github.com/fcitx/fcitx5-configtool/archive/5.1.16/fcitx5-configto
 skip_verify = true
 
 [depends]
-build = ["cmake", "extra-cmake-modules", "pkgconf"]
+build = ["cmake", "extra-cmake-modules", "pkgconf", "fcitx5", "fcitx5-qt", "qt6"]
 run = ["fcitx5", "fcitx5-qt", "qt6", "iso-codes", "xkeyboard-config"]
 
 [build]

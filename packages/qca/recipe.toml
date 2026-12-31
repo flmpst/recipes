@@ -15,7 +15,7 @@ url = "https://download.kde.org/stable/qca/2.3.12/qca-2.3.12.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "qt6"]
+build = ["cmake", "ninja", "qt6", "openssl"]
 run = ["glibc", "qt6", "openssl", "ca-certificates"]
 
 [build]

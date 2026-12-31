@@ -15,7 +15,7 @@ url = "https://github.com/neovim/neovim/archive/v0.13.0/neovim-0.13.0.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "gettext", "pkgconf", "curl"]
+build = ["cmake", "ninja", "gettext", "pkgconf", "curl", "libuv", "luajit", "msgpack-c", "tree-sitter", "unibilium", "libvterm"]
 run = ["glibc", "libuv", "luajit", "msgpack-c", "tree-sitter", "unibilium", "libvterm"]
 
 [build]

@@ -15,7 +15,7 @@ url = "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "perl"]
+build = ["gcc", "make", "pkgconf", "perl", "curl", "expat", "openssl", "pcre2", "zlib"]
 run = ["glibc", "curl", "expat", "openssl", "pcre2", "zlib", "perl"]
 
 [build]

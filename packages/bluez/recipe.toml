@@ -16,7 +16,7 @@ url = "https://www.kernel.org/pub/linux/bluetooth/bluez-5.88.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "glib", "dbus", "systemd", "readline"]
 run = ["glibc", "glib", "dbus", "systemd", "readline"]
 
 [build]

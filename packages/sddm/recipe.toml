@@ -16,7 +16,7 @@ url = "https://github.com/sddm/sddm/archive/v0.21.0/sddm-0.21.0.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "extra-cmake-modules", "qt6"]
+build = ["cmake", "ninja", "extra-cmake-modules", "qt6", "linux-pam", "systemd", "wayland", "libxcb", "libx11", "xorgproto"]
 run = ["glibc", "qt6", "linux-pam", "systemd", "dbus"]
 
 [build]

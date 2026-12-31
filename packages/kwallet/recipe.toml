@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kwallet-6.32.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6", "libgcrypt", "libsecret", "qca"]
+build = ["extra-cmake-modules", "qt6", "libgcrypt", "libsecret", "qca", "kcolorscheme", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "knotifications", "kwidgetsaddons", "kwindowsystem"]
 run = ["qt6"]
 
 [build]

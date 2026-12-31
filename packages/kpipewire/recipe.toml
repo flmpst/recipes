@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/kpipewire-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "pipewire", "libdrm", "mesa", "libglvnd", "kcoreaddons", "ki18n", "wayland"]
 run = ["qt6"]
 
 [build]

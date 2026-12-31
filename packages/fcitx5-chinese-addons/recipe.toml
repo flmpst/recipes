@@ -15,7 +15,7 @@ url = "https://github.com/fcitx/fcitx5-chinese-addons/archive/5.1.15/fcitx5-chin
 skip_verify = true
 
 [depends]
-build = ["cmake", "extra-cmake-modules", "boost", "pkgconf"]
+build = ["cmake", "extra-cmake-modules", "boost", "pkgconf", "fcitx5", "fcitx5-qt", "libime", "curl", "gettext"]
 run = ["fcitx5", "fcitx5-qt", "libime", "curl", "gettext"]
 
 [build]

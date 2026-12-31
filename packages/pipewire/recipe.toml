@@ -16,7 +16,7 @@ url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.12/pipewir
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "dbus", "systemd", "alsa-lib", "glib", "bluez"]
 run = ["glibc", "dbus", "systemd", "alsa-lib", "glib", "bluez"]
 
 [build]

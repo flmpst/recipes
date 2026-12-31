@@ -15,7 +15,7 @@ url = "https://www.tcpdump.org/release/tcpdump-4.99.7.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["pkgconf"]
+build = ["pkgconf", "libpcap", "openssl", "libcap-ng"]
 run = ["glibc", "libpcap", "openssl", "libcap-ng"]
 
 [build]

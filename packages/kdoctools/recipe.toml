@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/frameworks/6.32/kdoctools-6.32.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6", "docbook-xml", "docbook-xsl-nons", "libxslt"]
+build = ["extra-cmake-modules", "qt6", "docbook-xml", "docbook-xsl-nons", "libxslt", "karchive", "ki18n", "libxml2", "perl"]
 run = ["qt6"]
 
 [build]

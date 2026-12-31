@@ -15,7 +15,7 @@ url = "https://github.com/rrthomas/enchant/releases/download/v2.8.22/enchant-2.8
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "glib"]
 run = ["glibc", "glib"]
 
 [build]

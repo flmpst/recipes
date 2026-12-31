@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/qqc2-breeze-style-6.8.4.tar.
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcolorscheme", "kconfig", "kcoreaddons", "kguiaddons", "kiconthemes", "kirigami", "kquickcharts"]
 run = ["qt6"]
 
 [build]

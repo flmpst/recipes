@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gobject-introspection"]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "glib", "libgcrypt"]
 run = ["glibc", "glib", "libgcrypt"]
 
 [build]

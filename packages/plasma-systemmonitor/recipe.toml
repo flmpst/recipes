@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/plasma-systemmonitor-6.8.4.t
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "ki18n", "kio", "kirigami", "kitemmodels", "knewstuff", "kservice", "kwidgetsaddons", "kwindowsystem", "libksysguard"]
 run = ["qt6"]
 
 [build]

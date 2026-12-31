@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/spectacle-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kconfig", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "kguiaddons", "ki18n", "kio", "kirigami", "knotifications", "kpipewire", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "layer-shell-qt", "pipewire", "prison", "purpose", "wayland", "wayland-protocols", "libxcb", "libx11", "libxfixes"]
 run = ["qt6"]
 
 [build]

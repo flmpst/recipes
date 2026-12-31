@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/kmenuedit-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcompletion", "kconfig", "kconfigwidgets", "kcoreaddons", "kcrash", "kdbusaddons", "kglobalaccel", "ki18n", "kiconthemes", "kio", "kitemviews", "kservice", "kwidgetsaddons", "kwindowsystem", "kxmlgui", "sonnet"]
 run = ["qt6"]
 
 [build]

@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/kdeplasma-addons-6.8.4.tar.x
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcmutils", "kconfig", "kcoreaddons", "kdeclarative", "kglobalaccel", "kholidays", "ki18n", "kio", "kirigami", "kitemmodels", "knewstuff", "knotifications", "kpackage", "krunner", "kservice", "ksvg", "kunitconversion", "kwindowsystem", "kxmlgui", "libplasma", "plasma-activities", "plasma5support", "sonnet"]
 run = ["qt6"]
 
 [build]

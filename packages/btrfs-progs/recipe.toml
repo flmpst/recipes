@@ -16,7 +16,7 @@ url = "https://www.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-pr
 skip_verify = true
 
 [depends]
-build = ["pkgconf", "python", "setuptools"]
+build = ["pkgconf", "python", "setuptools", "lzo", "systemd", "util-linux", "zlib", "zstd"]
 run = ["glibc", "lzo", "systemd", "util-linux", "zlib", "zstd", "e2fsprogs"]
 
 [build]

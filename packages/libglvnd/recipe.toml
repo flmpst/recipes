@@ -15,7 +15,7 @@ url = "https://gitlab.freedesktop.org/glvnd/libglvnd/-/archive/v1.7.0/libglvnd-v
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "libx11", "libxext", "libxcb", "xorgproto"]
 run = ["glibc"]
 
 [build]

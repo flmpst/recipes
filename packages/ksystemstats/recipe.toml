@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/ksystemstats-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcoreaddons", "kcrash", "kdbusaddons", "ki18n", "kio", "libksysguard", "networkmanager-qt", "solid", "systemd"]
 run = ["qt6"]
 
 [build]

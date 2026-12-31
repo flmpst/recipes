@@ -15,7 +15,7 @@ url = "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "qt6"]
+build = ["cmake", "ninja", "qt6", "polkit", "glib"]
 run = ["glibc", "qt6", "polkit", "glib"]
 
 [build]

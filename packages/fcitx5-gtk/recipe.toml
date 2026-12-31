@@ -21,7 +21,7 @@ url = "https://github.com/fcitx/fcitx5-gtk/archive/5.1.7/fcitx5-gtk-5.1.7.tar.gz
 skip_verify = true
 
 [depends]
-build = ["cmake", "extra-cmake-modules", "gobject-introspection", "pkgconf"]
+build = ["cmake", "extra-cmake-modules", "gobject-introspection", "pkgconf", "fcitx5", "gtk3", "gtk4"]
 run = ["fcitx5", "gtk3", "gtk4"]
 
 [build]

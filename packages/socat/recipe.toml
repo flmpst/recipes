@@ -20,7 +20,7 @@ no_extract = true
 skip_verify = true
 
 [depends]
-build = ["make", "gcc"]
+build = ["make", "gcc", "openssl", "readline"]
 run = ["glibc", "openssl", "readline"]
 
 [build]

@@ -27,7 +27,7 @@ url = "https://github.com/polkit-org/polkit/archive/128/polkit-128.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gettext"]
+build = ["meson", "ninja", "pkgconf", "gettext", "glib", "duktape", "linux-pam", "systemd", "expat"]
 run = ["glibc", "glib", "duktape", "linux-pam", "systemd", "expat"]
 
 [build]

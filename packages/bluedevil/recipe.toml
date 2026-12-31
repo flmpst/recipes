@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/bluedevil-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "bluez-qt", "kcmutils", "kconfig", "kcoreaddons", "kdbusaddons", "kdeclarative", "ki18n", "kio", "kirigami", "knotifications", "kservice", "ksvg", "kwidgetsaddons", "kwindowsystem", "libplasma"]
 run = ["qt6"]
 
 [build]

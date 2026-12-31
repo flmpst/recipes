@@ -15,7 +15,7 @@ url = "https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "pkgconf", "perl", "python", "wayland-protocols"]
+build = ["cmake", "ninja", "pkgconf", "perl", "python", "wayland-protocols", "dbus", "fontconfig", "freetype", "glib", "libdrm", "libglvnd", "libxkbcommon", "mesa", "openssl", "pcre2", "sqlite", "systemd", "wayland", "zlib", "zstd"]
 run = [
     "glibc", "dbus", "fontconfig", "freetype", "glib", "libdrm", "libglvnd",
     "libxkbcommon", "mesa", "openssl", "pcre2", "sqlite", "systemd", "wayland",

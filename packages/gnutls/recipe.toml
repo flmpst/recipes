@@ -15,7 +15,7 @@ url = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "gmp", "zlib", "zstd"]
 run = ["glibc", "gmp", "zlib", "zstd", "ca-certificates"]
 
 [build]

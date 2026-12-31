@@ -15,7 +15,7 @@ url = "https://github.com/lfs-book/libxkbcommon/archive/v1.13.2/libxkbcommon-1.1
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "bison", "wayland-protocols"]
+build = ["meson", "ninja", "pkgconf", "bison", "wayland-protocols", "wayland", "libxml2", "libxcb", "libx11"]
 run = ["glibc", "xkeyboard-config", "wayland", "libxml2"]
 
 [build]

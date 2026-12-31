@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/kde-gtk-config-6.8.4.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kcolorscheme", "kconfig", "kcoreaddons", "kdbusaddons", "kdecoration", "kguiaddons", "ki18n", "kiconthemes", "kio", "kwindowsystem", "glib", "gtk3", "gobject-introspection"]
 run = ["qt6"]
 
 [build]

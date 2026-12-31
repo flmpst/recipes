@@ -14,7 +14,7 @@ url = "https://download.kde.org/stable/plasma/6.8.4/xdg-desktop-portal-kde-6.8.4
 skip_verify = true
 
 [depends]
-build = ["extra-cmake-modules", "qt6"]
+build = ["extra-cmake-modules", "qt6", "kconfig", "kcoreaddons", "kdeclarative", "kglobalaccel", "kguiaddons", "ki18n", "kiconthemes", "kio", "kirigami", "knotifications", "kpipewire", "kservice", "kstatusnotifieritem", "kwidgetsaddons", "kwindowsystem", "libkscreen", "pipewire", "wayland", "wayland-protocols", "libxkbcommon", "libdrm"]
 run = ["qt6"]
 
 [build]

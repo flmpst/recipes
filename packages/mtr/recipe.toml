@@ -21,7 +21,7 @@ url = "https://github.com/traviscross/mtr/archive/v0.96/mtr-0.96.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["autoconf", "automake", "pkgconf"]
+build = ["autoconf", "automake", "pkgconf", "ncurses", "jansson", "libcap"]
 run = ["glibc", "ncurses", "jansson", "libcap"]
 
 [build]

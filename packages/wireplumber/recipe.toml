@@ -15,7 +15,7 @@ url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/archive/0.5.21/wire
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "glib", "pipewire", "systemd"]
 run = ["glibc", "glib", "pipewire", "systemd"]
 
 [build]

@@ -20,7 +20,7 @@ no_extract = true
 skip_verify = true
 
 [depends]
-build = ["cmake", "extra-cmake-modules", "boost", "pkgconf"]
+build = ["cmake", "extra-cmake-modules", "boost", "pkgconf", "fcitx5", "zstd"]
 run = ["fcitx5", "boost", "zstd"]
 
 [build]

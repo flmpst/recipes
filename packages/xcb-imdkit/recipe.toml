@@ -15,7 +15,7 @@ url = "https://github.com/fcitx/xcb-imdkit/archive/1.0.9/xcb-imdkit-1.0.9.tar.gz
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "extra-cmake-modules"]
+build = ["cmake", "ninja", "extra-cmake-modules", "libxcb"]
 run = ["glibc", "libxcb"]
 
 [build]

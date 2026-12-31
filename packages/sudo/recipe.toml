@@ -16,7 +16,7 @@ url = "https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["make", "gcc"]
+build = ["make", "gcc", "linux-pam", "openssl", "zlib"]
 run = ["glibc", "linux-pam", "openssl", "zlib"]
 
 [build]

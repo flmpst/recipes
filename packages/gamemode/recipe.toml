@@ -18,7 +18,7 @@ url = "https://github.com/FeralInteractive/gamemode/releases/download/1.8.2/game
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "systemd", "dbus", "inih", "polkit"]
 run = ["systemd", "dbus", "inih", "polkit"]
 
 [build]

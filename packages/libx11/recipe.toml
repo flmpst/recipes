@@ -15,7 +15,7 @@ url = "https://www.x.org/pub/individual/lib/libX11-1.8.13.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "xorgproto"]
+build = ["gcc", "make", "pkgconf", "xorgproto", "libxcb"]
 run = ["glibc", "libxcb"]
 
 [build]
