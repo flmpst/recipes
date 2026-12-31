@@ -9,7 +9,7 @@ licenses = ["FTL", "GPL-2.0-or-later"]
 tags = ["blfs", "graphics", "fonts", "lib"]
 provides = ["freetype2"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://downloads.sourceforge.net/freetype/freetype-2.15.0.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://rdfind.pauldreik.se/"
 licenses = ["GPL-2.0-or-later"]
 tags = ["utils", "firmware"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/pauldreik/rdfind/archive/releases/1.8.0/rdfind-1.8.0.tar.gz"

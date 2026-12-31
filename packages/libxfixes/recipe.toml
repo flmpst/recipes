@@ -8,7 +8,7 @@ homepage = "https://xorg.freedesktop.org/"
 licenses = ["MIT"]
 tags = ["blfs", "xorg", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.x.org/pub/individual/lib/libXfixes-6.0.2.tar.xz"

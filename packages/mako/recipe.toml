@@ -8,7 +8,7 @@ homepage = "https://www.makotemplates.org/"
 licenses = ["MIT"]
 tags = ["blfs", "python", "mesa"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://files.pythonhosted.org/packages/source/M/Mako/mako-1.4.3.tar.gz"

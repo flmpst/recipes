@@ -8,7 +8,7 @@ homepage = "https://curl.se/"
 licenses = ["MIT"]
 tags = ["blfs", "networking", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://curl.se/download/curl-8.24.0.tar.xz"

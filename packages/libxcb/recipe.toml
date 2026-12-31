@@ -8,7 +8,7 @@ homepage = "https://xcb.freedesktop.org/"
 licenses = ["MIT"]
 tags = ["blfs", "xorg", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://xorg.freedesktop.org/archive/individual/lib/libxcb-1.17.0.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://github.com/json-c/json-c"
 licenses = ["MIT"]
 tags = ["blfs", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://s3.amazonaws.com/json-c_releases/releases/json-c-0.19.tar.gz"

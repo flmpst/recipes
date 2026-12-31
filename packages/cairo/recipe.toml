@@ -8,7 +8,7 @@ homepage = "https://cairographics.org/"
 licenses = ["LGPL-2.1-only", "MPL-1.1"]
 tags = ["blfs", "graphics", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.cairographics.org/releases/cairo-1.18.6.tar.xz"

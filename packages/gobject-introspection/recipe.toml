@@ -8,7 +8,7 @@ homepage = "https://gi.readthedocs.io/"
 licenses = ["LGPL-2.0-or-later", "GPL-2.0-or-later"]
 tags = ["blfs", "gnome", "devel"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.gnome.org/sources/gobject-introspection/1.86/gobject-introspection-1.86.0.tar.xz"

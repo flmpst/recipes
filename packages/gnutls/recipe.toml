@@ -8,7 +8,7 @@ homepage = "https://www.gnutls.org/"
 licenses = ["LGPL-2.1-or-later", "GPL-3.0-or-later"]
 tags = ["blfs", "security", "tls", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.14.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://wayland.freedesktop.org/"
 licenses = ["MIT"]
 tags = ["blfs", "wayland", "graphics", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz"

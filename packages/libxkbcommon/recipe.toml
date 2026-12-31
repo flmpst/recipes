@@ -8,7 +8,7 @@ homepage = "https://xkbcommon.org/"
 licenses = ["MIT"]
 tags = ["blfs", "wayland", "input", "lib"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/lfs-book/libxkbcommon/archive/v1.13.2/libxkbcommon-1.13.2.tar.gz"

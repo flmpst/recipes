@@ -8,7 +8,7 @@ homepage = "https://github.com/flmpst/fmpm-repo"
 licenses = ["GPL-3.0-or-later"]
 tags = ["flmp", "dev", "packaging"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "git+https://github.com/flmpst/fmpm-repo.git"

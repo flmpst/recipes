@@ -8,7 +8,7 @@ homepage = "https://docbook.org/"
 licenses = ["MIT"]
 tags = ["blfs", "xml", "docbook"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip"

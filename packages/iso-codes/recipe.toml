@@ -8,7 +8,7 @@ homepage = "https://salsa.debian.org/iso-codes-team/iso-codes"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "i18n", "desktop"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.20.1/iso-codes-v4.20.1.tar.gz"

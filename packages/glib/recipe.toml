@@ -9,7 +9,7 @@ licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "lib", "base"]
 provides = ["glib2"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.gnome.org/sources/glib/2.90/glib-2.90.3.tar.xz"

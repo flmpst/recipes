@@ -8,7 +8,7 @@ homepage = "https://www.leonerd.org.uk/code/libvterm/"
 licenses = ["MIT"]
 tags = ["lib", "neovim", "terminal"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz"

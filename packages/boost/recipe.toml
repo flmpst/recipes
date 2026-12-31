@@ -8,7 +8,7 @@ homepage = "https://www.boost.org/"
 licenses = ["BSL-1.0"]
 tags = ["blfs", "devel", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz"

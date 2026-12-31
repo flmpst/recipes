@@ -8,7 +8,7 @@ homepage = "https://git-scm.com/"
 licenses = ["GPL-2.0-only"]
 tags = ["blfs", "devel", "vcs"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://pango.gnome.org/"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "graphics", "fonts", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.gnome.org/sources/pango/1.59/pango-1.59.0.tar.xz"

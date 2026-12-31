@@ -9,7 +9,7 @@ licenses = ["MIT"]
 tags = ["blfs", "security", "tls"]
 provides = ["make-ca"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/lfs-book/make-ca/archive/v1.16.1/make-ca-1.16.1.tar.gz"

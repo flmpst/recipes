@@ -8,7 +8,7 @@ homepage = "https://netfilter.org/projects/libmnl/"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "networking", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://netfilter.org/projects/libmnl/files/libmnl-1.0.5.tar.bz2"

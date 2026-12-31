@@ -8,7 +8,7 @@ homepage = "https://www.qt.io/"
 licenses = ["LGPL-3.0-only", "GPL-3.0-only"]
 tags = ["blfs", "qt6", "kde", "gui"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.qt.io/archive/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz"
