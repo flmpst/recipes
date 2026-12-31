@@ -1,6 +1,6 @@
 [package]
 name = "packagekit-backend-fmpm"
-version = "2.0.0"
+version = "2.0.1"
 release = 1
 arch = "x86_64"
 description = "PackageKit C11 backend plugin (libpk_backend_fmpm.so) over libfmpm v2 C ABI"
@@ -24,6 +24,7 @@ out_of_tree = true
 configure = """
 meson setup "$BUILDDIR" "$SRCDIR" \
     --prefix=/usr \
+    --libdir=lib \
     --buildtype=release
 """
 compile = """
