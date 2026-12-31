@@ -15,7 +15,7 @@ url = "https://www.libssh2.org/download/libssh2-1.11.1.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "openssl", "zlib"]
 run = ["glibc", "openssl", "zlib"]
 
 [build]

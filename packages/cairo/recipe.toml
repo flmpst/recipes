@@ -15,7 +15,7 @@ url = "https://www.cairographics.org/releases/cairo-1.18.6.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "fontconfig", "freetype", "glib", "libxcb", "libx11", "libxext", "zlib"]
 run = ["glibc", "fontconfig", "freetype", "glib", "libxcb", "libx11", "libxext", "zlib"]
 
 [build]

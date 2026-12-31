@@ -15,7 +15,7 @@ url = "https://gitlab.freedesktop.org/xdg/shared-mime-info/-/archive/2.5.1/share
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gettext"]
+build = ["meson", "ninja", "pkgconf", "gettext", "glib", "libxml2"]
 run = ["glibc", "glib", "libxml2"]
 
 [build]

@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "libxml2"]
 run = ["glibc", "libxml2"]
 
 [build]

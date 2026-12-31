@@ -15,7 +15,7 @@ url = "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.3
 skip_verify = true
 
 [depends]
-build = ["pkgconf"]
+build = ["pkgconf", "c-ares", "gnutls", "libssh2", "libxml2", "sqlite"]
 run = ["glibc", "c-ares", "gnutls", "libssh2", "libxml2", "sqlite", "ca-certificates"]
 
 [build]

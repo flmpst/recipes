@@ -16,7 +16,7 @@ url = "https://ftp.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.g
 skip_verify = true
 
 [depends]
-build = ["make", "gcc", "pkgconf"]
+build = ["make", "gcc", "pkgconf", "openssl", "zlib", "linux-pam", "libxcrypt"]
 run = ["glibc", "openssl", "zlib", "linux-pam", "libxcrypt"]
 
 [build]

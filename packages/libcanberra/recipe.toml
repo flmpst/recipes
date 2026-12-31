@@ -15,7 +15,7 @@ url = "https://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "alsa-lib", "libtool"]
 run = ["glibc", "alsa-lib", "libtool"]
 
 [build]

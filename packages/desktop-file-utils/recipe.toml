@@ -15,7 +15,7 @@ url = "https://www.freedesktop.org/software/desktop-file-utils/releases/desktop-
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "glib"]
 run = ["glibc", "glib"]
 
 [build]

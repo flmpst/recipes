@@ -15,7 +15,7 @@ url = "https://www.x.org/pub/individual/lib/libpciaccess-0.19.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf"]
+build = ["meson", "ninja", "pkgconf", "zlib"]
 run = ["glibc", "zlib"]
 
 [build]

@@ -15,7 +15,7 @@ url = "https://mesa.freedesktop.org/archive/mesa-26.2.7.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "python", "mako", "pyyaml", "glslang", "llvm", "libclc", "wayland-protocols", "xorgproto", "bison", "flex"]
+build = ["meson", "ninja", "pkgconf", "python", "mako", "pyyaml", "glslang", "llvm", "libclc", "wayland-protocols", "xorgproto", "bison", "flex", "libdrm", "libglvnd", "wayland", "libx11", "libxcb", "libxext", "libxfixes", "libxshmfence", "libxxf86vm", "vulkan-loader", "zstd", "zlib", "expat", "libelf"]
 run = ["libdrm", "libglvnd", "wayland", "libx11", "libxcb", "libxext", "libxfixes", "libxshmfence", "libxxf86vm", "llvm", "vulkan-loader", "zstd", "zlib", "expat", "libelf"]
 
 [build]

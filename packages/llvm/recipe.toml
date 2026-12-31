@@ -16,7 +16,7 @@ url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llv
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "python", "gcc"]
+build = ["cmake", "ninja", "python", "gcc", "libffi", "libxml2", "ncurses", "zlib", "zstd"]
 run = ["glibc", "libffi", "libxml2", "ncurses", "zlib", "zstd"]
 
 [build]

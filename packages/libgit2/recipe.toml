@@ -15,7 +15,7 @@ url = "https://github.com/libgit2/libgit2/archive/v2.0.0/libgit2-2.0.0.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["cmake", "ninja", "pkgconf", "python"]
+build = ["cmake", "ninja", "pkgconf", "python", "openssl", "pcre2", "zlib", "libssh2"]
 run = ["glibc", "openssl", "pcre2", "zlib", "libssh2"]
 
 [build]

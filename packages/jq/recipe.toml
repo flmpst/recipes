@@ -15,7 +15,7 @@ url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["make", "gcc"]
+build = ["make", "gcc", "oniguruma"]
 run = ["glibc", "oniguruma"]
 
 [build]

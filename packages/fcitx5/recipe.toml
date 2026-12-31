@@ -20,7 +20,7 @@ no_extract = true
 skip_verify = true
 
 [depends]
-build = ["cmake", "extra-cmake-modules", "pkgconf", "wayland-protocols"]
+build = ["cmake", "extra-cmake-modules", "pkgconf", "wayland-protocols", "cairo", "dbus", "enchant", "expat", "fmt", "gdk-pixbuf", "json-c", "libxkbcommon", "pango", "systemd", "wayland", "xcb-imdkit"]
 run = ["cairo", "dbus", "enchant", "expat", "fmt", "gdk-pixbuf", "iso-codes", "json-c", "libxkbcommon", "pango", "systemd", "wayland", "xcb-imdkit"]
 
 [build]

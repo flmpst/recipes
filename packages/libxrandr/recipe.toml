@@ -15,7 +15,7 @@ url = "https://www.x.org/pub/individual/lib/libXrandr-1.5.5.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "xorgproto"]
+build = ["gcc", "make", "pkgconf", "xorgproto", "libx11", "libxext"]
 run = ["glibc", "libx11", "libxext"]
 
 [build]

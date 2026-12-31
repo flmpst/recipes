@@ -15,7 +15,7 @@ url = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "flex", "bison"]
+build = ["gcc", "make", "flex", "bison", "dbus"]
 run = ["glibc", "dbus"]
 
 [build]

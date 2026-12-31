@@ -15,7 +15,7 @@ url = "https://github.com/linux-nvme/nvme-cli/archive/v3.3/nvme-cli-3.3.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "systemd"]
+build = ["meson", "ninja", "pkgconf", "systemd", "json-c", "libnvme", "util-linux"]
 run = ["glibc", "json-c", "libnvme", "systemd", "util-linux"]
 
 [build]

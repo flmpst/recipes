@@ -15,7 +15,7 @@ url = "https://github.com/alacritty/alacritty/archive/v0.17.0/alacritty-0.17.0.t
 skip_verify = true
 
 [depends]
-build = ["rust", "cmake", "pkgconf", "ncurses", "freetype", "fontconfig", "libxcb"]
+build = ["rust", "cmake", "pkgconf", "ncurses", "freetype", "fontconfig", "libxcb", "libxkbcommon", "wayland"]
 run = ["freetype", "fontconfig", "libxkbcommon", "mesa", "wayland", "libxcb"]
 
 [build]

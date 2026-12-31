@@ -15,7 +15,7 @@ url = "https://mirrors.edge.kernel.org/pub/software/network/ethtool/ethtool-7.2.
 skip_verify = true
 
 [depends]
-build = ["pkgconf"]
+build = ["pkgconf", "libmnl"]
 run = ["glibc", "libmnl"]
 
 [build]

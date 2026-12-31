@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gobject-introspection", "wayland-protocols"]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "wayland-protocols", "cairo", "gdk-pixbuf", "glib", "pango", "wayland", "libxkbcommon", "mesa", "libglvnd"]
 run = ["glibc", "cairo", "gdk-pixbuf", "glib", "pango", "wayland", "libxkbcommon", "mesa", "libglvnd"]
 
 [build]

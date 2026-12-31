@@ -15,7 +15,7 @@ url = "https://www.x.org/pub/individual/lib/libXfixes-6.0.2.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "xorgproto"]
+build = ["gcc", "make", "pkgconf", "xorgproto", "libx11"]
 run = ["glibc", "libx11"]
 
 [build]

@@ -15,7 +15,7 @@ url = "https://cmake.org/files/v4.5/cmake-4.5.2.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf"]
+build = ["gcc", "make", "pkgconf", "expat", "zlib", "zstd", "openssl", "curl"]
 run = ["glibc", "curl", "expat", "zlib", "zstd", "openssl"]
 
 [build]

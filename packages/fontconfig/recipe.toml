@@ -15,7 +15,7 @@ url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontc
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gperf"]
+build = ["meson", "ninja", "pkgconf", "gperf", "expat", "freetype"]
 run = ["glibc", "expat", "freetype"]
 
 [build]

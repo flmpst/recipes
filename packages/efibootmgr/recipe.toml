@@ -15,7 +15,7 @@ url = "https://github.com/rhboot/efibootmgr/archive/18/efibootmgr-18.tar.gz"
 skip_verify = true
 
 [depends]
-build = ["make", "gcc", "pkgconf", "popt"]
+build = ["make", "gcc", "pkgconf", "popt", "efivar"]
 run = ["glibc", "efivar", "popt"]
 
 [build]
