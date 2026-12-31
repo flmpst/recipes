@@ -8,7 +8,7 @@ homepage = "https://c-ares.org/"
 licenses = ["MIT"]
 tags = ["blfs", "networking", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz"

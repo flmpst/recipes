@@ -8,7 +8,7 @@ homepage = "https://docbook.org/"
 licenses = ["MIT"]
 tags = ["blfs", "xml", "docbook"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/1.79.2/docbook-xsl-nons-1.79.2.tar.bz2"

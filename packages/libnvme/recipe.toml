@@ -8,7 +8,7 @@ homepage = "https://github.com/linux-nvme/libnvme"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "storage", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/linux-nvme/libnvme/archive/v1.17/libnvme-1.17.tar.gz"

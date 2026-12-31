@@ -8,7 +8,7 @@ homepage = "https://libclc.llvm.org/"
 licenses = ["Apache-2.0 WITH LLVM-exception"]
 tags = ["blfs", "llvm", "mesa", "opencl"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.0/llvm-project-23.1.0.src.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://www.oberhumer.com/opensource/lzo/"
 licenses = ["GPL-2.0-or-later"]
 tags = ["blfs", "compression", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz"

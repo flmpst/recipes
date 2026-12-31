@@ -8,7 +8,7 @@ homepage = "https://pyyaml.org/"
 licenses = ["MIT"]
 tags = ["blfs", "python"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://files.pythonhosted.org/packages/source/P/PyYAML/pyyaml-6.0.5.tar.gz"

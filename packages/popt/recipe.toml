@@ -8,7 +8,7 @@ homepage = "https://github.com/rpm-software-management/popt"
 licenses = ["MIT"]
 tags = ["blfs", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://ftp.osuosl.org/pub/rpm/popt/releases/popt-1.x/popt-1.19.tar.gz"

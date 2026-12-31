@@ -8,7 +8,7 @@ homepage = "https://github.com/stevegrubb/libcap-ng"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["security", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/stevegrubb/libcap-ng/archive/v1.0/libcap-ng-1.0.tar.gz"

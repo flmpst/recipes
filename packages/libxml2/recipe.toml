@@ -8,7 +8,7 @@ homepage = "https://gitlab.gnome.org/GNOME/libxml2"
 licenses = ["MIT"]
 tags = ["blfs", "lib", "xml"]
 multi_arch = "same"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"

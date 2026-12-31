@@ -8,7 +8,7 @@ homepage = "https://cmake.org/"
 licenses = ["BSD-3-Clause"]
 tags = ["blfs", "devel", "build"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://cmake.org/files/v4.5/cmake-4.5.2.tar.gz"

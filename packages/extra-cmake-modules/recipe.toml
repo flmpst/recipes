@@ -8,7 +8,7 @@ homepage = "https://invent.kde.org/frameworks/extra-cmake-modules"
 licenses = ["BSD-3-Clause"]
 tags = ["blfs", "kde", "kf6", "devel"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.kde.org/stable/frameworks/6.32/extra-cmake-modules-6.32.0.tar.xz"

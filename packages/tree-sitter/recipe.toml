@@ -8,7 +8,7 @@ homepage = "https://tree-sitter.github.io/"
 licenses = ["MIT"]
 tags = ["devel", "lib", "neovim"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/tree-sitter/tree-sitter/archive/v0.27.3/tree-sitter-0.27.3.tar.gz"

@@ -8,7 +8,7 @@ homepage = "https://www.freedesktop.org/wiki/Software/XKeyboardConfig/"
 licenses = ["MIT"]
 tags = ["blfs", "input", "wayland"]
 multi_arch = "foreign"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://anduin.linuxfromscratch.org/BLFS/xkeyboard/xkeyboard-config-2.49.tar.xz"

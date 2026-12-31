@@ -8,7 +8,7 @@ homepage = "https://0pointer.de/lennart/projects/libcanberra/"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "audio", "desktop", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://gitlab.gnome.org/GNOME/libsecret"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "security", "desktop", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.gnome.org/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz"

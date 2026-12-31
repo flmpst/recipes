@@ -8,7 +8,7 @@ homepage = "https://github.com/fcitx/xcb-imdkit"
 licenses = ["LGPL-2.1-only"]
 tags = ["slfs", "fcitx5", "xorg", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://github.com/fcitx/xcb-imdkit/archive/1.0.9/xcb-imdkit-1.0.9.tar.gz"

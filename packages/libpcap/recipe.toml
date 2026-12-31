@@ -8,7 +8,7 @@ homepage = "https://www.tcpdump.org/"
 licenses = ["BSD-3-Clause"]
 tags = ["blfs", "networking", "lib"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz"

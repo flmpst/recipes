@@ -8,7 +8,7 @@ homepage = "https://symas.com/lmdb/"
 licenses = ["OLDAP-2.8"]
 tags = ["blfs", "database", "lib", "kde"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://git.openldap.org/openldap/openldap/-/archive/LMDB_1.0.4/openldap-LMDB_1.0.4.tar.bz2"

@@ -8,7 +8,7 @@ homepage = "https://userbase.kde.org/QCA"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "kde", "qt6", "crypto"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.kde.org/stable/qca/2.3.12/qca-2.3.12.tar.xz"

@@ -8,7 +8,7 @@ homepage = "https://invent.kde.org/libraries/polkit-qt-1"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "kde", "qt6", "security"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://download.kde.org/stable/polkit-qt-1/polkit-qt-1-0.201.1.tar.xz"

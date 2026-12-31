@@ -8,7 +8,7 @@ homepage = "https://duktape.org/"
 licenses = ["MIT"]
 tags = ["blfs", "lib", "polkit"]
 multi_arch = "none"
-impact = "normal"
+impact = "none"
 
 [[sources]]
 url = "https://duktape.org/duktape-2.7.0.tar.xz"
