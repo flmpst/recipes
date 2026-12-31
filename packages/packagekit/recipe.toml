@@ -1,0 +1,47 @@
+[package]
+name = "packagekit"
+version = "1.4.1"
+release = 1
+arch = "x86_64"
+description = "DBus abstraction layer for managing software packages (built without distro backend; use packagekit-backend-fmpm)"
+homepage = "https://www.freedesktop.org/software/PackageKit/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["flmp", "packaging", "kde", "systemd"]
+multi_arch = "none"
+impact = "none"
+backup = ["etc/PackageKit/PackageKit.conf"]
+
+[[sources]]
+url = "https://www.freedesktop.org/software/PackageKit/releases/PackageKit-1.4.1.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "gcc", "gettext", "glib", "gobject-introspection", "sqlite", "polkit", "systemd", "dbus", "libxml2", "libxslt"]
+run = ["glibc", "glib", "sqlite", "polkit", "systemd", "dbus"]
+
+[build]
+system = "meson"
+out_of_tree = true
+configure = """
+meson setup "$BUILDDIR" "$SRCDIR" \
+    --prefix=/usr \
+    --libdir=lib \
+    --sysconfdir=/etc \
+    --localstatedir=/var \
+    --buildtype=release \
+    -Dpackaging_backend=dummy \
+    -Dsystemd=true \
+    -Dgobject_introspection=true \
+    -Dvapi=false \
+    -Dbash_completion=false \
+    -Dgtk_doc=false \
+    -Dman_pages=false \
+    -Doffline_update=true \
+    -Dlocal_checkout=false
+"""
+compile = """
+ninja -C "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" ninja -C "$BUILDDIR" install
+"""

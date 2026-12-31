@@ -1,0 +1,35 @@
+[package]
+name = "packagekit-qt"
+version = "1.1.4"
+release = 1
+arch = "x86_64"
+description = "Qt 6 bindings for PackageKit (libpackagekitqt6)"
+homepage = "https://www.freedesktop.org/software/PackageKit/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["flmp", "packaging", "kde", "qt6"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.freedesktop.org/software/PackageKit/releases/PackageKit-Qt-1.1.4.tar.xz"
+sha256 = "5eae53721baec5ae2d52d97eee114d804cb769c922f9b5204d10ba70e82a17f3"
+
+[depends]
+build = ["cmake", "ninja", "pkgconf", "qt6", "packagekit"]
+run = ["glibc", "qt6", "packagekit"]
+
+[build]
+system = "cmake"
+out_of_tree = true
+configure = """
+cmake -S "$SRCDIR" -B "$BUILDDIR" -G Ninja \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DCMAKE_BUILD_TYPE=Release
+"""
+compile = """
+cmake --build "$BUILDDIR" -j"$JOBS"
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install "$BUILDDIR"
+"""
