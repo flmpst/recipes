@@ -1,7 +1,7 @@
 [package]
 name = "packagekit-backend-fmpm"
 version = "2.0.1"
-release = 1
+release = 2
 arch = "x86_64"
 description = "PackageKit C11 backend plugin (libpk_backend_fmpm.so) over libfmpm v2 C ABI"
 homepage = "https://github.com/flmpst/packagekit-backend-fmpm"
@@ -15,8 +15,8 @@ url = "git+https://github.com/flmpst/packagekit-backend-fmpm.git"
 ref = "main"
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gcc"]
-run = ["glibc", "glib", "fmpm"]
+build = ["meson", "ninja", "pkgconf", "gcc", "glib", "packagekit", "fmpm"]
+run = ["glibc", "glib", "packagekit", "fmpm"]
 
 [build]
 system = "meson"
