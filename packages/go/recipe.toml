@@ -1,7 +1,7 @@
 [package]
 name = "go"
 version = "1.27.3"
-release = 2
+release = 3
 arch = "x86_64"
 description = "The Go programming language compiler and standard library"
 homepage = "https://go.dev/"
@@ -27,23 +27,22 @@ strip = false
 compile = """
 export GOROOT_BOOTSTRAP="${GOROOT_BOOTSTRAP:-$(go env GOROOT)}"
 cd src
-CGO_ENABLED=1 GOROOT_FINAL=/opt/go-1.27.3 sh make.bash -v
+CGO_ENABLED=1 sh make.bash -v
 """
 install = """
-install -vdm755 "$PKGDIR/opt/go-1.27.3" "$PKGDIR/usr/bin" "$PKGDIR/usr/share/doc"
-ln -sfvn go-1.27.3 "$PKGDIR/opt/go"
+install -vdm755 "$PKGDIR/usr/lib/go" "$PKGDIR/usr/bin" "$PKGDIR/usr/share/doc"
 for d in bin pkg src lib misc api test; do
-    cp -a "$d" "$PKGDIR/opt/go-1.27.3/"
+    cp -a "$d" "$PKGDIR/usr/lib/go/"
 done
-install -vDm644 go.env -t "$PKGDIR/opt/go-1.27.3/"
+install -vDm644 go.env -t "$PKGDIR/usr/lib/go/"
 cat > "$PKGDIR/usr/bin/go" << "EOF"
 #!/bin/sh
-export GOROOT="${GOROOT:-/opt/go}"
-exec /opt/go/bin/go "$@"
+export GOROOT="${GOROOT:-/usr/lib/go}"
+exec /usr/lib/go/bin/go "$@"
 EOF
 chmod 0755 "$PKGDIR/usr/bin/go"
-ln -svf /opt/go/bin/gofmt "$PKGDIR/usr/bin/gofmt"
-rm -rf "$PKGDIR/opt/go-1.27.3/pkg/bootstrap" \
-       "$PKGDIR/opt/go-1.27.3/pkg/obj/go-build"
+ln -svf /usr/lib/go/bin/gofmt "$PKGDIR/usr/bin/gofmt"
+rm -rf "$PKGDIR/usr/lib/go/pkg/bootstrap" \
+       "$PKGDIR/usr/lib/go/pkg/obj/go-build"
 cp -a doc "$PKGDIR/usr/share/doc/go-1.27.3"
 """
