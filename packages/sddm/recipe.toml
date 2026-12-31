@@ -8,7 +8,7 @@ homepage = "https://github.com/sddm/sddm"
 licenses = ["GPL-2.0-or-later"]
 tags = ["blfs", "kde", "plasma", "display-manager"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "session"
 backup = ["etc/sddm.conf"]
 
 [[sources]]

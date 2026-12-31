@@ -9,7 +9,7 @@ licenses = ["MIT"]
 tags = ["blfs", "audio", "video", "wayland", "desktop"]
 provides = ["pulseaudio"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "session"
 
 [[sources]]
 url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/1.6.12/pipewire-1.6.12.tar.bz2"
