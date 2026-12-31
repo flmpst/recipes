@@ -8,7 +8,7 @@ homepage = "https://github.com/flmpst/packagekit-backend-fmpm"
 licenses = ["GPL-2.0-or-later"]
 tags = ["flmp", "packaging", "kde"]
 multi_arch = "none"
-impact = "service_restart"
+impact = "none"
 
 [[sources]]
 url = "git+https://github.com/flmpst/packagekit-backend-fmpm.git"
