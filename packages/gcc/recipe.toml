@@ -16,7 +16,7 @@ url = "https://ftpmirror.gnu.org/gcc/gcc-16.2.0/gcc-16.2.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["binutils", "gettext", "gmp", "mpfr", "mpc", "isl", "zlib", "zstd"]
+build = ["binutils", "gettext", "libxml2", "gmp", "mpfr", "mpc", "isl", "zlib", "zstd"]
 run = ["binutils", "gmp", "mpfr", "mpc", "isl", "zlib", "zstd"]
 
 [build]
