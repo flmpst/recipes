@@ -1,0 +1,25 @@
+[package]
+name = "libusb"
+version = "1.0.30"
+release = 1
+arch = "x86_64"
+description = "Library for generic access to USB devices (BLFS 13.1)"
+homepage = "https://libusb.info/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "genlib", "usb"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/libusb/libusb/releases/download/v1.0.30/libusb-1.0.30.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "systemd"]
+run = ["glibc", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""

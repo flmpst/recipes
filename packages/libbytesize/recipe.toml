@@ -1,0 +1,25 @@
+[package]
+name = "libbytesize"
+version = "2.12"
+release = 1
+arch = "x86_64"
+description = "Tiny library for working with arbitrary big sizes in bytes (BLFS 13.1)"
+homepage = "https://github.com/storaged-project/libbytesize"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "genlib", "disk"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/storaged-project/libbytesize/releases/download/2.12/libbytesize-2.12.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "gmp", "mpfr", "pcre2", "python"]
+run = ["glibc", "gmp", "mpfr", "pcre2"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --with-python3 --without-gtk-doc
+"""

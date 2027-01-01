@@ -1,0 +1,25 @@
+[package]
+name = "udisks2"
+version = "2.12.1"
+release = 1
+arch = "x86_64"
+description = "Disk management daemon, tools, and library (BLFS 13.1)"
+homepage = "https://www.freedesktop.org/wiki/Software/udisks/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.0-or-later"]
+tags = ["blfs", "sysutils", "disk"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/storaged-project/udisks/releases/download/udisks-2.12.1/udisks-2.12.1.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "acl", "glib", "libblockdev", "libgudev", "polkit", "systemd"]
+run = ["glibc", "acl", "glib", "libblockdev", "libgudev", "polkit", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-static --disable-gtk-doc --disable-man --disable-introspection
+"""

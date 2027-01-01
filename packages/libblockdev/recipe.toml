@@ -1,0 +1,25 @@
+[package]
+name = "libblockdev"
+version = "3.6.0"
+release = 1
+arch = "x86_64"
+description = "Library for manipulating block devices (BLFS 13.1)"
+homepage = "https://github.com/storaged-project/libblockdev"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "sysutils", "disk"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/storaged-project/libblockdev/releases/download/3.6.0/libblockdev-3.6.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "glib", "kmod", "libatasmart", "libbytesize", "libnvme", "systemd", "util-linux"]
+run = ["glibc", "glib", "kmod", "libatasmart", "libbytesize", "libnvme", "systemd", "util-linux"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc --with-python3 --without-gtk-doc --without-crypto --without-lvm --without-dm --without-mdraid --without-nvdimm --without-part
+"""

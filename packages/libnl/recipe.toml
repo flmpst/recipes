@@ -1,0 +1,25 @@
+[package]
+name = "libnl"
+version = "3.12.0"
+release = 1
+arch = "x86_64"
+description = "Netlink Protocol Library Suite (BLFS 13.1)"
+homepage = "https://www.infradead.org/~tgr/libnl/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "networking"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/thom311/libnl/releases/download/libnl3_12_0/libnl-3.12.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "bison", "flex"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc --disable-static
+"""
