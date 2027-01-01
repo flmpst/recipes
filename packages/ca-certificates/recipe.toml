@@ -1,11 +1,11 @@
 [package]
 name = "ca-certificates"
 version = "1.16.1"
-release = 1
+release = 2
 arch = "noarch"
-description = "PKI certificate authority bundle generator (make-ca, BLFS trunk)"
+description = "Mozilla CA root certificates bundle and make-ca generator (BLFS trunk)"
 homepage = "https://github.com/lfs-book/make-ca"
-licenses = ["MIT"]
+licenses = ["MIT", "MPL-2.0"]
 tags = ["blfs", "security", "tls"]
 provides = ["make-ca"]
 multi_arch = "foreign"
@@ -15,13 +15,42 @@ impact = "none"
 url = "https://github.com/lfs-book/make-ca/archive/v1.16.1/make-ca-1.16.1.tar.gz"
 skip_verify = true
 
+[[sources]]
+url = "https://curl.se/ca/cacert.pem"
+no_extract = true
+skip_verify = true
+
 [depends]
-build = ["make"]
+build = ["make", "openssl"]
 run = ["openssl", "coreutils"]
 
 [build]
 system = "custom"
+strip = false
+auto_elf_deps = false
 install = """
 make DESTDIR="$PKGDIR" install
-install -vdm755 "$PKGDIR/etc/ssl/local"
+install -vdm755 "$PKGDIR/etc/ssl/local" "$PKGDIR/etc/ssl/certs" "$PKGDIR/etc/pki/tls/certs"
+install -vm644 "$SRCDIR/../cacert.pem" "$PKGDIR/etc/pki/tls/certs/ca-bundle.crt"
+
+# Split Mozilla bundle into individual PEM files and generate OpenSSL hash symlinks
+# so curl (--with-ca-path=/etc/ssl/certs) and OpenSSL work out of the box.
+awk -v outdir="$PKGDIR/etc/ssl/certs" '
+  /-----BEGIN CERTIFICATE-----/ {
+    in_cert = 1
+    idx++
+    file = sprintf("%s/ca-%04d.pem", outdir, idx)
+  }
+  in_cert { print > file }
+  /-----END CERTIFICATE-----/ {
+    close(file)
+    in_cert = 0
+  }
+' "$SRCDIR/../cacert.pem"
+chmod 0644 "$PKGDIR"/etc/ssl/certs/ca-*.pem
+openssl rehash "$PKGDIR/etc/ssl/certs"
+
+# Bundle symlinks for OpenSSL, Go/fmpm/pkgbuilder, Python, and standard tools
+ln -sfv /etc/pki/tls/certs/ca-bundle.crt "$PKGDIR/etc/ssl/certs/ca-certificates.crt"
+ln -sfv /etc/pki/tls/certs/ca-bundle.crt "$PKGDIR/etc/ssl/cert.pem"
 """
