@@ -1,0 +1,28 @@
+[package]
+name = "keyutils"
+version = "1.6.3"
+release = 1
+arch = "x86_64"
+description = "Linux key management utilities and library (BLFS 13.1)"
+homepage = "https://people.redhat.com/~dhowells/keyutils/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["blfs", "security", "storage"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" NO_ARLIB=1 LIBDIR=/usr/lib BINDIR=/usr/bin SBINDIR=/usr/sbin install
+"""

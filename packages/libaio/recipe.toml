@@ -1,0 +1,31 @@
+[package]
+name = "libaio"
+version = "0.3.113"
+release = 1
+arch = "x86_64"
+description = "Linux kernel asynchronous I/O access library (BLFS 13.1)"
+homepage = "https://pagure.io/libaio"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "sysutils", "storage"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://codeberg.org/jmoyer/libaio/releases/download/libaio-0.3.113/libaio-0.3.113.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+prepare = """
+sed -i '/install.*libaio.a/s/^/#/' src/Makefile
+"""
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" install
+"""

@@ -1,0 +1,25 @@
+[package]
+name = "lvm2"
+version = "2.03.44"
+release = 1
+arch = "x86_64"
+description = "Logical Volume Manager 2 and device-mapper libraries (BLFS 13.1)"
+homepage = "https://sourceware.org/lvm2/"
+licenses = ["GPL-2.0-or-later", "LGPL-2.1-or-later"]
+tags = ["blfs", "sysutils", "storage"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://sourceware.org/ftp/lvm2/LVM2.2.03.44.tgz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "libaio", "systemd"]
+run = ["glibc", "libaio", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --enable-cmdlib --enable-pkgconfig --enable-udev_sync --with-udevdir=/usr/lib/udev/rules.d
+"""
