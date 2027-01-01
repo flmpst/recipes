@@ -15,11 +15,11 @@ url = "https://github.com/storaged-project/libblockdev/releases/download/3.6.0/l
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "glib", "kmod", "libatasmart", "libbytesize", "libnvme", "systemd", "util-linux"]
-run = ["glibc", "glib", "kmod", "libatasmart", "libbytesize", "libnvme", "systemd", "util-linux"]
+build = ["gcc", "make", "pkgconf", "cryptsetup", "glib", "keyutils", "kmod", "libatasmart", "libbytesize", "libnvme", "lvm2", "mdadm", "parted", "systemd", "util-linux"]
+run = ["glibc", "cryptsetup", "glib", "keyutils", "kmod", "libatasmart", "libbytesize", "libnvme", "lvm2", "mdadm", "parted", "systemd", "util-linux"]
 
 [build]
 system = "autotools"
 configure = """
-./configure --prefix=/usr --sysconfdir=/etc --with-python3 --without-gtk-doc --without-crypto --without-lvm --without-dm --without-mdraid --without-nvdimm --without-part
+./configure --prefix=/usr --sysconfdir=/etc --with-python3 --without-gtk-doc --without-nvdimm
 """
