@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/gdk-pixbuf/2.44/gdk-pixbuf-2.44.8.tar.
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gobject-introspection", "glib"]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "glib", "libpng", "libjpeg-turbo"]
 run = ["glibc", "glib", "shared-mime-info"]
 
 [build]

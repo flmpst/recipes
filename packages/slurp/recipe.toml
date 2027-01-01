@@ -1,0 +1,25 @@
+[package]
+name = "slurp"
+version = "1.5.0"
+release = 1
+arch = "x86_64"
+description = "Select a region in a Wayland compositor (SLFS)"
+homepage = "https://github.com/emersion/slurp"
+licenses = ["MIT"]
+tags = ["slfs", "wayland", "screenshot"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/emersion/slurp/archive/v1.5.0/slurp-1.5.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "wayland", "wayland-protocols", "cairo", "libxkbcommon"]
+run = ["glibc", "wayland", "cairo", "libxkbcommon"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Dman-pages=disabled ..
+"""

@@ -1,0 +1,31 @@
+[package]
+name = "libjpeg-turbo"
+version = "3.2.2"
+release = 1
+arch = "x86_64"
+description = "SIMD-accelerated JPEG image codec (BLFS 13.1)"
+homepage = "https://libjpeg-turbo.org/"
+licenses = ["IJG", "BSD-3-Clause", "Zlib"]
+tags = ["blfs", "graphics", "image"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.2/libjpeg-turbo-3.2.2.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+configure = """
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DENABLE_STATIC=FALSE -DCMAKE_INSTALL_DEFAULT_LIBDIR=lib
+"""
+compile = """
+cmake --build build -j$JOBS
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install build
+"""
