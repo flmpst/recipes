@@ -1,0 +1,126 @@
+[package]
+name = "flmp-desktop-kde"
+version = "6.8.4"
+release = 1
+arch = "noarch"
+description = "Meta-package for the full FlmpLinux KDE Plasma 6 desktop environment and Fcitx5 input stack"
+homepage = "https://github.com/flmpst/recipes"
+licenses = ["MIT"]
+tags = ["meta", "group", "kde", "plasma", "desktop"]
+multi_arch = "foreign"
+
+[depends]
+run = [
+    "bluedevil",
+    "breeze",
+    "breeze-gtk",
+    "drkonqi",
+    "fcitx5",
+    "fcitx5-chinese-addons",
+    "fcitx5-configtool",
+    "fcitx5-gtk",
+    "fcitx5-qt",
+    "kde-gtk-config",
+    "kde-pam-config",
+    "kdeplasma-addons",
+    "kinfocenter",
+    "kmenuedit",
+    "kscreen",
+    "ksshaskpass",
+    "kwallet-pam",
+    "kwin",
+    "ocean-sound-theme",
+    "oxygen",
+    "oxygen-sounds",
+    "packagekit",
+    "packagekit-backend-fmpm",
+    "packagekit-qt",
+    "plasma-desktop",
+    "plasma-disks",
+    "plasma-firewall",
+    "plasma-integration",
+    "plasma-keyboard",
+    "plasma-nm",
+    "plasma-pa",
+    "plasma-setup",
+    "plasma-systemmonitor",
+    "plasma-thunderbolt",
+    "plasma-vault",
+    "plasma-welcome",
+    "plasma-workspace",
+    "plasma-workspace-wallpapers",
+    "powerdevil",
+    "print-manager",
+    "sddm",
+    "sddm-kcm",
+    "spectacle",
+    "sysmanager",
+    "systemsettings",
+    "xdg-desktop-portal-kde",
+    "xdg-user-dirs",
+]
+
+[build]
+system = "custom"
+auto_elf_deps = false
+strip = false
+compile = """
+:
+"""
+install = """
+install -vdm755 "$PKGDIR/usr/share/flmp-groups"
+cat > "$PKGDIR/usr/share/flmp-groups/flmp-desktop-kde.txt" << "FLMPEOF"
+flmp-desktop-kde (6.8.4)
+Meta-package for the full FlmpLinux KDE Plasma 6 desktop environment and Fcitx5 input stack
+
+Members:
+bluedevil
+breeze
+breeze-gtk
+drkonqi
+fcitx5
+fcitx5-chinese-addons
+fcitx5-configtool
+fcitx5-gtk
+fcitx5-qt
+kde-gtk-config
+kde-pam-config
+kdeplasma-addons
+kinfocenter
+kmenuedit
+kscreen
+ksshaskpass
+kwallet-pam
+kwin
+ocean-sound-theme
+oxygen
+oxygen-sounds
+packagekit
+packagekit-backend-fmpm
+packagekit-qt
+plasma-desktop
+plasma-disks
+plasma-firewall
+plasma-integration
+plasma-keyboard
+plasma-nm
+plasma-pa
+plasma-setup
+plasma-systemmonitor
+plasma-thunderbolt
+plasma-vault
+plasma-welcome
+plasma-workspace
+plasma-workspace-wallpapers
+powerdevil
+print-manager
+sddm
+sddm-kcm
+spectacle
+sysmanager
+systemsettings
+xdg-desktop-portal-kde
+xdg-user-dirs
+FLMPEOF
+chmod 644 "$PKGDIR/usr/share/flmp-groups/flmp-desktop-kde.txt"
+"""
