@@ -1,0 +1,25 @@
+[package]
+name = "opus"
+version = "1.6.1"
+release = 1
+arch = "x86_64"
+description = "Opus interactive speech and audio codec (BLFS 13.1)"
+homepage = "https://opus-codec.org/"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "multimedia", "audio"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release ..
+"""
