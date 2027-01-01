@@ -15,7 +15,7 @@ url = "https://ftpmirror.gnu.org/gettext/gettext-1.0.tar.xz"
 skip_verify = true
 
 [depends]
-run = ["acl", "ncurses"]
+run = ["acl", "libxml2", "ncurses"]
 
 [build]
 system = "autotools"
