@@ -15,7 +15,7 @@ url = "https://download.gnome.org/sources/pango/1.59/pango-1.59.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["meson", "ninja", "pkgconf", "gobject-introspection", "cairo", "fontconfig", "freetype", "glib"]
+build = ["meson", "ninja", "pkgconf", "gobject-introspection", "cairo", "fontconfig", "freetype", "glib", "harfbuzz", "fribidi"]
 run = ["glibc", "cairo", "fontconfig", "freetype", "glib"]
 
 [build]

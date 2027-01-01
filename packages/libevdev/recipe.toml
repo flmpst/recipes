@@ -1,0 +1,25 @@
+[package]
+name = "libevdev"
+version = "1.14.0"
+release = 1
+arch = "x86_64"
+description = "Wrapper library for evdev devices (BLFS 13.1)"
+homepage = "https://www.freedesktop.org/wiki/Software/libevdev/"
+licenses = ["MIT"]
+tags = ["blfs", "input"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.freedesktop.org/software/libevdev/libevdev-1.14.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "python"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Ddocumentation=disabled -Dtests=disabled ..
+"""

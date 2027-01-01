@@ -1,0 +1,25 @@
+[package]
+name = "grim"
+version = "1.5.0"
+release = 1
+arch = "x86_64"
+description = "Grab images from a Wayland compositor (SLFS)"
+homepage = "https://gitlab.freedesktop.org/emersion/grim"
+licenses = ["MIT"]
+tags = ["slfs", "wayland", "screenshot"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/emersion/grim/-/archive/v1.5.0/grim-v1.5.0.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "wayland", "wayland-protocols", "cairo", "pixman", "libpng", "libjpeg-turbo"]
+run = ["glibc", "wayland", "cairo", "pixman", "libpng", "libjpeg-turbo"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Dman-pages=disabled ..
+"""

@@ -1,0 +1,25 @@
+[package]
+name = "libepoxy"
+version = "1.5.10"
+release = 1
+arch = "x86_64"
+description = "Library for handling OpenGL function pointer management (BLFS 13.1)"
+homepage = "https://github.com/anholt/libepoxy"
+licenses = ["MIT"]
+tags = ["blfs", "xorg", "graphics"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://download.gnome.org/sources/libepoxy/1.5/libepoxy-1.5.10.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "libglvnd", "mesa", "libx11"]
+run = ["glibc", "libglvnd"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release ..
+"""

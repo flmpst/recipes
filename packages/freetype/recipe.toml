@@ -16,7 +16,7 @@ url = "https://downloads.sourceforge.net/freetype/freetype-2.15.0.tar.xz"
 skip_verify = true
 
 [depends]
-build = ["gcc", "make", "pkgconf", "bzip2", "zlib"]
+build = ["gcc", "make", "pkgconf", "bzip2", "zlib", "libpng"]
 run = ["glibc", "bzip2", "zlib"]
 
 [build]

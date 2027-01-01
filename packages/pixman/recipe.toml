@@ -1,0 +1,25 @@
+[package]
+name = "pixman"
+version = "0.46.4"
+release = 1
+arch = "x86_64"
+description = "Pixel-manipulation library for X and Cairo (BLFS 13.1)"
+homepage = "https://www.pixman.org/"
+licenses = ["MIT"]
+tags = ["blfs", "graphics"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.cairographics.org/releases/pixman-0.46.4.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release ..
+"""

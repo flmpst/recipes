@@ -1,0 +1,25 @@
+[package]
+name = "fribidi"
+version = "1.0.18"
+release = 1
+arch = "x86_64"
+description = "GNU Free Implementation of the Unicode Bidirectional Algorithm (BLFS 13.1)"
+homepage = "https://github.com/fribidi/fribidi"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "graphics", "text"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release ..
+"""

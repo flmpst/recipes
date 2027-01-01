@@ -1,0 +1,25 @@
+[package]
+name = "libinput"
+version = "1.33.1"
+release = 1
+arch = "x86_64"
+description = "Input device handling library for Wayland compositors and X.Org (BLFS 13.1)"
+homepage = "https://www.freedesktop.org/wiki/Software/libinput/"
+licenses = ["MIT"]
+tags = ["blfs", "wayland", "input"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.33.1/libinput-1.33.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "libevdev", "mtdev", "systemd"]
+run = ["glibc", "libevdev", "mtdev", "systemd"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Ddebug-gui=false -Dtests=false -Ddocumentation=false -Dlibwacom=false ..
+"""

@@ -1,0 +1,32 @@
+[package]
+name = "pulseaudio"
+version = "17.0"
+release = 1
+arch = "x86_64"
+description = "PulseAudio sound server and client libraries (BLFS 13.1)"
+homepage = "https://www.freedesktop.org/wiki/Software/PulseAudio/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "multimedia", "audio"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-17.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "alsa-lib", "dbus", "glib", "gdbm", "libcap", "libtool", "systemd"]
+run = ["glibc", "alsa-lib", "dbus", "glib", "gdbm", "libcap", "systemd"]
+
+[build]
+system = "meson"
+prepare = """
+sed '/doxygen/d' -i meson.build
+"""
+configure = """
+meson setup --prefix=/usr --buildtype=release -Ddatabase=gdbm -Ddoxygen=false -Dbluez5=disabled -Dtests=false -Dman=false ..
+"""
+install = """
+DESTDIR="$PKGDIR" ninja install
+rm -f "$PKGDIR/usr/share/dbus-1/system.d/pulseaudio-system.conf"
+"""
