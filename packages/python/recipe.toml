@@ -43,7 +43,7 @@ make -j$JOBS PROFILE_TASK="-m test --pgo -x test_pickle"
 """
 install = """
 make DESTDIR="$PKGDIR" install
-"$PKGDIR/usr/bin/python3" -m ensurepip --default-pip --root="$PKGDIR" || LD_LIBRARY_PATH="$PKGDIR/usr/lib" "$PKGDIR/usr/bin/python3" -m ensurepip --default-pip --root="$PKGDIR"
+LD_LIBRARY_PATH="$PWD" ./python -E -m ensurepip --default-pip --root="$PKGDIR/"
 sed -i '1s|^#!.*|#!/usr/bin/python3|' "$PKGDIR"/usr/bin/pip "$PKGDIR"/usr/bin/pip3 "$PKGDIR"/usr/bin/pip3.*
 install -dm755 "$PKGDIR/etc" "$PKGDIR/usr/share/doc/python-3.14.7/html"
 cat > "$PKGDIR/etc/pip.conf" << "EOF"
