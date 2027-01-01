@@ -39,4 +39,5 @@ else
     PIP="$PWD/.bootstrap-venv/bin/pip3"
 fi
 "$PIP" install --no-index --find-links dist --no-user --no-deps --root="$PKGDIR" --prefix=/usr pip
+sed -i '1s|^#!.*|#!/usr/bin/python3|' "$PKGDIR"/usr/bin/pip "$PKGDIR"/usr/bin/pip3 "$PKGDIR"/usr/bin/pip3.*
 """
