@@ -1,0 +1,25 @@
+[package]
+name = "gpgme"
+version = "2.3.1"
+release = 1
+arch = "x86_64"
+description = "GnuPG Made Easy high-level crypto API library (BLFS 13.1)"
+homepage = "https://gnupg.org/software/gpgme/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "security", "gpg"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.gnupg.org/ftp/gcrypt/gpgme/gpgme-2.3.1.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "libgpg-error", "libassuan"]
+run = ["glibc", "libgpg-error", "libassuan"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""

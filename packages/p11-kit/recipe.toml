@@ -1,0 +1,28 @@
+[package]
+name = "p11-kit"
+version = "0.26.6"
+release = 1
+arch = "x86_64"
+description = "Library for loading and sharing PKCS#11 modules (BLFS 13.1)"
+homepage = "https://p11-glue.github.io/p11-glue/p11-kit.html"
+licenses = ["BSD-3-Clause"]
+tags = ["blfs", "security", "crypto"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/p11-glue/p11-kit/releases/download/0.26.6/p11-kit-0.26.6.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "libffi", "libtasn1"]
+run = ["glibc", "libffi", "libtasn1"]
+
+[build]
+system = "meson"
+prepare = """
+sed 's/if (gi/& && gi != C_GetInterface/' -i p11-kit/modules.c
+"""
+configure = """
+meson setup --prefix=/usr --buildtype=release -Dtrust_paths=/etc/pki/anchors ..
+"""
