@@ -1,0 +1,25 @@
+[package]
+name = "upower"
+version = "1.91.6"
+release = 1
+arch = "x86_64"
+description = "Power management daemon and library for desktop environments (BLFS 13.1)"
+homepage = "https://upower.freedesktop.org/"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "sysutils", "power"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://gitlab.freedesktop.org/upower/upower/-/archive/v1.91.6/upower-v1.91.6.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "glib", "libgudev", "libusb", "polkit", "systemd"]
+run = ["glibc", "glib", "libgudev", "libusb", "polkit", "systemd"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Dgtk-doc=false -Dman=false -Dintrospection=disabled ..
+"""

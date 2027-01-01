@@ -1,0 +1,25 @@
+[package]
+name = "libatasmart"
+version = "0.19"
+release = 1
+arch = "x86_64"
+description = "ATA S.M.A.R.T. disk health monitoring library (BLFS 13.1)"
+homepage = "http://0pointer.de/blog/projects/being-smart.html"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "sysutils", "disk"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://0pointer.de/public/libatasmart-0.19.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "pkgconf", "systemd"]
+run = ["glibc", "systemd"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --disable-static
+"""
