@@ -1,0 +1,28 @@
+[package]
+name = "mdadm"
+version = "4.6"
+release = 1
+arch = "x86_64"
+description = "Tool for managing Linux software RAID arrays (BLFS 13.1)"
+homepage = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git"
+licenses = ["GPL-2.0-or-later"]
+tags = ["blfs", "sysutils", "storage"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git/snapshot/mdadm-4.6.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "systemd"]
+run = ["glibc", "systemd"]
+
+[build]
+system = "custom"
+compile = """
+make -j$JOBS
+"""
+install = """
+make DESTDIR="$PKGDIR" BINDIR=/usr/sbin install
+"""
