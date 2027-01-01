@@ -7,7 +7,6 @@ description = "Font rendering library (BLFS trunk)"
 homepage = "https://freetype.org/"
 licenses = ["FTL", "GPL-2.0-or-later"]
 tags = ["blfs", "graphics", "fonts", "lib"]
-provides = ["freetype2"]
 multi_arch = "same"
 impact = "none"
 
@@ -18,6 +17,8 @@ skip_verify = true
 [depends]
 build = ["gcc", "make", "pkgconf", "bzip2", "zlib", "libpng"]
 run = ["glibc", "bzip2", "zlib"]
+provides = ["freetype2"]
+
 
 [build]
 system = "autotools"

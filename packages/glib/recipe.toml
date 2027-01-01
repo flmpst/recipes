@@ -7,7 +7,6 @@ description = "Low-level core library forming the basis for GTK, D-Bus, and Pipe
 homepage = "https://gitlab.gnome.org/GNOME/glib"
 licenses = ["LGPL-2.1-or-later"]
 tags = ["blfs", "lib", "base"]
-provides = ["glib2"]
 multi_arch = "same"
 impact = "none"
 
@@ -18,6 +17,8 @@ skip_verify = true
 [depends]
 build = ["meson", "ninja", "pkgconf", "python", "packaging"]
 run = ["glibc", "libffi", "pcre2", "zlib"]
+provides = ["glib2"]
+
 
 [build]
 system = "meson"
