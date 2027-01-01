@@ -1,0 +1,31 @@
+[package]
+name = "icu"
+version = "79.1"
+release = 1
+arch = "x86_64"
+description = "International Components for Unicode C/C++ libraries (BLFS 13.1)"
+homepage = "https://icu.unicode.org/"
+licenses = ["Unicode-3.0"]
+tags = ["blfs", "genlib", "i18n"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make", "python"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+configure = """
+cd source && ./configure --prefix=/usr
+"""
+compile = """
+make -C source -j$JOBS
+"""
+install = """
+make -C source DESTDIR="$PKGDIR" install
+"""

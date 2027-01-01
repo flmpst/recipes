@@ -1,0 +1,25 @@
+[package]
+name = "libgpg-error"
+version = "1.62"
+release = 1
+arch = "x86_64"
+description = "Library defining common error values for GnuPG components (BLFS 13.1)"
+homepage = "https://gnupg.org/software/libgpg-error/"
+licenses = ["LGPL-2.1-or-later"]
+tags = ["blfs", "security", "gpg"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "autotools"
+configure = """
+./configure --prefix=/usr --sysconfdir=/etc
+"""

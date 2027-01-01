@@ -1,0 +1,25 @@
+[package]
+name = "xwayland"
+version = "26.1.0"
+release = 1
+arch = "x86_64"
+description = "X server running as a Wayland client (BLFS 13.1)"
+homepage = "https://wayland.freedesktop.org/xserver.html"
+licenses = ["MIT"]
+tags = ["blfs", "wayland", "xorg"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://www.x.org/pub/individual/xserver/xwayland-26.1.0.tar.xz"
+skip_verify = true
+
+[depends]
+build = ["meson", "ninja", "pkgconf", "libepoxy", "libxcvt", "libdrm", "libglvnd", "mesa", "pixman", "wayland", "wayland-protocols", "xorgproto", "libxkbcommon", "openssl", "xkeyboard-config"]
+run = ["glibc", "libepoxy", "libxcvt", "libdrm", "libglvnd", "mesa", "pixman", "wayland", "libxkbcommon", "openssl", "xkeyboard-config"]
+
+[build]
+system = "meson"
+configure = """
+meson setup --prefix=/usr --buildtype=release -Dxkb_output_dir=/var/lib/xkb -Dsha1=libcrypto -Dglamor=true -Ddocs=false -Ddevel-docs=false ..
+"""
