@@ -1,0 +1,29 @@
+[package]
+name = "giflib"
+version = "6.1.3"
+release = 1
+arch = "x86_64"
+description = "Library for reading and writing GIF images (BLFS 13.1)"
+homepage = "https://giflib.sourceforge.net/"
+licenses = ["MIT"]
+tags = ["blfs", "graphics", "image"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://sourceforge.net/projects/giflib/files/giflib-6.1.3.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["gcc", "make"]
+run = ["glibc"]
+
+[build]
+system = "custom"
+compile = """
+make -j$JOBS
+"""
+install = """
+make PREFIX=/usr DESTDIR="$PKGDIR" install
+rm -f "$PKGDIR/usr/lib/libgif.a"
+"""

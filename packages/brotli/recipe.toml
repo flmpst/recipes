@@ -1,0 +1,31 @@
+[package]
+name = "brotli"
+version = "1.2.1"
+release = 1
+arch = "x86_64"
+description = "Generic-purpose lossless compression library (BLFS 13.1)"
+homepage = "https://github.com/google/brotli"
+licenses = ["MIT"]
+tags = ["blfs", "compression"]
+multi_arch = "none"
+impact = "none"
+
+[[sources]]
+url = "https://github.com/google/brotli/archive/v1.2.1/brotli-1.2.1.tar.gz"
+skip_verify = true
+
+[depends]
+build = ["cmake", "ninja", "pkgconf"]
+run = ["glibc"]
+
+[build]
+system = "cmake"
+configure = """
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
+"""
+compile = """
+cmake --build build -j$JOBS
+"""
+install = """
+DESTDIR="$PKGDIR" cmake --install build
+"""
