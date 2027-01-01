@@ -1,0 +1,43 @@
+[package]
+name = "python3-pip"
+version = "26.3.1"
+release = 1
+arch = "noarch"
+description = "The PyPA recommended tool for installing Python packages"
+homepage = "https://pip.pypa.io/"
+licenses = ["MIT"]
+tags = ["blfs", "base", "python"]
+multi_arch = "foreign"
+impact = "none"
+
+[[sources]]
+url = "https://pypi.org/packages/source/p/pip/pip-26.3.1.tar.gz"
+sha256 = "ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79"
+
+[depends]
+build = ["python", "flit-core"]
+run = ["python"]
+
+[build]
+system = "custom"
+strip = false
+auto_elf_deps = false
+configure = ""
+compile = """
+if command -v pip3 >/dev/null 2>&1; then
+    PIP=pip3
+else
+    python3 -m venv --system-site-packages --clear "$PWD/.bootstrap-venv"
+    PIP="$PWD/.bootstrap-venv/bin/pip3"
+fi
+"$PIP" wheel -w dist --no-cache-dir --no-build-isolation --no-deps "$PWD"
+"""
+install = """
+if command -v pip3 >/dev/null 2>&1; then
+    PIP=pip3
+else
+    PIP="$PWD/.bootstrap-venv/bin/pip3"
+fi
+"$PIP" install --no-index --find-links dist --no-user --no-deps --root="$PKGDIR" --prefix=/usr pip
+sed -i '1s|^#!.*|#!/usr/bin/python3|' "$PKGDIR"/usr/bin/pip "$PKGDIR"/usr/bin/pip3 "$PKGDIR"/usr/bin/pip3.*
+"""
