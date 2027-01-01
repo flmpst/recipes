@@ -7,7 +7,6 @@ description = "Rust systems programming language compiler and Cargo (BLFS trunk)
 homepage = "https://www.rust-lang.org/"
 licenses = ["MIT", "Apache-2.0"]
 tags = ["blfs", "devel", "compiler"]
-provides = ["rustc", "cargo"]
 multi_arch = "none"
 impact = "none"
 
@@ -18,6 +17,8 @@ skip_verify = true
 [depends]
 build = ["cmake", "ninja", "python", "curl", "llvm", "libffi", "zlib"]
 run = ["glibc", "gcc", "llvm", "curl", "openssl", "zlib"]
+provides = ["rustc", "cargo"]
+
 
 [build]
 system = "custom"

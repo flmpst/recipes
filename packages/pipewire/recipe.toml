@@ -7,7 +7,6 @@ description = "Low-latency audio/video router and processor (BLFS trunk)"
 homepage = "https://pipewire.org/"
 licenses = ["MIT"]
 tags = ["blfs", "audio", "video", "wayland", "desktop"]
-provides = ["pulseaudio"]
 multi_arch = "none"
 impact = "session"
 
@@ -18,6 +17,8 @@ skip_verify = true
 [depends]
 build = ["meson", "ninja", "pkgconf", "dbus", "systemd", "alsa-lib", "glib", "bluez"]
 run = ["glibc", "dbus", "systemd", "alsa-lib", "glib", "bluez"]
+provides = ["pulseaudio"]
+
 
 [build]
 system = "meson"

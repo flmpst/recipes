@@ -7,7 +7,6 @@ description = "LLVM compiler infrastructure and Clang/LLD toolchain (BLFS trunk)
 homepage = "https://llvm.org/"
 licenses = ["Apache-2.0 WITH LLVM-exception"]
 tags = ["blfs", "devel", "compiler", "graphics"]
-provides = ["clang", "lld"]
 multi_arch = "none"
 impact = "none"
 
@@ -18,6 +17,8 @@ skip_verify = true
 [depends]
 build = ["cmake", "ninja", "python", "gcc", "libffi", "libxml2", "ncurses", "zlib", "zstd"]
 run = ["glibc", "libffi", "libxml2", "ncurses", "zlib", "zstd"]
+provides = ["clang", "lld"]
+
 
 [build]
 system = "cmake"
