@@ -1,0 +1,90 @@
+[package]
+name = "base-devel"
+version = "0.1.0"
+release = 1
+arch = "noarch"
+description = "Meta-package for core FlmpLinux compilation, autotools, and packaging toolchain"
+homepage = "https://github.com/flmpst/recipes"
+licenses = ["MIT"]
+tags = ["meta", "group", "devel", "toolchain"]
+multi_arch = "foreign"
+
+[depends]
+run = [
+    "autoconf",
+    "automake",
+    "binutils",
+    "bison",
+    "cmake",
+    "diffutils",
+    "file",
+    "findutils",
+    "flex",
+    "gawk",
+    "gcc",
+    "gettext",
+    "gperf",
+    "grep",
+    "groff",
+    "libtool",
+    "m4",
+    "make",
+    "meson",
+    "ninja",
+    "patch",
+    "pkgbuilder",
+    "pkgconf",
+    "sed",
+    "tar",
+    "texinfo",
+    "util-linux",
+    "xz",
+    "zstd",
+]
+
+[build]
+system = "custom"
+auto_elf_deps = false
+strip = false
+compile = """
+:
+"""
+install = """
+install -vdm755 "$PKGDIR/usr/share/flmp-groups"
+cat > "$PKGDIR/usr/share/flmp-groups/base-devel.txt" << "FLMPEOF"
+base-devel (0.1.0)
+Meta-package for core FlmpLinux compilation, autotools, and packaging toolchain
+
+Members:
+autoconf
+automake
+binutils
+bison
+cmake
+diffutils
+file
+findutils
+flex
+gawk
+gcc
+gettext
+gperf
+grep
+groff
+libtool
+m4
+make
+meson
+ninja
+patch
+pkgbuilder
+pkgconf
+sed
+tar
+texinfo
+util-linux
+xz
+zstd
+FLMPEOF
+chmod 644 "$PKGDIR/usr/share/flmp-groups/base-devel.txt"
+"""

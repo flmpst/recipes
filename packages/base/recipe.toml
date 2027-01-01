@@ -1,0 +1,116 @@
+[package]
+name = "base"
+version = "0.1.0"
+release = 1
+arch = "noarch"
+description = "Meta-package for the minimal bootable FlmpLinux base system"
+homepage = "https://github.com/flmpst/recipes"
+licenses = ["MIT"]
+tags = ["meta", "group", "base", "system"]
+multi_arch = "foreign"
+
+[depends]
+run = [
+    "bash",
+    "btrfs-progs",
+    "bzip2",
+    "ca-certificates",
+    "coreutils",
+    "curl",
+    "dbus",
+    "diffutils",
+    "dosfstools",
+    "e2fsprogs",
+    "efibootmgr",
+    "file",
+    "filesystem",
+    "findutils",
+    "fmpm",
+    "gawk",
+    "glibc",
+    "grep",
+    "grub",
+    "gzip",
+    "iana-etc",
+    "iproute2",
+    "kbd",
+    "kmod",
+    "less",
+    "linux",
+    "linux-firmware",
+    "linux-pam",
+    "mkinitrd",
+    "networkmanager",
+    "openssh",
+    "procps-ng",
+    "psmisc",
+    "sed",
+    "shadow",
+    "sudo",
+    "systemd",
+    "tar",
+    "tzdata",
+    "util-linux",
+    "xz",
+    "zstd",
+]
+
+[build]
+system = "custom"
+auto_elf_deps = false
+strip = false
+compile = """
+:
+"""
+install = """
+install -vdm755 "$PKGDIR/usr/share/flmp-groups"
+cat > "$PKGDIR/usr/share/flmp-groups/base.txt" << "FLMPEOF"
+base (0.1.0)
+Meta-package for the minimal bootable FlmpLinux base system
+
+Members:
+bash
+btrfs-progs
+bzip2
+ca-certificates
+coreutils
+curl
+dbus
+diffutils
+dosfstools
+e2fsprogs
+efibootmgr
+file
+filesystem
+findutils
+fmpm
+gawk
+glibc
+grep
+grub
+gzip
+iana-etc
+iproute2
+kbd
+kmod
+less
+linux
+linux-firmware
+linux-pam
+mkinitrd
+networkmanager
+openssh
+procps-ng
+psmisc
+sed
+shadow
+sudo
+systemd
+tar
+tzdata
+util-linux
+xz
+zstd
+FLMPEOF
+chmod 644 "$PKGDIR/usr/share/flmp-groups/base.txt"
+"""
